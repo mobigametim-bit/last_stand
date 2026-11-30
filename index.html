@@ -93,9 +93,17 @@ canvas { display: block; width: auto; height: 100%; max-width: 100%; max-height:
 .overlay h1 em { color: var(--cyan); font-style: normal; }
 .overlay h2 { margin: 0 0 12px; color: #fff; font: 800 clamp(28px, 4vw, 46px) var(--display); letter-spacing: 4px; }
 .overlay-lead { margin: 7px 0 16px; color: #bdcdd2; font-size: 12px; letter-spacing: .5px; }
-.language-row { display:flex; align-items:center; gap:8px; margin:0 0 10px; color:#8299a7; font-size:8px; letter-spacing:1.2px; }
-.language-row button { min-width:38px; padding:6px 9px; border:1px solid rgba(98,238,226,.28); background:#0e1e2b; color:#9bb2bd; font:700 9px var(--font); cursor:pointer; }
-.language-row button.active { color:#041318; background:var(--cyan); border-color:var(--cyan); }
+.top-language { display:flex; align-items:center; gap:3px; margin-right:2px; }
+.top-language button { min-width:29px; height:28px; padding:0 6px; border:1px solid rgba(98,238,226,.28); background:#0e1e2b; color:#9bb2bd; font:700 9px var(--font); cursor:pointer; }
+.top-language button.active { color:#041318; background:var(--cyan); border-color:var(--cyan); }
+.game-title { max-width:900px; font-size:clamp(28px,4.2vw,54px) !important; line-height:1.13; letter-spacing:1px !important; text-transform:none; }
+.live-indicator { min-width:8px; padding:0; }
+.start-record { flex-direction:column; align-items:center; gap:3px; margin-top:12px; padding:8px 18px; }
+.start-record span,.best-record > span { color:#8fa8b4; font-size:clamp(11px,1.3vw,16px); letter-spacing:1.4px; }
+.start-record strong { font-size:clamp(36px,6vw,68px); line-height:1.05; }
+.best-record strong { font-size:40px; }
+.best-record { font-size:16px; }
+@media (max-width:760px) { .top-language button { min-width:25px; height:26px; font-size:8px; } .game-title { font-size:clamp(25px,6vw,38px) !important; } .start-record span,.best-record > span { font-size:11px; } .start-record strong { font-size:42px; } }
 .difficulty-row { display: flex; align-items: center; gap: 12px; margin: 0 0 11px; color: #8299a7; font-size: 8px; letter-spacing: 1.2px; }
 .difficulty-row select { padding: 7px 10px; border: 1px solid rgba(98,238,226,.35); background: #0e1e2b; color: #c7e4e6; font: 600 9px var(--font); outline: none; }
 .start-button { min-width: 198px; display: flex; align-items: center; justify-content: space-between; gap: 25px; padding: 12px 16px; border: 1px solid var(--cyan); background: var(--cyan); color: #041318; font: 800 11px var(--display); letter-spacing: 1.6px; cursor: pointer; box-shadow: 0 0 27px rgba(98,238,226,.18); transition: transform .15s, box-shadow .15s; }
@@ -226,11 +234,12 @@ canvas { display: block; width: auto; height: 100%; max-width: 100%; max-height:
         <div class="brand-mark"><span></span><span></span><span></span></div>
         <div>
           <div class="brand-name">LAST<span>STAND</span></div>
-          <div class="brand-sub">TYPE OR DIE</div>
+          
         </div>
       </div>
       <div class="top-actions">
-        <div class="live-indicator"><i></i><span id="statusText">ОСАДА НЕ НАЧАЛАСЬ</span></div>
+        <div class="live-indicator"><i></i><span id="statusText" class="sr-only" aria-live="polite">ОСАДА НЕ НАЧАЛАСЬ</span></div>
+        <div class="top-language" role="group" aria-label="Language"><button type="button" id="langRu" class="active" aria-pressed="true">RU</button><button type="button" id="langEn" aria-pressed="false">EN</button></div>
         <button class="icon-btn music-btn" id="musicButton" title="Фоновая музыка: включена" aria-label="Выключить фоновую музыку">♪</button>
         <button class="icon-btn" id="soundButton" title="Звуковые эффекты включены/выключены" aria-label="Переключить звуковые эффекты">✦</button>
         <button class="icon-btn" id="pauseButton" title="Пауза" aria-label="Пауза" disabled>Ⅱ</button>
@@ -262,9 +271,7 @@ canvas { display: block; width: auto; height: 100%; max-width: 100%; max-height:
           <div class="screen-vignette"></div>
           <div class="overlay" id="startOverlay">
             <div class="overlay-kicker"><span></span> ОРДА ПРИБЛИЖАЕТСЯ <span></span></div>
-            <h1>LAST <em>STAND</em></h1>
-            <p class="overlay-lead">Печатай. Защищай башню.</p>
-            <div class="language-row"><span>LANGUAGE / ЯЗЫК</span><button type="button" id="langRu" class="active" aria-pressed="true">RU</button><button type="button" id="langEn" aria-pressed="false">EN</button></div>
+            <h1 class="game-title" id="gameTitle">Печатай.<br>Защищай башню.</h1>
             <div class="difficulty-row">
               <label for="difficultySelect">СЛОЖНОСТЬ</label>
               <select id="difficultySelect">
@@ -274,7 +281,7 @@ canvas { display: block; width: auto; height: 100%; max-width: 100%; max-height:
               </select>
             </div>
             <button class="start-button" id="startButton"><span>НАЧАТЬ</span><b>↗</b></button>
-            <div class="best-record start-record"><span>ЛУЧШИЙ РЕЗУЛЬТАТ</span><strong id="bestScoreStart">0</strong><small>ОЧКОВ</small></div>
+            <div class="best-record start-record"><span>ЛУЧШИЙ РЕЗУЛЬТАТ</span><strong id="bestScoreStart">0</strong></div>
           </div>
           <div class="overlay hidden" id="pauseOverlay">
             <div class="overlay-kicker"><span></span> ПЕРЕДЫШКА <span></span></div>
@@ -290,7 +297,7 @@ canvas { display: block; width: auto; height: 100%; max-width: 100%; max-height:
               <div><span>ВОЛНА</span><strong id="finalWave">1</strong></div>
             </div>
             <button class="start-button" id="restartButton"><span>ЕЩЁ РАЗ</span><b>↗</b></button>
-            <div class="best-record">РЕКОРД <strong id="bestScoreEnd">0</strong></div>
+            <div class="best-record"><span>ЛУЧШИЙ РЕЗУЛЬТАТ</span><strong id="bestScoreEnd">0</strong></div>
           </div>
           <div class="overlay upgrade-overlay hidden" id="upgradeOverlay" aria-label="Выбор улучшения">
             <div class="overlay-kicker"><span></span> ПЕРЕДЫШКА МЕЖДУ ВОЛНАМИ <span></span></div>
@@ -638,7 +645,7 @@ class TypingArena {
   start() {
     this.reset();
     this.mode = 'playing';
-    this.spawnTimer = 0.35;
+    this.spawnTimer = 0.08;
     this.emit('start');
   }
 
@@ -1546,9 +1553,14 @@ function sound(freq = 440, duration = .07, type = 'sine', volume = .035) {
 
 function updateBest() {
   bestScore = Math.max(bestScore, arena.score);
-  
+  elements.bestStart.textContent = bestScore.toLocaleString(currentLocale === 'en' ? 'en-US' : 'ru-RU');
+  elements.bestEnd.textContent = bestScore.toLocaleString(currentLocale === 'en' ? 'en-US' : 'ru-RU');
+  try { localStorage.setItem('lastStandBest', String(bestScore)); } catch { /* Persistent record is optional. */ }
+}
+
 const EN_TRANSLATIONS = {
 'ОСАДА НЕ НАЧАЛАСЬ':'SIEGE NOT STARTED','ОСАДА ИДЁТ':'SIEGE IN PROGRESS','ПАУЗА':'PAUSED','ОСАДА':'SIEGE',
+'ЛУЧШИЙ РЕЗУЛЬТАТ':'BEST SCORE','РЕКОРД':'BEST SCORE','Печатай.':'Type.','Защищай башню.':'Defend the tower.','ТРЕНИРОВКА':'TRAINING','НОРМАЛЬНО':'NORMAL','БЕЗ ПОЩАДЫ':'NO MERCY','СЛОЖНОСТЬ':'DIFFICULTY','НАЧАТЬ':'START','ОРДА ПРИБЛИЖАЕТСЯ':'THE HORDE IS APPROACHING',
 'Игровая статистика':'Game statistics','Звуковые эффекты включены/выключены':'Sound effects on/off','Переключить звуковые эффекты':'Toggle sound effects','Пауза':'Pause','Заново':'Restart','Арена: защитник на башне отбивается от зомби. Каждая правильно введённая буква наносит урон.':'Arena: a tower defender fights off zombies. Every correctly typed letter deals damage.',
 'Выбор улучшения':'Choose an upgrade','Ввод слов и предложений':'Word and phrase input','БАШНЯ':'TOWER','ВОЛНА':'WAVE','УБИЙСТВА':'KILLS','ОЧКИ':'SCORE','КОМБО':'COMBO',
 'ОБОРОНА БАШНИ':'TOWER DEFENSE','ОРДА ПРИБЛИЖАЕТСЯ':'THE HORDE IS APPROACHING','Печатай. Защищай башню.':'Type. Defend the tower.','СЛОЖНОСТЬ':'DIFFICULTY','ЦЕЛЬ':'TARGET','КАЛИБРОВКА':'CALIBRATION','ВОЛНА':'WAVE','ЗАЩИТА':'DEFENSE','ОРУЖИЕ':'WEAPONS','ПЕЧАТЬ':'TYPING','ЗАЩИТА БАШНИ':'TOWER DEFENSE','МАСТЕРСТВО ПЕЧАТИ':'TYPING MASTERY','НОВАЯ КАРТА · I':'NEW CARD · I','УЛУЧШЕНИЕ':'UPGRADE',' УРОНА':' DAMAGE','ЗАРЯЖЕН':'CHARGED','Бой начался':'Battle started','НЕТ СЛОВА С ТАКОЙ БУКВЫ — ИЩИ ДРУГУЮ ЦЕЛЬ':'NO WORD STARTS WITH THAT LETTER — PICK ANOTHER TARGET','ДЛЯ ИСПРАВЛЕНИЯ':'TO CORRECT','БЕЗ ПОТЕРИ ЗДОРОВЬЯ':'WITHOUT HEALTH LOSS','УРОВЕНЬ':'LEVEL','СРАБОТАЛО':'TRIGGERED','ЗАРЯЖЕНО':'CHARGED','ВЫБРАНА':'SELECTED','БАШНЯ ДОЛЖНА ВЫСТОЯТЬ':'THE TOWER MUST STAND',
@@ -1663,6 +1675,10 @@ function applyLocale(locale) {
   const ru=$('langRu'), en=$('langEn');
   ru?.classList.toggle('active',currentLocale==='ru'); en?.classList.toggle('active',currentLocale==='en');
   ru?.setAttribute('aria-pressed',String(currentLocale==='ru')); en?.setAttribute('aria-pressed',String(currentLocale==='en'));
+  const gameTitle=$('gameTitle');
+  if(gameTitle) gameTitle.innerHTML=currentLocale==='en'?'Type.<br>Defend the tower.':'Печатай.<br>Защищай башню.';
+  elements.bestStart.textContent=bestScore.toLocaleString(currentLocale==='en'?'en-US':'ru-RU');
+  elements.bestEnd.textContent=bestScore.toLocaleString(currentLocale==='en'?'en-US':'ru-RU');
   const staticNodes=document.querySelectorAll('body *');
   for(const el of staticNodes) {
     if(el.childElementCount===0 && el.textContent.trim()) {
@@ -1696,10 +1712,8 @@ const localeObserver=new MutationObserver(records=>{ for(const rec of records) {
 localeObserver.observe(document.body,{subtree:true,childList:true,characterData:true});
 
 elements.bestStart.textContent = bestScore.toLocaleString('ru-RU');
+elements.bestEnd.textContent = bestScore.toLocaleString('ru-RU');
 try { applyLocale(localStorage.getItem('lastStandLocale') || 'ru'); } catch { applyLocale('ru'); }
-  elements.bestEnd.textContent = bestScore.toLocaleString('ru-RU');
-  try { localStorage.setItem('lastStandBest', String(bestScore)); } catch { /* Persistent record is optional. */ }
-}
 
 function updateMusicButton() {
   elements.musicButton.classList.toggle('is-active', musicEnabled);
