@@ -1681,7 +1681,9 @@ function translateDOM(root=document.body) {
   const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);
   const nodes=[]; while(walker.nextNode()) nodes.push(walker.currentNode);
   for(const node of nodes) applyText(node);
-  const elements = root.querySelectorAll ? root.querySelectorAll('[title],[aria-label],[alt]') : [];
+  const elements = [];
+  if (root.nodeType === Node.ELEMENT_NODE && root.matches?.('[title],[aria-label],[alt]')) elements.push(root);
+  if (root.querySelectorAll) elements.push(...root.querySelectorAll('[title],[aria-label],[alt]'));
   for(const el of elements) {
     for(const attr of ['title','aria-label','alt']) if(el.hasAttribute(attr)) {
       const key = 'ru' + attr.charAt(0).toUpperCase() + attr.slice(1);
@@ -2317,7 +2319,7 @@ function updateHUD(force = false) {
         : { support: 'ЩАДЯЩИЙ ТЕМП', standard: 'СТАНДАРТ', challenge: 'УСЛОЖНЁННЫЙ', mastery: 'МАСТЕРСКИЙ' };
       elements.adaptation.classList.remove('is-hidden');
       elements.adaptation.dataset.tier = adaptive.tier;
-      elements.adaptation.textContent = `АДАПТАЦИЯ · ${labels[adaptive.tier] || adaptive.tier.toUpperCase()}`;
+      elements.adaptation.textContent = `${currentLocale === 'en' ? 'ADAPTATION' : 'АДАПТАЦИЯ'} · ${labels[adaptive.tier] || adaptive.tier.toUpperCase()}`;
       elements.adaptation.title = currentLocale === 'en'
         ? `${Math.round(adaptive.wpm)} WPM · ${Math.round(adaptive.accuracy)}% accuracy · last ${adaptive.sampleRequired} targets; recalibrates every 15 targets`
         : `${Math.round(adaptive.wpm)} WPM · точность ${Math.round(adaptive.accuracy)}% · последние ${adaptive.sampleRequired} целей; переоценка каждые 15 целей`;
