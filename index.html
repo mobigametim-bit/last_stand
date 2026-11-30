@@ -1692,7 +1692,7 @@ function translateDOM(root=document.body) {
   if (root.querySelectorAll) elements.push(...root.querySelectorAll('[title],[aria-label],[alt]'));
   for(const el of elements) {
     for(const attr of ['title','aria-label','alt']) if(el.hasAttribute(attr)) {
-      const key = 'ru' + attr.charAt(0).toUpperCase() + attr.slice(1);
+      const key = 'ru' + attr.split('-').map(part => part.charAt(0).toUpperCase() + part.slice(1)).join('');
       if (el.dataset[key] === undefined) el.dataset[key] = el.getAttribute(attr);
       el.setAttribute(attr, currentLocale === 'en' ? translateString(el.dataset[key]) : el.dataset[key]);
     }
