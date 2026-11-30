@@ -1092,7 +1092,7 @@ class TypingArena {
     const scoreMultiplier = this.steadyRhythmTimer > 0 ? 1 + .2 * this.getCardLevel('steady-rhythm') : 1;
     const comboBonus = direct ? Math.min(this.combo, 20) * 12 : 0;
     this.score += Math.round((enemy.score + comboBonus) * scoreMultiplier);
-    this.emit('kill', { enemyId: enemy.id, x: enemy.x, y: enemy.y, enemyType: enemy.type, combo: this.combo, score: this.score, source, xp: xpGain });
+    this.emit('kill', { enemyId: enemy.id, x: enemy.x, y: enemy.y, enemyType: enemy.type, facing: enemy.facing || 1, color: enemy.color, combo: this.combo, score: this.score, source, xp: xpGain });
 
     const medicLevel = this.getCardLevel('medic');
     if (medicLevel) {
@@ -1515,6 +1515,40 @@ const spritePaths = {
   tank: 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNTAgMTYwIiByb2xlPSJpbWciIGFyaWEtbGFiZWw9ItCR0YDQvtC90LjRgNC+0LLQsNC90L3Ri9C5INC30L7QvNCx0LgiPgogPGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJhcm1vciIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPjxzdG9wIHN0b3AtY29sb3I9IiM3ODg2OGEiLz48c3RvcCBvZmZzZXQ9Ii41IiBzdG9wLWNvbG9yPSIjM2Y1MTU4Ii8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjMWMzMDM5Ii8+PC9saW5lYXJHcmFkaWVudD48bGluZWFyR3JhZGllbnQgaWQ9InNraW4iIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj48c3RvcCBzdG9wLWNvbG9yPSIjYWRiNThhIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjNTk2YTU1Ii8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+CiA8ZWxsaXBzZSBjeD0iNzUiIGN5PSIxNTAiIHJ4PSI1MyIgcnk9IjgiIGZpbGw9IiMwMjA3MGEiIG9wYWNpdHk9Ii42Ii8+CiA8cGF0aCBkPSJtNDggMTA4LTMgMzEtMTkgNC01LTggMTUtMTQtMi0yM202NCAxMCAxMiAyNiAyMCAwIDIgOC0yNSA2LTE5LTI0IiBmaWxsPSJ1cmwoI3NraW4pIiBzdHJva2U9IiMyOTNiM2QiIHN0cm9rZS13aWR0aD0iNSIvPgogPHBhdGggZD0ibTM0IDU0IDE5LTE1IDQ0IDIgMjQgMjUtNyA0OC00MCAyMC00Mi0yMS0xMy0zNFoiIGZpbGw9InVybCgjYXJtb3IpIiBzdHJva2U9IiMxNTI4MzIiIHN0cm9rZS13aWR0aD0iNSIvPgogPHBhdGggZD0ibTMzIDY1LTE5LTItOSAyNSA4IDE3IDE3LTkgMTMtMjBtNzktMTIgMTggMTAgOSAyMi0xMCA5LTE4LTE4LTEyLTkiIGZpbGw9InVybCgjYXJtb3IpIiBzdHJva2U9IiMxNTI4MzIiIHN0cm9rZS13aWR0aD0iNSIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgogPHBhdGggZD0ibTIxIDk4LTUgMjIgMTQgNyAxNi0yMG04Ny00IDExIDE4LTYgMTAtMTktNy03LTE4IiBmaWxsPSJ1cmwoI3NraW4pIiBzdHJva2U9IiMyOTNiM2QiIHN0cm9rZS13aWR0aD0iNCIvPgogPHBhdGggZD0ibTQwIDU3IDI0IDggOS0xMyAyNSA5IDEyIDI3LTE3IDI3LTQwLTgtMTctMjZaIiBmaWxsPSIjMjkzZDQ2IiBzdHJva2U9IiNhNGIxYTIiIHN0cm9rZS1vcGFjaXR5PSIuNDUiIHN0cm9rZS13aWR0aD0iMyIvPgogPHBhdGggZD0ibTQ3IDY3IDE5IDgtNyAyOC0yMS05Wm01OCAwLTIwIDkgOSAyOSAyMC0xM1oiIGZpbGw9IiM2Njc3N2EiIHN0cm9rZT0iIzE0MjYzMCIgc3Ryb2tlLXdpZHRoPSIzIi8+CiA8Y2lyY2xlIGN4PSI1NCIgY3k9IjgxIiByPSI0IiBmaWxsPSIjZTViMTVlIi8+PGNpcmNsZSBjeD0iOTkiIGN5PSI4MSIgcj0iNCIgZmlsbD0iI2U1YjE1ZSIvPgogPHBhdGggZD0iTTUwIDMzcTQtMjcgMjctMjcgMjcgMCAyOSAyOWwtOCAyMS0yMSA5LTIzLTEyWiIgZmlsbD0idXJsKCNza2luKSIgc3Ryb2tlPSIjMjYzNzNhIiBzdHJva2Utd2lkdGg9IjUiLz4KIDxwYXRoIGQ9Im00MiAzNCA3LTIyIDIzLTEwIDMwIDExIDEwIDIzLTE4LTEwLTI2IDItMTQgMTVaIiBmaWxsPSJ1cmwoI2FybW9yKSIgc3Ryb2tlPSIjMTUyODMyIiBzdHJva2Utd2lkdGg9IjQiLz4KIDxwYXRoIGQ9Im01MSAzOSAxNS01IDIgOS0xNCA1bTE3LTggMTMtNCA0IDktMTQgNSIgZmlsbD0iI2YxZDI3YSIgc3Ryb2tlPSIjMjQyZDJiIiBzdHJva2Utd2lkdGg9IjIiLz4KIDxwYXRoIGQ9Im03MyA1NSAxNC0xLTggMTBaIiBmaWxsPSIjMzMyZDI4Ii8+PHBhdGggZD0ibTU4IDU2IDcgMm0yNS0zIDctMiIgc3Ryb2tlPSIjNGU0NTM5IiBzdHJva2Utd2lkdGg9IjMiLz4KIDxwYXRoIGQ9Im0zNyAxMTkgMTQgN200OC02IDEyLTgiIHN0cm9rZT0iI2MxYzliYSIgc3Ryb2tlLXdpZHRoPSI0Ii8+Cjwvc3ZnPgo=',
   boss: 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxODAgMTkwIiByb2xlPSJpbWciIGFyaWEtbGFiZWw9ItCc0YPRgtC40YDQvtCy0LDQstGI0LjQuSDQt9C+0LzQsdC4LdCy0L7QttCw0LoiPgogPGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJmbGVzaCIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPjxzdG9wIHN0b3AtY29sb3I9IiNiYzhkOTIiLz48c3RvcCBvZmZzZXQ9Ii40NSIgc3RvcC1jb2xvcj0iIzc1NGI2MiIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzM2MmM0OCIvPjwvbGluZWFyR3JhZGllbnQ+PGxpbmVhckdyYWRpZW50IGlkPSJncm93dGgiIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj48c3RvcCBzdG9wLWNvbG9yPSIjZTM2YThlIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjNjkzMTRmIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+CiA8ZWxsaXBzZSBjeD0iOTAiIGN5PSIxNzgiIHJ4PSI2NyIgcnk9IjkiIGZpbGw9IiMwMjA3MGEiIG9wYWNpdHk9Ii42NSIvPgogPHBhdGggZD0ibTU2IDEzMi05IDM0LTE4IDQtNS05IDE1LTE2IDQtMjltNTggMTQgMTcgMjkgMjMtMSA0IDktMjkgNS0yNy0yMyIgZmlsbD0idXJsKCNmbGVzaCkiIHN0cm9rZT0iIzMwMjgzZCIgc3Ryb2tlLXdpZHRoPSI2IiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+CiA8cGF0aCBkPSJtNTEgNjEgMjQtMTcgNDMgOCAyNSAzMS0xMCA0OC0zOSAyNC00OC0xNy0xOS0zNloiIGZpbGw9InVybCgjZmxlc2gpIiBzdHJva2U9IiMzMDI4M2QiIHN0cm9rZS13aWR0aD0iNiIvPgogPHBhdGggZD0ibTU0IDcyLTI5LTctMTcgMjQgMyAyMyAyNi01IDE4LTIybTg3LTE2IDIwIDE3IDExIDI1LTE0IDEzLTIwLTI0LTE0LTExIiBmaWxsPSJ1cmwoI2ZsZXNoKSIgc3Ryb2tlPSIjMzAyODNkIiBzdHJva2Utd2lkdGg9IjYiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz4KIDxwYXRoIGQ9Im0xMyAxMDYtOCAyMyAxNSA4IDIzLTIybTEyMC01IDEyIDE5LTkgMTMtMjItMTEtOC0xOCIgZmlsbD0iIzkxNjE3YiIgc3Ryb2tlPSIjMzAyODNkIiBzdHJva2Utd2lkdGg9IjUiLz4KIDxwYXRoIGQ9Im02OCA2NSAyMiAxNiAyMC0yMCAyMCA0Mi0yMCA0NC0zOS03LTE5LTM5WiIgZmlsbD0iIzRkMzc0ZiIvPgogPHBhdGggZD0ibTc2IDg2IDEzIDIxLTggMzBtMjktNDYtNSAyNSAxMSAxMSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZGY4YjliIiBzdHJva2Utd2lkdGg9IjYiLz4KIDxwYXRoIGQ9Ik01NyA0MyA0MyAxNyA2NCAyOCA3OSA0IDkyIDMxIDExOSAxMCAxMjEgNDIgMTQzIDM0IDEzNCA2MyAxMDcgNzIgNzMgNjdaIiBmaWxsPSJ1cmwoI2dyb3d0aCkiIHN0cm9rZT0iIzM4MjYzZCIgc3Ryb2tlLXdpZHRoPSI1IiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+CiA8cGF0aCBkPSJNNjAgNDJxNi0yOCAzMS0yOSAyOC0xIDM4IDI5bC02IDI3LTIyIDE2LTMxLTE0WiIgZmlsbD0idXJsKCNmbGVzaCkiIHN0cm9rZT0iIzMwMjgzZCIgc3Ryb2tlLXdpZHRoPSI1Ii8+CiA8cGF0aCBkPSJtNjUgNTIgMTgtOCA4IDEwLTE4IDdtMTktOCAxOC03IDggOS0xNyA5IiBmaWxsPSIjZjRjMjdlIiBzdHJva2U9IiMzMjI5M2IiIHN0cm9rZS13aWR0aD0iMyIvPgogPGNpcmNsZSBjeD0iODIiIGN5PSI1MyIgcj0iNCIgZmlsbD0iI2ZmZjFiMSIvPjxjaXJjbGUgY3g9IjEwOCIgY3k9IjUyIiByPSI0IiBmaWxsPSIjZmZmMWIxIi8+CiA8cGF0aCBkPSJtODggNjYgMTUtMiAxMCA4LTEzIDExLTE0LTVaIiBmaWxsPSIjMmExZTMwIi8+PHBhdGggZD0ibTgwIDc3IDcgNiAxMi0xIDggNSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZDc3NjgzIiBzdHJva2Utd2lkdGg9IjUiLz4KIDxwYXRoIGQ9Im0zNyA5MyAxNSA0LTQgMjEtMTQtOW05OS0xNy0xMiA5IDEyIDIwIDE0LTEzIiBmaWxsPSIjYmQ4MjkwIiBvcGFjaXR5PSIuNDUiLz4KIDxwYXRoIGQ9Im0zMCAzMC03LTE3bTEyNiAyNiAxMy0xNiIgc3Ryb2tlPSIjZTI3NjlhIiBzdHJva2Utd2lkdGg9IjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgo8L3N2Zz4K'
 };
+const spriteSheetPaths = {
+  drone: 'assets/sprites/enemies/drone_walk_death.png',
+  runner: 'assets/sprites/enemies/runner_walk_death.png',
+  brute: 'assets/sprites/enemies/brute_walk_death.png',
+  tank: 'assets/sprites/enemies/tank_walk_death.png',
+  defender: 'assets/sprites/tower/defender_attack.png'
+};
+const spriteSheets = {};
+for (const [name, path] of Object.entries(spriteSheetPaths)) {
+  const image = new Image();
+  image.onload = () => {
+    const rows = name === 'defender' ? 2 : 4;
+    if (image.naturalWidth % 4 || image.naturalHeight % rows) {
+      console.warn('LAST STAND sprite sheet has unexpected dimensions:', name, image.naturalWidth, image.naturalHeight);
+    }
+    draw(performance.now() / 1000);
+  };
+  image.onerror = () => console.warn('LAST STAND sprite sheet failed to load:', path);
+  image.src = path;
+  spriteSheets[name] = image;
+}
+
+function drawSpriteSheetFrame(context, image, columns, rows, frameIndex, dx, dy, dw, dh) {
+  if (!image?.complete || !image.naturalWidth || !image.naturalHeight) return false;
+  const frameWidth = image.naturalWidth / columns;
+  const frameHeight = image.naturalHeight / rows;
+  if (!frameWidth || !frameHeight) return false;
+  const index = Math.max(0, Math.min(columns * rows - 1, Math.floor(frameIndex)));
+  const sx = (index % columns) * frameWidth;
+  const sy = Math.floor(index / columns) * frameHeight;
+  context.drawImage(image, sx, sy, frameWidth, frameHeight, dx, dy, dw, dh);
+  return true;
+}
+
 const sprites = {};
 for (const [name, path] of Object.entries(spritePaths)) {
   const image = new Image();
@@ -1530,6 +1564,7 @@ let audioContext = null;
 let visualShots = [];
 let playerShot = null;
 let particles = [];
+let dyingEnemies = [];
 let floatingTexts = [];
 let ringEffects = [];
 let screenShake = 0;
@@ -1779,7 +1814,7 @@ function startGame() {
     cancelAnimationFrame(rafId);
     arena.setDifficulty(elements.difficulty.value);
     arena.start();
-    visualShots = []; playerShot = null; particles = []; floatingTexts = []; ringEffects = [];
+    visualShots = []; playerShot = null; particles = []; dyingEnemies = []; floatingTexts = []; ringEffects = [];
     showOverlay('none');
     elements.pause.disabled = false;
     elements.status.textContent = 'ОСАДА ИДЁТ';
@@ -1854,7 +1889,7 @@ function onEngineEvent(event) {
     const muzzleX = p.x + dirX * 28;
     const muzzleY = p.y - 33 + dirY * 16;
     visualShots.push({ x: muzzleX, y: muzzleY, tx: e.x, ty: e.y, t: 0, duration: e.source === 'typing' ? .105 : .14, color: e.source === 'typing' ? '#66fff0' : '#ffc06d' });
-    if (e.source === 'typing') playerShot = { x: muzzleX, y: muzzleY, timer: .13, duration: .13, angle: Math.atan2(dy, dx) };
+    if (e.source === 'typing' && !playerShot) playerShot = { x: muzzleX, y: muzzleY, timer: .4, duration: .4, angle: Math.atan2(dy, dx) };
     spawnParticles(e.x, e.y, e.source === 'typing' ? '#54f2e7' : '#ffc06d', e.source === 'typing' ? 5 : 7, 75);
     sound(e.source === 'typing' ? 310 : 260, .055, 'triangle', .022);
   } else if (e.type === 'armored') {
@@ -1862,6 +1897,11 @@ function onEngineEvent(event) {
   } else if (e.type === 'xp') {
     floatingTexts.push({ x: e.x ?? arena.world.player.x, y: (e.y ?? arena.world.player.y) - 25, text: `+${e.amount} XP`, color: '#ffe18a', t: 0, life: .95 });
   } else if (e.type === 'kill') {
+    dyingEnemies.push({
+      id: e.enemyId, x: e.x, y: e.y, type: e.enemyType,
+      facing: e.facing || 1, color: e.color || '#9cff79',
+      deathTime: 0, deathDuration: .68
+    });
     spawnParticles(e.x, e.y, e.enemyType === 'boss' ? '#ff3bcb' : '#9cff79', e.enemyType === 'boss' ? 34 : 18, e.enemyType === 'boss' ? 150 : 105);
     floatingTexts.push({ x: e.x, y: e.y - 12, text: `+${ENEMY_TYPES[e.enemyType]?.score || 100}`, color: '#c4ff85', t: 0, life: .9 });
     sound(180, .15, 'triangle', .045);
@@ -1984,6 +2024,8 @@ function spawnParticles(x, y, color, count = 10, speed = 80) {
 function updateVisuals(dt) {
   for (const item of particles) { item.t += dt; item.x += item.vx * dt; item.y += item.vy * dt; item.vx *= .97; item.vy *= .97; }
   particles = particles.filter(p => p.t < p.life);
+  for (const enemy of dyingEnemies) enemy.deathTime += dt;
+  dyingEnemies = dyingEnemies.filter(enemy => enemy.deathTime < enemy.deathDuration);
   for (const item of visualShots) item.t += dt;
   visualShots = visualShots.filter(s => s.t < s.duration);
   if (playerShot) { playerShot.timer -= dt; if (playerShot.timer <= 0) playerShot = null; }
@@ -2081,7 +2123,17 @@ function drawPlayer(time) {
   ctx.setLineDash([]);
 
   const tower = sprites.defender;
-  if (tower?.complete && tower.naturalWidth) {
+  const towerSheet = spriteSheets.defender;
+  if (towerSheet?.complete && towerSheet.naturalWidth) {
+    const progress = shooting ? clamp(1 - playerShot.timer / playerShot.duration, 0, .999) : 0;
+    const frame = shooting ? Math.min(7, Math.floor(progress * 8)) : 2;
+    ctx.save();
+    ctx.shadowColor = flash ? '#ff557a' : '#55c9bd';
+    ctx.shadowBlur = flash ? 24 : 12;
+    ctx.filter = flash ? 'brightness(1.45) saturate(1.2)' : 'none';
+    drawSpriteSheetFrame(ctx, towerSheet, 4, 2, frame, p.x - 37.5, p.y - 41 + recoil * 0.5, 75, 82);
+    ctx.restore();
+  } else if (tower?.complete && tower.naturalWidth) {
     ctx.save();
     ctx.shadowColor = flash ? '#ff557a' : '#55c9bd';
     ctx.shadowBlur = flash ? 24 : 12;
@@ -2132,6 +2184,28 @@ function wrapEnemyLabel(text, maxChars = 16) {
   return lines;
 }
 
+function drawDyingEnemy(enemy) {
+  const dimensions = {
+    drone: [44, 58], runner: [42, 58], brute: [58, 70], tank: [66, 82], boss: [88, 106]
+  }[enemy.type] || [44, 58];
+  const [spriteW, spriteH] = dimensions;
+  const progress = Math.min(1, enemy.deathTime / enemy.deathDuration);
+  const frame = 8 + Math.min(7, Math.floor(enemy.deathTime * 12));
+  const fade = clamp((enemy.deathDuration - enemy.deathTime) / .16, 0, 1);
+  ctx.save();
+  ctx.translate(enemy.x, enemy.y + Math.sin(progress * Math.PI) * 2);
+  ctx.scale(enemy.facing < 0 ? -1 : 1, 1);
+  ctx.globalAlpha = fade;
+  const sheet = spriteSheets[enemy.type];
+  if (!drawSpriteSheetFrame(ctx, sheet, 4, 4, frame, -spriteW / 2, -spriteH / 2, spriteW, spriteH)) {
+    const fallback = sprites[enemy.type];
+    if (fallback?.complete && fallback.naturalWidth) {
+      ctx.drawImage(fallback, -spriteW / 2, -spriteH / 2, spriteW, spriteH);
+    }
+  }
+  ctx.restore();
+}
+
 function drawEnemy(enemy, time) {
   const selected = arena.targetId === enemy.id;
   const pulse = .5 + Math.sin(time * 4 + enemy.id) * .5;
@@ -2163,20 +2237,26 @@ function drawEnemy(enemy, time) {
   // Zombies remain upright. They bob and sway while walking instead of rotating head-first toward the tower.
   ctx.rotate(sway * (enemy.facing || 1));
   ctx.scale(enemy.facing < 0 ? -1 : 1, 1);
-  const sprite = sprites[enemy.type];
-  if (sprite?.complete && sprite.naturalWidth) {
-    ctx.filter = enemy.flash > 0 ? 'brightness(2.0) saturate(.35)' : 'none';
-    ctx.shadowColor = enemy.color;
-    ctx.shadowBlur = selected ? 15 : 6;
-    ctx.drawImage(sprite, -spriteW / 2, -spriteH / 2, spriteW, spriteH);
-    ctx.shadowBlur = 0;
-    ctx.filter = 'none';
-  } else {
-    ctx.fillStyle = enemy.color; ctx.strokeStyle = '#172328'; ctx.lineWidth = 3;
-    ctx.beginPath(); ctx.ellipse(0, 7, spriteW * .25, spriteH * .25, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-    ctx.beginPath(); ctx.arc(0, -spriteH * .22, spriteW * .17, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-    ctx.beginPath(); ctx.moveTo(-spriteW * .16, 0); ctx.lineTo(-spriteW * .42, spriteH * .12); ctx.moveTo(spriteW * .16, 0); ctx.lineTo(spriteW * .42, spriteH * .12); ctx.stroke();
+  const sheet = spriteSheets[enemy.type];
+  const walkRates = { drone: 10, runner: 14, brute: 7.5, tank: 6.5 };
+  const walkFrame = Math.floor((enemy.age || 0) * (walkRates[enemy.type] || 9)) % 8;
+  ctx.filter = enemy.flash > 0 ? 'brightness(2.0) saturate(.35)' : 'none';
+  ctx.shadowColor = enemy.color;
+  ctx.shadowBlur = selected ? 15 : 6;
+  const animated = drawSpriteSheetFrame(ctx, sheet, 4, 4, walkFrame, -spriteW / 2, -spriteH / 2, spriteW, spriteH);
+  if (!animated) {
+    const sprite = sprites[enemy.type];
+    if (sprite?.complete && sprite.naturalWidth) {
+      ctx.drawImage(sprite, -spriteW / 2, -spriteH / 2, spriteW, spriteH);
+    } else {
+      ctx.fillStyle = enemy.color; ctx.strokeStyle = '#172328'; ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.ellipse(0, 7, spriteW * .25, spriteH * .25, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      ctx.beginPath(); ctx.arc(0, -spriteH * .22, spriteW * .17, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(-spriteW * .16, 0); ctx.lineTo(-spriteW * .42, spriteH * .12); ctx.moveTo(spriteW * .16, 0); ctx.lineTo(spriteW * .42, spriteH * .12); ctx.stroke();
+    }
   }
+  ctx.shadowBlur = 0;
+  ctx.filter = 'none';
   ctx.restore();
 
   // Remaining text-health is visible on every zombie, not only the heavy ones.
@@ -2280,6 +2360,7 @@ function draw(time) {
   ctx.restore();
   drawPlayer(time);
   for (const enemy of arena.enemies) drawEnemy(enemy, time);
+  for (const enemy of dyingEnemies) drawDyingEnemy(enemy);
   for (const shot of visualShots) {
     const t = Math.min(1, shot.t / shot.duration); const x = shot.x + (shot.tx - shot.x) * t; const y = shot.y + (shot.ty - shot.y) * t;
     ctx.strokeStyle = shot.color || `rgba(84,242,231,${1 - t})`; ctx.globalAlpha = 1 - t; ctx.lineWidth = 2.6; ctx.shadowColor = shot.color || '#54f2e7'; ctx.shadowBlur = 15; ctx.beginPath(); ctx.moveTo(shot.x, shot.y); ctx.lineTo(x, y); ctx.stroke(); ctx.shadowBlur = 0; ctx.globalAlpha = 1;
