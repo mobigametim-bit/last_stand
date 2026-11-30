@@ -22,14 +22,14 @@
       },
       "typingPhrases": {
         "ru": [
-          "подписал распоряжение об эвакуации",
-          "автобусы не могут пройти",
-          "список адресов на столе"
+          "подписал распоряжение об эвакуации трёх северных",
+          "юрист просил заменить слово «немедленно",
+          "через двадцать минут диспетчер сообщил"
         ],
         "en": [
-          "signed the order to evacuate",
-          "buses could not reach the terminal",
-          "a list of addresses"
+          "signed the order to evacuate three",
+          "the legal adviser wanted to replace",
+          "twenty minutes later, dispatch reported"
         ]
       }
     },
@@ -54,14 +54,14 @@
       },
       "typingPhrases": {
         "ru": [
-          "в новой версии обращения",
-          "официально пункт размещения не открывали",
-          "сохраните предыдущую версию"
+          "новой версии обращения нельзя писать",
+          "предпочтительные формулировки: «временное перемещение», «нештатная",
+          "отдельно попросили не упоминать школу № 8: там"
         ],
         "en": [
-          "the revised public statement",
-          "the site was never opened",
-          "keep the previous version"
+          "the revised public statement must",
+          "preferred wording: “temporary relocation,” “unusual",
+          "was also asked not to mention"
         ]
       }
     },
@@ -86,14 +86,14 @@
       },
       "typingPhrases": {
         "ru": [
-          "таблицу на тысячу строк",
-          "девочку с медведем",
-          "больше отметок чем автобусов"
+          "мне дали таблицу на тысячу строк",
+          "сначала люди называли адреса, номера",
+          "потом стали приносить чужие записки"
         ],
         "en": [
-          "a spreadsheet with a thousand rows",
-          "a girl with a teddy bear",
-          "more checkmarks than buses"
+          "was given a spreadsheet with a thousand",
+          "first, people gave addresses, bus",
+          "then they began bringing scraps"
         ]
       }
     },
@@ -118,14 +118,14 @@
       },
       "typingPhrases": {
         "ru": [
-          "ключ оставлен в верхнем ящике",
-          "план подземных коммуникаций",
-          "не открывайте дверь"
+          "ключ от комнаты 214 оставлен в верхнем ящике",
+          "внутри находятся два радиоприёмника, запасные",
+          "включайте оба приёмника одновременно: один"
         ],
         "en": [
-          "the key is in the top drawer",
-          "the underground utility plan",
-          "do not open the door"
+          "the key to room 214 is in the top",
+          "inside are two radio receivers",
+          "not switch on both receivers at once"
         ]
       }
     },
@@ -150,14 +150,14 @@
       },
       "typingPhrases": {
         "ru": [
-          "журнал и коробку с детскими браслетами",
-          "никого не впускать без отметки",
-          "через окно раздевалки"
+          "открыли зал в семь утра",
+          "входе поставили стол, на столе — журнал",
+          "первой партии пришли семьи из северного"
         ],
         "en": [
-          "a logbook and a box of wristbands",
-          "admit no one without a stamp",
-          "through the changing-room window"
+          "opened the gym at seven in the",
+          "desk stood by the entrance, with",
+          "the first group came from"
         ]
       }
     },
@@ -183,13 +183,13 @@
       "typingPhrases": {
         "ru": [
           "черновик обращения занимал семь страниц",
-          "городская больница переполнена",
-          "продолжение уже не согласовано"
+          "окончательный эфир попали четыре минуты",
+          "фразу о том, что городская больница"
         ],
         "en": [
-          "the draft statement ran to seven pages",
-          "the city hospital was full",
-          "the continuation had not been approved"
+          "the draft statement ran to seven",
+          "four minutes made it into the",
+          "the sentence about the city"
         ]
       }
     },
@@ -214,14 +214,14 @@
       },
       "typingPhrases": {
         "ru": [
-          "резервный протокол хранился в сейфе",
-          "школы и подвалы использоваться как укрытия",
-          "запасные маршруты"
+          "папка «резервный протокол» хранилась в нижнем",
+          "согласно инструкции, при потере связи",
+          "приложении есть схема запасных маршрутов"
         ],
         "en": [
-          "the contingency protocol",
-          "schools and basements as shelters",
-          "alternate routes"
+          "the folder marked “contingency protocol",
+          "according to the instructions, district centres",
+          "the appendix contains alternate routes"
         ]
       }
     },
@@ -246,14 +246,14 @@
       },
       "typingPhrases": {
         "ru": [
-          "подтвердите маршрут",
-          "северный въезд закрыт",
-          "маршрут не подтверждён"
+          "колонна четыре, подтвердите маршрут",
+          "приняли, идём к северному автовокзалу",
+          "северный въезд закрыт, двигайтесь к школе"
         ],
         "en": [
-          "confirm your route",
-          "the northern entrance is closed",
-          "route unconfirmed"
+          "convoy four, confirm your route",
+          "copy, heading for the north",
+          "northern entrance is closed"
         ]
       }
     },
@@ -278,14 +278,14 @@
       },
       "typingPhrases": {
         "ru": [
-          "на плане он числился убежищем",
-          "дверь заклинило прошлой зимой",
-          "отдал им связку ключей"
+          "подвале дома на мостовой хранились старые",
+          "плане он числился убежищем, но дверь заклинило",
+          "позвал виктора: у него нашёлся лом"
         ],
         "en": [
-          "it was marked as a shelter",
-          "the door had jammed",
-          "handed them the keys"
+          "the basement of the building on mostovaya",
+          "the official plan it was marked",
+          "called viktor; he had a crowbar and"
         ]
       }
     },
@@ -310,14 +310,14 @@
       },
       "typingPhrases": {
         "ru": [
-          "давление на северной магистрали",
-          "режим штатный",
-          "ручной кран у старой водонапорной башни"
+          "давление на северной магистрали упало ниже",
+          "перевели резервный насос, но питание на подстанции",
+          "официальной ведомости по-прежнему стоит «режим"
         ],
         "en": [
-          "pressure in the northern main",
-          "normal operation",
-          "the manual valve at the old water tower"
+          "pressure in the northern main fell",
+          "switched to the backup pump, but",
+          "the official report still says"
         ]
       }
     },
@@ -342,14 +342,14 @@
       },
       "typingPhrases": {
         "ru": [
-          "предупреждение о перебоях",
-          "договор на приоритетное снабжение",
-          "проверь даты"
+          "отправляю тебе копии документов, потому",
+          "них видно, что администрация получила",
+          "есть и договор на приоритетное снабжение закрытого"
         ],
         "en": [
-          "a warning about failures",
-          "a priority supply contract",
-          "check the dates"
+          "sending you copies of the documents",
+          "they show that city hall",
+          "there is also a contract giving priority"
         ]
       }
     },
@@ -374,14 +374,14 @@
       },
       "typingPhrases": {
         "ru": [
-          "оставайтесь на местах",
-          "резервуар пустой",
-          "никому не говорите что я разрешил"
+          "оставайтесь на местах, пока не поступит отдельное",
+          "нас у здания люди, им нужна вода",
+          "передайте им, что пункт откроется после"
         ],
         "en": [
-          "remain at your posts",
-          "the tank is empty",
-          "do not tell anyone I gave permission"
+          "remain at your posts until a separate",
+          "there are people outside",
+          "they need water"
         ]
       }
     },
@@ -406,14 +406,14 @@
       },
       "typingPhrases": {
         "ru": [
-          "старые планы подземных ходов",
-          "шкаф с гербовыми печатями",
-          "история города"
+          "вынесла из читального зала книги регистрации",
+          "коридоре уже разбили окно, но никто",
+          "видимо, даже в такой день люди"
         ],
         "en": [
-          "old underground route plans",
-          "the cabinet of official seals",
-          "the city's history"
+          "carried the registration books and",
+          "window had already been smashed",
+          "apparently, even now people do not"
         ]
       }
     },
@@ -438,14 +438,14 @@
       },
       "typingPhrases": {
         "ru": [
-          "следы от гусениц",
-          "не трогать их до осмотра",
-          "назвал меня по имени"
+          "вышли к окраине в сумерках",
+          "дороге лежали следы от гусениц, хотя",
+          "бетонным ограждением нашли три свежих"
         ],
         "en": [
-          "tracks like tank treads",
-          "leave them untouched",
-          "used my real name"
+          "reached the outskirts at dusk",
+          "tracks like those left by tank",
+          "behind the concrete barrier we found"
         ]
       }
     },
@@ -470,14 +470,14 @@
       },
       "typingPhrases": {
         "ru": [
-          "приняла пост в шесть утра",
-          "перекрыть дорогу полностью",
-          "поднял ленту"
+          "смена приняла пост",
+          "пропускать машины с детьми, ранеными и сотрудниками",
+          "гражданских без документов не задерживать, оружие"
         ],
         "en": [
-          "took over at six",
-          "close the road completely",
-          "I raised the tape"
+          "the shift took over",
+          "let through vehicles carrying children",
+          "not detain civilians without papers"
         ]
       }
     },
@@ -502,14 +502,14 @@
       },
       "typingPhrases": {
         "ru": [
-          "разрешите отход к резервной линии",
-          "личный состав не может удерживать рубеж",
-          "приказ прежний"
+          "штаб, разрешите отход к резервной линии",
+          "позиции нет боеприпасов",
+          "повторяю, личный состав не может удерживать"
         ],
         "en": [
-          "permission to fall back",
-          "the unit cannot hold the position",
-          "the order stands"
+          "headquarters, request permission to fall back",
+          "are out of ammunition",
+          "hold the position"
         ]
       }
     },
@@ -534,14 +534,14 @@
       },
       "typingPhrases": {
         "ru": [
-          "в списке дежурств пять фамилий",
-          "нас всегда было пятеро",
-          "хочу чтобы ты знала что я помню"
+          "мама, нас было четверо, когда",
+          "теперь в списке дежурств пять фамилий",
+          "пятый спит у двери и никогда не ест"
         ],
         "en": [
-          "the duty roster has five names",
-          "there had always been five of us",
-          "I want you to know that I remember"
+          "mom, there were four of us when",
+          "now the duty roster has",
+          "the fifth one sleeps by the"
         ]
       }
     },
@@ -566,14 +566,14 @@
       },
       "typingPhrases": {
         "ru": [
-          "фактически склад пуст",
-          "не списывать имущество",
-          "передать воду и медикаменты"
+          "остаток на 18:00: два ящика сухого пайка",
+          "боеприпасы по накладным числятся в полном объёме",
+          "списывать имущество до подписи начальника снабжения"
         ],
         "en": [
-          "the shelves are empty",
-          "do not write off equipment",
-          "send water and medical kits"
+          "stock at 18:00: two crates of field rations",
+          "ammunition remains listed as fully stocked",
+          "not write off equipment without"
         ]
       }
     },
@@ -598,14 +598,14 @@
       },
       "typingPhrases": {
         "ru": [
-          "забрали Анну из больницы",
-          "люди с носилками",
-          "бензина осталось на один круг"
+          "первый рейс был обычным: двое",
+          "втором мы забрали анну из больницы и ещё",
+          "третьем медик попросил остановиться у школьных"
         ],
         "en": [
-          "picked up Anna from the hospital",
-          "people were waiting with stretchers",
-          "enough fuel for one more circuit"
+          "the first run was routine",
+          "the second, we picked up anna from",
+          "the third, the medic asked"
         ]
       }
     },
@@ -630,14 +630,14 @@
       },
       "typingPhrases": {
         "ru": [
-          "проверка связи",
-          "три коротких щелчка",
-          "питание снято"
+          "первый пост, ответьте",
+          "второй пост, ответьте",
+          "северная группа, проверка связи"
         ],
         "en": [
-          "radio check",
-          "three short clicks",
-          "the power is disconnected"
+          "first post, respond",
+          "second post, respond",
+          "northern unit, radio check"
         ]
       }
     },
@@ -662,14 +662,14 @@
       },
       "typingPhrases": {
         "ru": [
-          "скорость не соответствует пешеходу",
-          "тепловой след отсутствует",
-          "не направлять патруль в одиночку"
+          "прибор зафиксировал движение на склоне",
+          "скорость не соответствует пешеходу, но тепловой след",
+          "объект остановился у ограждения, затем переместился"
         ],
         "en": [
-          "the speed did not match a person",
-          "there was no thermal trace",
-          "do not send a patrol alone"
+          "the sensor detected movement on the",
+          "the speed did not match",
+          "the object stopped at the fence"
         ]
       }
     },
@@ -694,14 +694,14 @@
       },
       "typingPhrases": {
         "ru": [
-          "я нарушил приказ",
-          "игрушка под мышкой",
-          "показал обход"
+          "лена, я нарушил приказ",
+          "воротами стояли мужчина и девочка, у неё",
+          "они не просили еды, только спрашивали"
         ],
         "en": [
-          "I disobeyed an order",
-          "a toy tucked under her arm",
-          "showed them a way around"
+          "lena, i disobeyed an order",
+          "man and a girl were standing",
+          "they did not ask for"
         ]
       }
     },
@@ -726,14 +726,14 @@
       },
       "typingPhrases": {
         "ru": [
-          "готовлю на двенадцать человек",
-          "детские рисунки",
-          "оставить ему два листа"
+          "готовлю на двенадцать человек, хотя в столовую",
+          "остальные либо на постах, либо уже",
+          "сегодня принесли коробку из школы: в ней"
         ],
         "en": [
-          "I cook for twelve",
-          "children's drawings",
-          "asked to keep two sheets"
+          "cook for twelve, though only",
+          "the others are either on watch",
+          "today someone brought a box from"
         ]
       }
     },
@@ -758,14 +758,14 @@
       },
       "typingPhrases": {
         "ru": [
-          "операция отменена в шестнадцать сорок",
-          "радиостанция группы не отвечает",
-          "задача выполнена и возвращается"
+          "операция по выводу группы из промышленного района",
+          "подтверждение получено от штаба",
+          "радиостанция группы не отвечает"
         ],
         "en": [
-          "the operation was cancelled at 16:40",
-          "the team's radio has been silent",
-          "the mission was complete"
+          "the operation to extract the team",
+          "headquarters confirmed the order",
+          "the team's radio has been"
         ]
       }
     },
@@ -790,14 +790,14 @@
       },
       "typingPhrases": {
         "ru": [
-          "не повернул голову",
-          "больничную бирку",
-          "гражданский пропущен"
+          "мужчина вышел из переулка прямо к прожектору",
+          "окрик не повернул голову, на предупреждение не остановился",
+          "солдат снял предохранитель"
         ],
         "en": [
-          "did not turn his head",
-          "a hospital tag",
-          "civilian allowed through"
+          "man stepped out of the alley",
+          "did not turn at the challenge",
+          "soldier took the safety off"
         ]
       }
     },
@@ -822,14 +822,14 @@
       },
       "typingPhrases": {
         "ru": [
-          "координаты последнего поста",
-          "старая башня северный склон",
-          "не посылайте за мной никого"
+          "центр, это крот",
+          "передаю координаты последнего поста",
+          "ориентир — старая башня, северный склон"
         ],
         "en": [
-          "coordinates of the last post",
-          "old tower northern slope",
-          "do not send anyone after me"
+          "command, this is mole",
+          "transmitting the coordinates of the last",
+          "repeat the coordinates"
         ]
       }
     },
@@ -854,14 +854,14 @@
       },
       "typingPhrases": {
         "ru": [
-          "эвакуация руководства",
-          "вопрос о вывозе семей",
-          "серверное оборудование доставлено"
+          "повестка совещания: эвакуация руководства, сохранность",
+          "вопрос о вывозе семей сотрудников перенесён",
+          "генеральный директор распорядился отправить к объекту"
         ],
         "en": [
-          "evacuation of senior management",
-          "evacuating employees' families",
-          "server equipment arrived"
+          "meeting agenda: evacuation of senior management",
+          "the question of evacuating employees' families",
+          "the ceo ordered two cargo"
         ]
       }
     },
@@ -886,14 +886,14 @@
       },
       "typingPhrases": {
         "ru": [
-          "не покидать объект К-12",
-          "контейнеры из сектора Б",
-          "не открывать вручную"
+          "особого распоряжения запрещается покидать объект",
+          "пропуска сотрудников не действуют за пределами периметра",
+          "случае потери связи перейти на внутреннюю"
         ],
         "en": [
-          "must not leave Site K-12",
-          "containers from Sector B",
-          "do not open manually"
+          "until further notice, personnel must",
+          "employee badges are invalid outside",
+          "communications fail, switch to internal line"
         ]
       }
     },
@@ -918,14 +918,14 @@
       },
       "typingPhrases": {
         "ru": [
-          "за ограждением",
-          "её фамилии нет в списке жильцов",
-          "автобус обратно не пустили"
+          "саша, нас поселили в корпусе за ограждением",
+          "здесь есть вода, генератор и врач",
+          "сказали, что это временно, пока"
         ],
         "en": [
-          "behind the fence",
-          "her name is not on the residents' list",
-          "the bus was not allowed back"
+          "sasha, they moved us into the",
+          "there is water, a generator, and a doctor",
+          "they said it is temporary, until the"
         ]
       }
     },
@@ -950,14 +950,14 @@
       },
       "typingPhrases": {
         "ru": [
-          "внешняя связь не работает",
-          "передатчиком Маяка",
-          "время входа после ухода"
+          "внутренняя сеть работает, внешняя связь",
+          "резервном сервере появился узел, которого",
+          "передаёт короткие пакеты на частоте, совпадающей"
         ],
         "en": [
-          "external communications are down",
-          "the Mayak transmitter",
-          "an entry time after I had left"
+          "the internal network is running; external",
+          "node absent from the network",
+          "sends short packets on a frequency matching"
         ]
       }
     },
@@ -982,14 +982,14 @@
       },
       "typingPhrases": {
         "ru": [
-          "приоритетное снабжение комплекса К-12",
-          "муниципальные объекты",
-          "подпись присутствует"
+          "приложение 6 к контракту № 771 устанавливает приоритетное снабжение",
+          "муниципальные объекты могут получать остатки",
+          "срок действия пункта — до завершения режима"
         ],
         "en": [
-          "priority access to Site K-12",
-          "municipal facilities",
-          "the signature is present"
+          "grants site k-12 priority access to water",
+          "municipal facilities may receive whatever",
+          "the clause stays in force until"
         ]
       }
     },
@@ -1014,14 +1014,14 @@
       },
       "typingPhrases": {
         "ru": [
-          "запретили останавливаться",
-          "выгрузил два ящика у ворот",
-          "повреждён при резком торможении"
+          "мне выдали маршрут до к-12 и запретили останавливаться",
+          "кузове были фильтры, аккумуляторы и несколько",
+          "перекрёстке стояла женщина с ребёнком, дальше"
         ],
         "en": [
-          "told not to stop",
-          "unloaded two crates by the gates",
-          "damaged during sudden braking"
+          "was given a route to k-12 and told",
+          "the truck carried filters, batteries",
+          "the intersection, a woman stood with"
         ]
       }
     },
@@ -1046,14 +1046,14 @@
       },
       "typingPhrases": {
         "ru": [
-          "выезд немедленно",
-          "порядок эвакуации не определён",
-          "придут к проходной"
+          "список а: руководство и ключевые инженеры — выезд",
+          "список б: охрана и технический персонал — оставаться",
+          "список в: подрядчики, временные сотрудники и члены"
         ],
         "en": [
-          "depart immediately",
-          "evacuation procedure undefined",
-          "come to the gate"
+          "list a: management and key engineers",
+          "list b: security and technical staff",
+          "list c: contractors, temporary workers, and"
         ]
       }
     },
@@ -1078,14 +1078,14 @@
       },
       "typingPhrases": {
         "ru": [
-          "пациент без полиса",
-          "оформляйте как экстренную помощь",
-          "они слушают общую линию"
+          "пациент без полиса, осколочное ранение",
+          "пришёл с военными, но документы потеряны",
+          "без подтверждения не открывайте случай"
         ],
         "en": [
-          "patient without insurance",
-          "register it as emergency care",
-          "they are listening on the main line"
+          "patient without insurance, shrapnel wound",
+          "confirm the payer",
+          "arrived with the military, but"
         ]
       }
     },
@@ -1110,14 +1110,14 @@
       },
       "typingPhrases": {
         "ru": [
-          "отключить линии северного сектора",
-          "направить мощность на комплекс К-12",
-          "ручной рубильник"
+          "приказано отключить линии, питающие северный",
+          "расчётам, резервов хватит на шесть часов",
+          "попросил оставить питание на насосной станции"
         ],
         "en": [
-          "disconnect the northern district lines",
-          "redirect power to Site K-12",
-          "the manual breaker"
+          "were ordered to disconnect the lines",
+          "calculations show that the reserves",
+          "asked them to keep the pumping"
         ]
       }
     },
@@ -1142,14 +1142,14 @@
       },
       "typingPhrases": {
         "ru": [
-          "Гелиос остаётся рядом",
-          "в офисе темно",
-          "удаляю весь текст"
+          "текст для публикации: «гелиос остаётся",
+          "наши специалисты продолжают обеспечивать город",
+          "написала это утром, когда ещё"
         ],
         "en": [
-          "Helios is still here",
-          "the office is dark",
-          "I delete the entire text"
+          "copy for publication: “helios is still",
+          "our specialists continue to provide the",
+          "wrote it in the morning, while the"
         ]
       }
     },
@@ -1174,14 +1174,14 @@
       },
       "typingPhrases": {
         "ru": [
-          "номера пломб не совпадают",
-          "проходят как пустые",
-          "содержимое не проверять"
+          "ведомости в секторе б хранятся фильтры, переносные",
+          "фактически часть ящиков не имеет маркировки",
+          "три контейнера охлаждаются отдельной системой"
         ],
         "en": [
-          "seal numbers do not match",
-          "listed as empty",
-          "do not check the contents"
+          "according to the inventory, sector b stores",
+          "reality, some crates have no labels",
+          "three containers are cooled by a separate"
         ]
       }
     },
@@ -1206,14 +1206,14 @@
       },
       "typingPhrases": {
         "ru": [
-          "мужчина без пропуска",
-          "код который меняли три недели назад",
-          "появилась новая строка"
+          "проходной подошёл мужчина без пропуска",
+          "назвал внутренний код, который меняли",
+          "камера показала пустой тротуар, но датчик"
         ],
         "en": [
-          "a man without a badge",
-          "a code changed three weeks ago",
-          "a new entry appeared"
+          "man without a badge approached the",
+          "gave an internal access code that",
+          "the camera showed an empty pavement"
         ]
       }
     },
@@ -1238,14 +1238,14 @@
       },
       "typingPhrases": {
         "ru": [
-          "людей которых нет на изображении",
-          "карта продолжила обновляться",
-          "следующий за оператором"
+          "система «орион» должна распознавать движение",
+          "сегодня она начала выделять людей",
+          "метки появляются на пустых лестницах, в закрытых"
         ],
         "en": [
-          "people who are not visible",
-          "the map kept updating",
-          "following the operator"
+          "the orion system is designed to detect",
+          "today it began marking people who",
+          "the markers appear on empty staircases"
         ]
       }
     },
@@ -1270,14 +1270,14 @@
       },
       "typingPhrases": {
         "ru": [
-          "свет в переговорной",
-          "в офисе не осталось компьютеров",
-          "дата завтрашнего дня"
+          "вернулся за телефоном после того, как",
+          "третьем этаже горел свет в переговорной",
+          "стеклом сидели шестеро и смотрели на экран"
         ],
         "en": [
-          "a light was on in the meeting room",
-          "the office had no computers",
-          "tomorrow's date"
+          "came back for my phone after",
+          "light was on in the third-floor",
+          "six people sat behind the"
         ]
       }
     }
