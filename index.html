@@ -77,6 +77,10 @@ main { flex: 1 1 auto; min-height: 0; display: grid; grid-template-rows: auto mi
 .arena-meta { display: flex; align-items: center; gap: 9px; color: #91a6b0; font-size: 9px; letter-spacing: 1.1px; }
 .pulse-dot { width: 6px; height: 6px; }
 .meta-sep { color: #455d6b; }
+.adaptation-badge { display: inline-flex; align-items: center; padding: 3px 6px; border: 1px solid rgba(98,238,226,.24); color: #79ded8; background: rgba(31,111,113,.12); font-size: 7px; letter-spacing: .9px; white-space: nowrap; }
+.adaptation-badge.is-hidden { display: none; }
+.adaptation-badge[data-tier="support"] { border-color: rgba(169,238,135,.28); color: #a9ee87; }
+.adaptation-badge[data-tier="challenge"], .adaptation-badge[data-tier="mastery"] { border-color: rgba(255,192,109,.3); color: #ffc06d; }
 .canvas-frame { position: relative; flex: 1 1 auto; min-height: 0; display: flex; align-items: center; justify-content: center; overflow: hidden; border: 1px solid rgba(98,238,226,.2); background: #07101a; line-height: 0; }
 canvas { display: block; width: auto; height: 100%; max-width: 100%; max-height: 100%; aspect-ratio: 1200 / 520; image-rendering: auto; }
 .scanline { position: absolute; inset: 0; pointer-events: none; background: repeating-linear-gradient(180deg, rgba(180,240,255,.016) 0, rgba(180,240,255,.016) 1px, transparent 1px, transparent 4px); mix-blend-mode: screen; opacity: .35; }
@@ -201,6 +205,15 @@ canvas { display: block; width: auto; height: 100%; max-width: 100%; max-height:
   .upgrade-card-rarity, .upgrade-card-level, .upgrade-card-category { font-size: 6px; }
 }
 
+/* Background music and persistent player record. */
+
+.music-btn { color: var(--cyan); border-color: rgba(98,238,226,.38); }
+.music-btn:not(.is-active) { color: #748999; border-color: var(--line); }
+.start-record { display: flex; align-items: baseline; justify-content: center; gap: 9px; margin-top: 15px; padding: 9px 16px; border: 1px solid rgba(98,238,226,.2); background: rgba(11,25,36,.68); }
+.start-record span { color: #8fa8b4; font-size: 8px; letter-spacing: 1.5px; }
+.start-record strong { color: var(--cyan); font: 800 17px var(--display); letter-spacing: 1px; text-shadow: 0 0 15px rgba(98,238,226,.2); }
+.start-record small { color: #647d8b; font-size: 7px; letter-spacing: 1.2px; }
+
 </style>
 </head>
 <body>
@@ -215,7 +228,8 @@ canvas { display: block; width: auto; height: 100%; max-width: 100%; max-height:
       </div>
       <div class="top-actions">
         <div class="live-indicator"><i></i><span id="statusText">ОСАДА НЕ НАЧАЛАСЬ</span></div>
-        <button class="icon-btn" id="soundButton" title="Звук включён/выключен" aria-label="Переключить звук">♫</button>
+        <button class="icon-btn music-btn" id="musicButton" title="Фоновая музыка временно недоступна в веб-версии" aria-label="Фоновая музыка временно недоступна" disabled>♪</button>
+        <button class="icon-btn" id="soundButton" title="Звуковые эффекты включены/выключены" aria-label="Переключить звуковые эффекты">✦</button>
         <button class="icon-btn" id="pauseButton" title="Пауза" aria-label="Пауза" disabled>Ⅱ</button>
         <button class="icon-btn" id="resetButton" title="Заново" aria-label="Заново">↻</button>
         <span class="sr-only" id="soundLabel">ЗВУК ВЫКЛ</span>
@@ -237,7 +251,7 @@ canvas { display: block; width: auto; height: 100%; max-width: 100%; max-height:
       <section class="arena-wrap">
         <div class="arena-topline">
           <div class="arena-title"><span class="eyebrow">SECTOR 09</span><strong>ОБОРОНА БАШНИ</strong></div>
-          <div class="arena-meta"><span class="pulse-dot"></span><span id="enemyCount">0</span><span class="meta-sep">/</span><span id="timerValue">00:00</span></div>
+          <div class="arena-meta"><span id="adaptationBadge" class="adaptation-badge is-hidden" aria-live="polite"></span><span class="pulse-dot"></span><span id="enemyCount">0</span><span class="meta-sep">/</span><span id="timerValue">00:00</span></div>
         </div>
         <div class="canvas-frame" id="canvasFrame">
           <canvas id="gameCanvas" width="1200" height="520" aria-label="Арена: защитник на башне отбивается от зомби. Каждая правильно введённая буква наносит урон."></canvas>
@@ -256,7 +270,7 @@ canvas { display: block; width: auto; height: 100%; max-width: 100%; max-height:
               </select>
             </div>
             <button class="start-button" id="startButton"><span>НАЧАТЬ</span><b>↗</b></button>
-            <div class="best-record">РЕКОРД <strong id="bestScoreStart">0</strong></div>
+            <div class="best-record start-record"><span>ЛУЧШИЙ РЕЗУЛЬТАТ</span><strong id="bestScoreStart">0</strong><small>ОЧКОВ</small></div>
           </div>
           <div class="overlay hidden" id="pauseOverlay">
             <div class="overlay-kicker"><span></span> ПЕРЕДЫШКА <span></span></div>
@@ -298,6 +312,7 @@ canvas { display: block; width: auto; height: 100%; max-width: 100%; max-height:
         </div>
       </section>
     </main>
+    
     <span class="sr-only" id="typeFeedback" aria-live="polite"></span>
   </div>
   <script>
@@ -324,6 +339,8 @@ const PHRASES = [
   'сейчас решается судьба башни.', 'каждый символ приближает победу.'
 ];
 
+const ENEMY_SPEED_SCALE = 0.5; // Double the previous 0.25x setting.
+
 const ENEMY_TYPES = {
   drone:  { label: 'ШАТКИЙ',   wordRange: [3, 5],  speed: 42, radius: 16, damage: 10, score: 100, color: '#a7b47c' },
   runner: { label: 'БЕГУН',    wordRange: [4, 6],  speed: 73, radius: 13, damage: 8,  score: 140, color: '#c48aa6' },
@@ -331,6 +348,42 @@ const ENEMY_TYPES = {
   tank:   { label: 'БРОНЕВИК', wordRange: [12, 18],speed: 23, radius: 24, damage: 22, score: 260, color: '#829399' },
   boss:   { label: 'ВОЖАК',    wordRange: [21, 30],speed: 17, radius: 34, damage: 30, score: 900, color: '#c56d8e' }
 };
+
+// The campaign curve adds pressure through spawn cadence and enemy composition,
+// never by making the zombies themselves faster from wave to wave.
+const WAVE_BALANCE = [
+  { maxEnemies: 3, spawnInterval: 2.30 },
+  { maxEnemies: 4, spawnInterval: 2.20 },
+  { maxEnemies: 5, spawnInterval: 2.00 },
+  { maxEnemies: 5, spawnInterval: 1.90 },
+  { maxEnemies: 6, spawnInterval: 1.85 },
+  { maxEnemies: 6, spawnInterval: 1.80 },
+  { maxEnemies: 6, spawnInterval: 1.75 },
+  { maxEnemies: 6, spawnInterval: 1.70 },
+  { maxEnemies: 7, spawnInterval: 1.65 },
+  { maxEnemies: 7, spawnInterval: 1.60 },
+  { maxEnemies: 7, spawnInterval: 1.55 },
+  { maxEnemies: 7, spawnInterval: 1.55 },
+  { maxEnemies: 7, spawnInterval: 1.50 },
+  { maxEnemies: 7, spawnInterval: 1.50 },
+  { maxEnemies: 7, spawnInterval: 1.50 },
+  { maxEnemies: 7, spawnInterval: 1.50 }
+];
+
+const ADAPTATION_SAMPLE_SIZE = 15;
+const ADAPTATION_RECHECK_EVERY = 15;
+const ADAPTATION_TIERS = {
+  support:  { label: 'ЩАДЯЩИЙ ТЕМП', spawnIntervalMultiplier: 1.20, maxEnemiesDelta: -1, heavyWeightMultiplier: 0.72 },
+  standard: { label: 'СТАНДАРТ', spawnIntervalMultiplier: 1.00, maxEnemiesDelta: 0,  heavyWeightMultiplier: 1.00 },
+  challenge:{ label: 'УСЛОЖНЁННЫЙ', spawnIntervalMultiplier: 0.93, maxEnemiesDelta: 0,  heavyWeightMultiplier: 1.12 },
+  mastery:  { label: 'МАСТЕРСКИЙ', spawnIntervalMultiplier: 0.86, maxEnemiesDelta: 1,  heavyWeightMultiplier: 1.28 }
+};
+
+function getWaveBalance(wave) {
+  const index = Math.max(1, Math.floor(Number(wave) || 1)) - 1;
+  if (index < WAVE_BALANCE.length) return { ...WAVE_BALANCE[index] };
+  return { maxEnemies: 8, spawnInterval: 1.45 };
+}
 
 const CARD_RARITIES = {
   common: { label: 'ОБЫЧНАЯ', weight: 6, color: '#aabac7' },
@@ -457,10 +510,16 @@ class TypingArena {
 
   get difficultyConfig() {
     return {
-      training: { speed: 0.72, spawn: 0.82, damage: 0.65, maxEnemies: 5 },
-      normal:   { speed: 1,    spawn: 1,    damage: 1,    maxEnemies: 7 },
-      hard:     { speed: 1.22, spawn: 1.22, damage: 1.25, maxEnemies: 9 }
+      training: { speed: 0.72, spawn: 0.82, damage: 0.65, maxEnemiesDelta: -1 },
+      normal:   { speed: 1,    spawn: 1,    damage: 1,    maxEnemiesDelta: 0 },
+      hard:     { speed: 1.22, spawn: 1.22, damage: 1.25, maxEnemiesDelta: 1 }
     }[this.difficulty];
+  }
+
+  get adaptationConfig() {
+    return this.adaptation?.active
+      ? ADAPTATION_TIERS[this.adaptation.tier]
+      : ADAPTATION_TIERS.standard;
   }
 
   reset() {
@@ -495,6 +554,16 @@ class TypingArena {
     this.wordHadBackspace = false;
     this.pendingComboBreak = false;
     this.weakLetters = {};
+    this.typingSamples = [];
+    this.typingSamplesTotal = 0;
+    this.typingSampleStartedAt = null;
+    this.typingSampleAttempts = 0;
+    this.typingSampleErrors = 0;
+    this.typingSampleCorrections = 0;
+    this.adaptation = {
+      active: false, tier: 'locked', sampleCount: 0, wpm: 0, accuracy: 100,
+      pendingTier: null, pendingChecks: 0, nextEvaluationAt: null
+    };
     this.accurateWords = 0;
     this.cleanWordStreak = 0;
     this.cleanSeriesStreak = 0;
@@ -586,21 +655,162 @@ class TypingArena {
   }
 
   getEnemyWordRange(kind) {
+    // Ordinary zombies stay quick to type even in late waves. The heavier
+    // archetypes carry most of the long phrases and sentence-length targets.
+    if (kind === 'drone') return this.wave >= 13 ? [4, 6] : [3, 5];
+    if (kind === 'runner') return this.wave >= 13 ? [5, 7] : [4, 6];
+    if (kind === 'brute') {
+      if (this.wave <= 4) return [8, 11];
+      if (this.wave <= 8) return [9, 12];
+      if (this.wave <= 12) return [10, 13];
+      return [11, 14];
+    }
+    if (kind === 'tank') {
+      if (this.wave <= 8) return [12, 18];
+      if (this.wave <= 12) return [14, 20];
+      return [16, 22];
+    }
+    if (kind === 'boss') {
+      if (this.wave <= 5) return [21, 26];
+      if (this.wave <= 10) return [23, 30];
+      if (this.wave <= 15) return [25, 33];
+      return [27, 35];
+    }
     const base = ENEMY_TYPES[kind] || ENEMY_TYPES.drone;
-    const growth = Math.min(3, Math.floor((this.wave - 1) / 4));
-    return [base.wordRange[0] + growth, base.wordRange[1] + growth];
+    return base.wordRange;
+  }
+
+  getEnemyCompositionWeights() {
+    let weights;
+    if (this.wave <= 1) weights = { drone: 1, runner: 0, brute: 0, tank: 0 };
+    else if (this.wave <= 2) weights = { drone: 0.64, runner: 0.36, brute: 0, tank: 0 };
+    else if (this.wave <= 4) weights = { drone: 0.55, runner: 0.30, brute: 0.15, tank: 0 };
+    else if (this.wave <= 7) weights = { drone: 0.40, runner: 0.30, brute: 0.20, tank: 0.10 };
+    else if (this.wave <= 12) weights = { drone: 0.32, runner: 0.28, brute: 0.22, tank: 0.18 };
+    else weights = { drone: 0.25, runner: 0.27, brute: 0.23, tank: 0.25 };
+
+    const heavyMultiplier = this.adaptationConfig.heavyWeightMultiplier;
+    return {
+      drone: weights.drone,
+      runner: weights.runner,
+      brute: weights.brute * heavyMultiplier,
+      tank: weights.tank * heavyMultiplier
+    };
   }
 
   chooseEnemyType() {
-    const r = this.rng();
     if (this.wave >= 5 && this.wave % 5 === 0 && this.bossSpawnedWave !== this.wave) {
       this.bossSpawnedWave = this.wave;
       return 'boss';
     }
-    if (this.wave >= 3 && r < 0.16) return 'tank';
-    if (this.wave >= 2 && r < 0.40) return 'brute';
-    if (r < 0.67) return 'runner';
+    const weights = this.getEnemyCompositionWeights();
+    const total = Object.values(weights).reduce((sum, value) => sum + value, 0);
+    let roll = this.rng() * total;
+    for (const [type, weight] of Object.entries(weights)) {
+      roll -= weight;
+      if (roll < 0 && weight > 0) return type;
+    }
     return 'drone';
+  }
+
+  getTypingPerformance() {
+    const samples = this.typingSamples;
+    if (!samples.length) return { sampleCount: 0, wpm: 0, accuracy: 100 };
+    const chars = samples.reduce((sum, sample) => sum + sample.length, 0);
+    const seconds = samples.reduce((sum, sample) => sum + sample.duration, 0);
+    const errors = samples.reduce((sum, sample) => sum + sample.errors, 0);
+    const wpm = seconds > 0 ? (chars / 5) / (seconds / 60) : 0;
+    const accuracy = chars + errors > 0 ? (chars / (chars + errors)) * 100 : 100;
+    return { sampleCount: samples.length, wpm, accuracy };
+  }
+
+  classifyTypingPerformance({ wpm, accuracy }) {
+    if (accuracy < 85 || wpm < 25) return 'support';
+    if (wpm >= 60 && accuracy >= 95) return 'mastery';
+    if (wpm >= 45 && accuracy >= 92) return 'challenge';
+    return 'standard';
+  }
+
+  resetTypingSample() {
+    this.typingSampleStartedAt = null;
+    this.typingSampleAttempts = 0;
+    this.typingSampleErrors = 0;
+    this.typingSampleCorrections = 0;
+  }
+
+  recordTypingSample(text) {
+    const length = symbolCount(text);
+    if (!length) return;
+    const startedAt = this.typingSampleStartedAt ?? this.elapsed;
+    const duration = Math.max(0.5, this.elapsed - startedAt);
+    const attempts = Math.max(length, this.typingSampleAttempts);
+    const sample = {
+      length, duration, attempts,
+      errors: this.typingSampleErrors,
+      corrections: this.typingSampleCorrections
+    };
+    this.typingSamples.push(sample);
+    if (this.typingSamples.length > ADAPTATION_SAMPLE_SIZE) this.typingSamples.shift();
+    this.typingSamplesTotal++;
+    this.resetTypingSample();
+    this.updateAdaptation();
+  }
+
+  updateAdaptation() {
+    // Calibration starts as soon as the fifth wave is reached and 15 typed
+    // targets are available. Further checks are scheduled 15 completed
+    // targets apart, regardless of the total kill counter or wave boundaries.
+    if (this.wave < 5 || this.typingSamples.length < ADAPTATION_SAMPLE_SIZE) return;
+    if (this.typingSamplesTotal < ADAPTATION_SAMPLE_SIZE) return;
+    if (this.adaptation.nextEvaluationAt == null) {
+      this.adaptation.nextEvaluationAt = this.typingSamplesTotal;
+    } else if (this.typingSamplesTotal < this.adaptation.nextEvaluationAt) {
+      return;
+    }
+
+    const performance = this.getTypingPerformance();
+    const candidate = this.classifyTypingPerformance(performance);
+    const wasActive = this.adaptation.active;
+    let changed = false;
+
+    this.adaptation.sampleCount = this.typingSamples.length;
+    this.adaptation.wpm = performance.wpm;
+    this.adaptation.accuracy = performance.accuracy;
+
+    if (!wasActive) {
+      this.adaptation.active = true;
+      this.adaptation.tier = candidate;
+      this.adaptation.pendingTier = null;
+      this.adaptation.pendingChecks = 0;
+      changed = true;
+    } else if (candidate === this.adaptation.tier) {
+      this.adaptation.pendingTier = null;
+      this.adaptation.pendingChecks = 0;
+    } else {
+      if (this.adaptation.pendingTier === candidate) this.adaptation.pendingChecks++;
+      else {
+        this.adaptation.pendingTier = candidate;
+        this.adaptation.pendingChecks = 1;
+      }
+      // Require two consecutive 15-target checks before changing pressure.
+      if (this.adaptation.pendingChecks >= 2) {
+        this.adaptation.tier = candidate;
+        this.adaptation.pendingTier = null;
+        this.adaptation.pendingChecks = 0;
+        changed = true;
+      }
+    }
+
+    this.adaptation.nextEvaluationAt = this.typingSamplesTotal + ADAPTATION_RECHECK_EVERY;
+
+    if (changed) {
+      const config = ADAPTATION_TIERS[this.adaptation.tier];
+      this.emit('adaptation', {
+        active: true, tier: this.adaptation.tier, label: config.label,
+        sampleCount: this.adaptation.sampleCount,
+        wpm: Math.round(performance.wpm), accuracy: Math.round(performance.accuracy)
+      });
+    }
   }
 
   spawnEnemy(type = null) {
@@ -616,7 +826,7 @@ class TypingArena {
     const base = ENEMY_TYPES[kind] || ENEMY_TYPES.drone;
     const word = this.makeWord(this.getEnemyWordRange(kind));
     const textHealth = symbolCount(word);
-    const speed = base.speed * (1 + (this.wave - 1) * 0.055) * this.difficultyConfig.speed;
+    const speed = base.speed * ENEMY_SPEED_SCALE * this.difficultyConfig.speed;
     const enemy = {
       id: this.nextEnemyId++, type: kind, x, y,
       hp: textHealth, maxHp: textHealth, word, typedDamage: 0, bonusDamageTaken: 0,
@@ -655,6 +865,7 @@ class TypingArena {
     this.targetId = null;
     this.wordHadError = false;
     this.wordHadBackspace = false;
+    this.resetTypingSample();
     if (this.pendingComboBreak) this.breakCombo();
     this.pendingComboBreak = false;
     this.emit('cancel');
@@ -664,6 +875,7 @@ class TypingArena {
     if (this.mode !== 'playing' || !this.typed) return;
     const target = this.getEnemy(this.targetId);
     this.wordHadBackspace = true;
+    this.typingSampleCorrections++;
     if (this.pendingComboBreak && this.hasCard('cool-head')) this.pendingComboBreak = false;
     this.typed = this.typed.slice(0, -1);
     if (target && target.typedDamage > 0) {
@@ -680,6 +892,8 @@ class TypingArena {
     // Spaces and common sentence punctuation are real keystrokes and consume one point of text health.
     if (!/^[а-яё .,!?-]$/.test(key)) return { accepted: false, reason: 'not-supported-character' };
     this.totalChars += 1;
+    if (this.typingSampleStartedAt === null) this.typingSampleStartedAt = this.elapsed;
+    this.typingSampleAttempts++;
 
     let target = this.targetId ? this.getEnemy(this.targetId) : null;
     if (this.typed && !target) {
@@ -700,6 +914,7 @@ class TypingArena {
       }
       if (!target) {
         this.wrongChars++;
+        this.typingSampleErrors++;
         this.wordHadError = true;
         this.weakLetters[key] = (this.weakLetters[key] || 0) + 1;
         this.breakCombo();
@@ -718,6 +933,7 @@ class TypingArena {
     const expected = target.word[this.typed.length];
     if (key !== expected) {
       this.wrongChars++;
+      this.typingSampleErrors++;
       this.wordHadError = true;
       if (/^[а-яё]$/.test(expected || '')) this.weakLetters[expected] = (this.weakLetters[expected] || 0) + 1;
       if (this.hasCard('cool-head')) this.pendingComboBreak = true;
@@ -786,6 +1002,7 @@ class TypingArena {
       this.wordHadError = false;
       this.wordHadBackspace = false;
       this.pendingComboBreak = false;
+      this.resetTypingSample();
     }
     this.kills++;
     const xpGain = symbolCount(enemy.word || '');
@@ -841,6 +1058,7 @@ class TypingArena {
     // A magazine charged by this kill belongs to the next completed word.
     const hadDoubleMagazineReady = this.doubleMagazineReady;
     const completedWord = enemy.word;
+    this.recordTypingSample(completedWord);
     const clean = !this.wordHadError && !this.wordHadBackspace;
     const noBackspace = !this.wordHadBackspace;
     const length = symbolCount(completedWord);
@@ -990,6 +1208,7 @@ class TypingArena {
     this.apUsedThisWave = 0;
     this.sandbagBreaches = 0;
     this.emit('wave', { wave: this.wave });
+    this.updateAdaptation();
     if (this.wave >= this.nextUpgradeWave) {
       while (this.nextUpgradeWave <= this.wave) this.nextUpgradeWave += 2;
       this.openUpgradeDraft();
@@ -1060,11 +1279,12 @@ class TypingArena {
     }
 
     this.spawnTimer -= step;
-    const maxEnemies = this.difficultyConfig.maxEnemies + Math.min(3, Math.floor((this.wave - 1) / 3));
+    const waveBalance = getWaveBalance(this.wave);
+    const adaptation = this.adaptationConfig;
+    const maxEnemies = Math.max(2, waveBalance.maxEnemies + this.difficultyConfig.maxEnemiesDelta + (this.adaptation.active ? adaptation.maxEnemiesDelta : 0));
     if (this.spawnTimer <= 0 && this.enemies.length < maxEnemies) {
       this.spawnEnemy();
-      const base = Math.max(0.52, 1.6 - this.wave * 0.105);
-      this.spawnTimer = base / this.difficultyConfig.spawn;
+      this.spawnTimer = waveBalance.spawnInterval / this.difficultyConfig.spawn * (this.adaptation.active ? adaptation.spawnIntervalMultiplier : 1);
     }
 
     // Build the spotlight lock once each frame: only the fastest nearby enemy is slowed.
@@ -1119,7 +1339,7 @@ class TypingArena {
       const dy = player.y - enemy.y;
       const dist = Math.hypot(dx, dy) || 1;
       enemy.facing = dx < -2 ? -1 : (dx > 2 ? 1 : (enemy.facing || 1));
-      let speed = enemy.speed * (enemy.type === 'runner' ? 1 + Math.min(0.28, enemy.age * 0.018) : 1);
+      let speed = enemy.speed;
       if (this.spotlightTargetId === enemy.id) speed *= [0, .85, .8, .75][spotlightLevel];
       const barbedLevel = this.getCardLevel('barbed-wire');
       if (barbedLevel && dist <= player.radius + 150) speed *= [0, .8, .75, .7][barbedLevel];
@@ -1158,6 +1378,7 @@ class TypingArena {
       if (this.targetId === enemy.id) {
         this.targetId = null;
         this.typed = '';
+        this.resetTypingSample();
       }
       this.emit(damage > 0 ? 'breach' : 'breach-blocked', { enemyId: enemy.id, damage, health: this.health, x: enemy.x, y: enemy.y, blockedBy, shields: this.shieldCharges });
       if (this.health <= 0) {
@@ -1182,6 +1403,15 @@ class TypingArena {
       enemies: this.enemies.length, typed: this.typed,
       targetWord: target?.word || '', targetId: target?.id || null,
       shieldCharges: this.shieldCharges, overdriveCharge: this.overdriveCharge,
+      adaptation: {
+        active: this.adaptation.active,
+        tier: this.adaptation.tier,
+        sampleCount: this.typingSamples.length,
+        sampleRequired: ADAPTATION_SAMPLE_SIZE,
+        wpm: this.adaptation.wpm,
+        accuracy: this.adaptation.accuracy,
+        pendingTier: this.adaptation.pendingTier
+      },
       activeCards: { ...this.cardLevels }
     };
   }
@@ -1208,7 +1438,8 @@ const elements = {
   start: $('startButton'), resume: $('resumeButton'), restart: $('restartButton'), pause: $('pauseButton'),
   reset: $('resetButton'), difficulty: $('difficultySelect'), waveBanner: $('waveBanner'),
   canvasFrame: $('canvasFrame'), soundButton: $('soundButton'), soundLabel: $('soundLabel'),
-  upgradeOverlay: $('upgradeOverlay'), upgradeCards: $('upgradeCards')
+  musicButton: $('musicButton'), backgroundMusic: $('backgroundMusic'),
+  upgradeOverlay: $('upgradeOverlay'), upgradeCards: $('upgradeCards'), adaptation: $('adaptationBadge')
 };
 
 const arena = new TypingArena({ difficulty: elements.difficulty.value });
@@ -1231,6 +1462,7 @@ for (const [name, path] of Object.entries(spritePaths)) {
 let lastFrame = 0;
 let rafId = 0;
 let soundEnabled = false;
+let musicEnabled = true;
 let audioContext = null;
 let visualShots = [];
 let playerShot = null;
@@ -1263,6 +1495,29 @@ function updateBest() {
   bestScore = Math.max(bestScore, arena.score);
   elements.bestStart.textContent = bestScore.toLocaleString('ru-RU');
   elements.bestEnd.textContent = bestScore.toLocaleString('ru-RU');
+  try { localStorage.setItem('lastStandBest', String(bestScore)); } catch { /* Persistent record is optional. */ }
+}
+
+function updateMusicButton() {
+  elements.musicButton.classList.toggle('is-active', musicEnabled);
+  elements.musicButton.textContent = musicEnabled ? '♪' : '♫';
+  elements.musicButton.title = musicEnabled ? 'Фоновая музыка: включена' : 'Фоновая музыка: выключена';
+  elements.musicButton.setAttribute('aria-label', musicEnabled ? 'Выключить фоновую музыку' : 'Включить фоновую музыку');
+}
+
+function startBackgroundMusic() {
+  if (!musicEnabled || !elements.backgroundMusic) return;
+  elements.backgroundMusic.volume = 0.28;
+  const playback = elements.backgroundMusic.play();
+  if (playback && typeof playback.catch === 'function') {
+    playback.catch(() => {
+      elements.feedback.textContent = 'МУЗЫКА НЕ ЗАГРУЗИЛАСЬ — ПРОВЕРЬ ФАЙЛ ASSETS';
+    });
+  }
+}
+
+function pauseBackgroundMusic() {
+  elements.backgroundMusic?.pause?.();
 }
 
 function showOverlay(name) {
@@ -1284,6 +1539,7 @@ function startGame() {
   lastFrame = performance.now();
   updateHUD(true);
   sound(620, .1, 'triangle', .025);
+  startBackgroundMusic();
   cancelAnimationFrame(rafId);
   rafId = requestAnimationFrame(loop);
 }
@@ -1291,6 +1547,7 @@ function startGame() {
 function pauseGame() {
   if (arena.mode !== 'playing') return;
   arena.pause();
+  pauseBackgroundMusic();
   showOverlay('pause');
   elements.status.textContent = 'ПАУЗА';
   elements.pause.textContent = '▶';
@@ -1298,6 +1555,7 @@ function pauseGame() {
 function resumeGame() {
   if (arena.mode !== 'paused') return;
   arena.resume();
+  startBackgroundMusic();
   showOverlay('none');
   elements.status.textContent = 'ОСАДА ИДЁТ';
   elements.pause.textContent = 'Ⅱ';
@@ -1306,6 +1564,8 @@ function resumeGame() {
 }
 function resetToTitle() {
   arena.reset();
+  pauseBackgroundMusic();
+  if (elements.backgroundMusic) elements.backgroundMusic.currentTime = 0;
   showOverlay('start');
   elements.pause.disabled = true;
   elements.status.textContent = 'ОСАДА НЕ НАЧАЛАСЬ';
@@ -1359,6 +1619,13 @@ function onEngineEvent(event) {
     ringEffects.push({ x: arena.world.player.x, y: arena.world.player.y, r: 10, max: 85, t: 0, life: .36, color: '#ff557a' });
     sound(85, .24, 'sawtooth', .055);
     elements.feedback.textContent = `ПРОРЫВ! ЯДРО ПОЛУЧИЛО ${Math.round(e.damage)} УРОНА`;
+  } else if (e.type === 'adaptation') {
+    const labels = {
+      support: 'ЩАДЯЩИЙ ТЕМП', standard: 'СТАНДАРТ',
+      challenge: 'УСЛОЖНЁННЫЙ', mastery: 'МАСТЕРСКИЙ'
+    };
+    elements.feedback.textContent = `АДАПТАЦИЯ: ${labels[e.tier] || e.label} · ${e.wpm} WPM · ${e.accuracy}% ТОЧНОСТИ`;
+    sound(e.tier === 'support' ? 460 : 780, .16, 'sine', .025);
   } else if (e.type === 'wave') {
     waveBannerTimer = 1.65;
     elements.waveBanner.innerHTML = `ВОЛНА <strong>${String(e.wave).padStart(2, '0')}</strong>`;
@@ -1405,6 +1672,7 @@ function onEngineEvent(event) {
     floatingTexts.push({ x: arena.world.player.x, y: arena.world.player.y - 65, text: e.blockedBy === 'generator' ? 'ГЕНЕРАТОР СПАС!' : e.blockedBy === 'clean-series' ? 'ЩИТ ПОГЛОТИЛ УДАР' : 'ПРОРЫВ СМЯГЧЁН', color: '#79e9ef', t: 0, life: 1.1 });
     sound(340, .12, 'triangle', .03);
   } else if (e.type === 'gameover') {
+    pauseBackgroundMusic();
     showOverlay('over');
     elements.pause.disabled = true;
     elements.status.textContent = 'БАШНЯ ПАЛА';
@@ -1412,7 +1680,6 @@ function onEngineEvent(event) {
     elements.finalKills.textContent = e.kills;
     elements.finalWave.textContent = e.wave;
     updateBest();
-    try { localStorage.setItem('lastStandBest', String(bestScore)); } catch { /* Persistent record is optional. */ }
     elements.pause.textContent = 'Ⅱ';
     sound(65, .5, 'sawtooth', .05);
   }
@@ -1539,11 +1806,11 @@ function drawPlayer(time) {
   const shooting = Boolean(playerShot);
   const recoil = shooting ? Math.sin((1 - playerShot.timer / playerShot.duration) * Math.PI) * 2.6 : 0;
   ctx.save();
-  const aura = ctx.createRadialGradient(p.x, p.y + 5, 6, p.x, p.y + 5, 112);
+  const aura = ctx.createRadialGradient(p.x, p.y + 5, 3, p.x, p.y + 5, 56);
   aura.addColorStop(0, flash ? 'rgba(255,85,122,.30)' : 'rgba(92,225,199,.17)');
   aura.addColorStop(1, 'rgba(92,225,199,0)');
   ctx.fillStyle = aura;
-  ctx.beginPath(); ctx.ellipse(p.x, p.y + 5, 112, 78, 0, 0, Math.PI * 2); ctx.fill();
+  ctx.beginPath(); ctx.ellipse(p.x, p.y + 5, 56, 39, 0, 0, Math.PI * 2); ctx.fill();
 
   // Compact defensive radius: the tower no longer overwhelms the approaching horde.
   ctx.strokeStyle = arena.combo >= 3
@@ -1551,7 +1818,7 @@ function drawPlayer(time) {
     : 'rgba(103,206,191,.18)';
   ctx.lineWidth = arena.combo >= 3 ? 2.3 : 1.2;
   ctx.setLineDash(arena.combo >= 3 ? [7, 6] : [3, 9]);
-  ctx.beginPath(); ctx.ellipse(p.x, p.y + 14, 96, 66, 0, 0, Math.PI * 2); ctx.stroke();
+  ctx.beginPath(); ctx.ellipse(p.x, p.y + 7, 48, 33, 0, 0, Math.PI * 2); ctx.stroke();
   ctx.setLineDash([]);
 
   const tower = sprites.defender;
@@ -1560,11 +1827,11 @@ function drawPlayer(time) {
     ctx.shadowColor = flash ? '#ff557a' : '#55c9bd';
     ctx.shadowBlur = flash ? 24 : 12;
     ctx.filter = flash ? 'brightness(1.45) saturate(1.2)' : 'none';
-    ctx.drawImage(tower, p.x - 75, p.y - 82 + recoil, 150, 164);
+    ctx.drawImage(tower, p.x - 37.5, p.y - 41 + recoil * 0.5, 75, 82);
     ctx.restore();
   } else {
     ctx.fillStyle = '#294251'; ctx.strokeStyle = '#91aaa8'; ctx.lineWidth = 3;
-    ctx.beginPath(); ctx.moveTo(p.x - 60, p.y - 3); ctx.lineTo(p.x, p.y - 31); ctx.lineTo(p.x + 60, p.y - 3); ctx.lineTo(p.x, p.y + 31); ctx.closePath(); ctx.fill(); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(p.x - 30, p.y - 1.5); ctx.lineTo(p.x, p.y - 15.5); ctx.lineTo(p.x + 30, p.y - 1.5); ctx.lineTo(p.x, p.y + 15.5); ctx.closePath(); ctx.fill(); ctx.stroke();
   }
 
   if (shooting) {
@@ -1792,6 +2059,24 @@ function updateHUD(force = false) {
   elements.accuracy.textContent = `${Math.round(stats.accuracy)}%`;
   elements.kps.textContent = stats.kps.toFixed(1);
   if (elements.xp) elements.xp.textContent = stats.xp.toLocaleString('ru-RU');
+  if (elements.adaptation) {
+    const adaptive = stats.adaptation;
+    if (stats.wave >= 5 && !adaptive.active) {
+      elements.adaptation.classList.remove('is-hidden');
+      elements.adaptation.removeAttribute?.('data-tier');
+      elements.adaptation.textContent = `КАЛИБРОВКА ${adaptive.sampleCount}/${adaptive.sampleRequired}`;
+      elements.adaptation.title = 'Адаптация начнётся с пятой волны после 15 завершённых текстовых целей';
+    } else if (adaptive.active) {
+      const labels = { support: 'ЩАДЯЩИЙ ТЕМП', standard: 'СТАНДАРТ', challenge: 'УСЛОЖНЁННЫЙ', mastery: 'МАСТЕРСКИЙ' };
+      elements.adaptation.classList.remove('is-hidden');
+      elements.adaptation.dataset.tier = adaptive.tier;
+      elements.adaptation.textContent = `АДАПТАЦИЯ · ${labels[adaptive.tier] || adaptive.tier.toUpperCase()}`;
+      elements.adaptation.title = `${Math.round(adaptive.wpm)} WPM · точность ${Math.round(adaptive.accuracy)}% · последние ${adaptive.sampleRequired} целей; переоценка каждые 15 целей`;
+    } else {
+      elements.adaptation.classList.add('is-hidden');
+      elements.adaptation.textContent = '';
+    }
+  }
   updateWordDisplay(stats);
   if (force) updateBest();
 }
@@ -1848,6 +2133,12 @@ elements.resume.addEventListener('click', resumeGame);
 elements.restart.addEventListener('click', startGame);
 elements.pause.addEventListener('click', () => arena.mode === 'paused' ? resumeGame() : pauseGame());
 elements.reset.addEventListener('click', resetToTitle);
+elements.musicButton.addEventListener('click', () => {
+  musicEnabled = !musicEnabled;
+  updateMusicButton();
+  if (musicEnabled) startBackgroundMusic();
+  else pauseBackgroundMusic();
+});
 elements.soundButton.addEventListener('click', () => {
   soundEnabled = !soundEnabled;
   elements.soundLabel.textContent = soundEnabled ? 'ЗВУК ВКЛ' : 'ЗВУК ВЫКЛ';
@@ -1858,6 +2149,7 @@ elements.soundButton.addEventListener('click', () => {
 
 elements.bestStart.textContent = bestScore.toLocaleString('ru-RU');
 elements.bestEnd.textContent = bestScore.toLocaleString('ru-RU');
+updateMusicButton();
 updateHUD(true);
 draw(0);
 
