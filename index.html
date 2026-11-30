@@ -1670,6 +1670,7 @@ function translateDOM(root=document.body) {
 function applyLocale(locale) {
   currentLocale=locale==='en'?'en':'ru';
   document.documentElement.lang=currentLocale;
+  document.title=currentLocale==='en'?'Type. Defend the tower. — LAST STAND':'Печатай. Защищай башню. — LAST STAND';
   try { localStorage.setItem('lastStandLocale',currentLocale); } catch {}
   ALL_TEXTS=[...new Set(currentLocale==='en'?[...EN_WORDS,...EN_PHRASES]:[...WORDS,...PHRASES])];
   const ru=$('langRu'), en=$('langEn');
@@ -1718,8 +1719,8 @@ try { applyLocale(localStorage.getItem('lastStandLocale') || 'ru'); } catch { ap
 function updateMusicButton() {
   elements.musicButton.classList.toggle('is-active', musicEnabled);
   elements.musicButton.textContent = musicEnabled ? '♪' : '♫';
-  elements.musicButton.title = musicEnabled ? 'Фоновая музыка: включена' : 'Фоновая музыка: выключена';
-  elements.musicButton.setAttribute('aria-label', musicEnabled ? 'Выключить фоновую музыку' : 'Включить фоновую музыку');
+  elements.musicButton.title = currentLocale === 'en' ? (musicEnabled ? 'Background music: on' : 'Background music: off') : (musicEnabled ? 'Фоновая музыка: включена' : 'Фоновая музыка: выключена');
+  elements.musicButton.setAttribute('aria-label', currentLocale === 'en' ? (musicEnabled ? 'Mute background music' : 'Enable background music') : (musicEnabled ? 'Выключить фоновую музыку' : 'Включить фоновую музыку'));
 }
 
 function startBackgroundMusic() {
@@ -2275,16 +2276,18 @@ function updateHUD(force = false) {
   elements.wpm.textContent = Math.round(stats.wpm);
   elements.accuracy.textContent = `${Math.round(stats.accuracy)}%`;
   elements.kps.textContent = stats.kps.toFixed(1);
-  if (elements.xp) elements.xp.textContent = stats.xp.toLocaleString('ru-RU');
+  if (elements.xp) elements.xp.textContent = stats.xp.toLocaleString(currentLocale === 'en' ? 'en-US' : 'ru-RU');
   if (elements.adaptation) {
     const adaptive = stats.adaptation;
     if (stats.wave >= 5 && !adaptive.active) {
       elements.adaptation.classList.remove('is-hidden');
       elements.adaptation.removeAttribute?.('data-tier');
       elements.adaptation.textContent = `КАЛИБРОВКА ${adaptive.sampleCount}/${adaptive.sampleRequired}`;
-      elements.adaptation.title = 'Адаптация начнётся с пятой волны после 15 завершённых текстовых целей';
+      elements.adaptation.title = currentLocale === 'en' ? 'Adaptive difficulty starts at wave 5 after 15 completed targets' : 'Адаптация начнётся с пятой волны после 15 завершённых текстовых целей';
     } else if (adaptive.active) {
-      const labels = { support: 'ЩАДЯЩИЙ ТЕМП', standard: 'СТАНДАРТ', challenge: 'УСЛОЖНЁННЫЙ', mastery: 'МАСТЕРСКИЙ' };
+      const labels = currentLocale === 'en'
+        ? { support: 'EASY PACE', standard: 'STANDARD', challenge: 'CHALLENGE', mastery: 'MASTERY' }
+        : { support: 'ЩАДЯЩИЙ ТЕМП', standard: 'СТАНДАРТ', challenge: 'УСЛОЖНЁННЫЙ', mastery: 'МАСТЕРСКИЙ' };
       elements.adaptation.classList.remove('is-hidden');
       elements.adaptation.dataset.tier = adaptive.tier;
       elements.adaptation.textContent = `АДАПТАЦИЯ · ${labels[adaptive.tier] || adaptive.tier.toUpperCase()}`;
