@@ -259,7 +259,7 @@ canvas { display: block; width: auto; height: 100%; max-width: 100%; max-height:
       </div>
       <div class="top-actions">
         <div class="live-indicator"><i></i><span id="statusText" class="sr-only" aria-live="polite">ОСАДА НЕ НАЧАЛАСЬ</span></div>
-        <div class="top-language" role="group" aria-label="Language"><button type="button" id="langRu" class="active" aria-pressed="true">RU</button><button type="button" id="langEn" aria-pressed="false">EN</button></div>
+        <div class="top-language" role="group" aria-label="Язык"><button type="button" id="langRu" class="active" aria-pressed="true">RU</button><button type="button" id="langEn" aria-pressed="false">EN</button></div>
         <button class="icon-btn music-btn" id="musicButton" title="Фоновая музыка: включена" aria-label="Выключить фоновую музыку">♪</button>
         <button class="icon-btn" id="soundButton" title="Звуковые эффекты включены/выключены" aria-label="Переключить звуковые эффекты">✦</button>
         <button class="icon-btn" id="pauseButton" title="Пауза" aria-label="Пауза" disabled>Ⅱ</button>
@@ -274,7 +274,7 @@ canvas { display: block; width: auto; height: 100%; max-width: 100%; max-height:
           <div class="hud-label"><span class="hud-dot red"></span> БАШНЯ</div>
           <div class="health-line"><strong id="healthValue">100</strong><span>%</span><div class="health-track"><i id="healthBar"></i></div></div>
         </div>
-        <div class="hud-card"><div class="hud-label">ВОЛНА</div><div class="hud-value" id="waveValue">—</div></div>
+        <div class="hud-card"><div class="hud-label">ДЕНЬ</div><div class="hud-value" id="waveValue">—</div></div>
         <div class="hud-card"><div class="hud-label">УБИЙСТВА</div><div class="hud-value" id="killsValue">0</div></div>
         <div class="hud-card"><div class="hud-label">ОЧКИ</div><div class="hud-value" id="scoreValue">000000</div></div>
         <div class="hud-card combo-card"><div class="hud-label">КОМБО</div><div class="hud-value combo-value" id="comboValue">×0</div></div>
@@ -315,7 +315,7 @@ canvas { display: block; width: auto; height: 100%; max-width: 100%; max-height:
             <div class="gameover-stats">
               <div><span>ОЧКИ</span><strong id="finalScore">0</strong></div>
               <div><span>УБИЙСТВА</span><strong id="finalKills">0</strong></div>
-              <div><span>ВОЛНА</span><strong id="finalWave">1</strong></div>
+              <div><span>ДЕНЬ</span><strong id="finalWave">1</strong></div>
             </div>
             <button class="start-button" id="restartButton"><span>ЕЩЁ РАЗ</span><b>↗</b></button>
             <div class="best-record"><span>ЛУЧШИЙ РЕЗУЛЬТАТ</span><strong id="bestScoreEnd">0</strong></div>
@@ -334,7 +334,7 @@ canvas { display: block; width: auto; height: 100%; max-width: 100%; max-height:
             <h2>ВЫБЕРИ УЛУЧШЕНИЕ</h2>
             <div class="upgrade-cards" id="upgradeCards"></div>
           </div>
-          <div class="wave-banner" id="waveBanner">ВОЛНА <strong>02</strong></div>
+          <div class="wave-banner" id="waveBanner">ДЕНЬ <strong>02</strong></div>
         </div>
       </section>
 
@@ -446,7 +446,7 @@ const UPGRADE_CARDS = [
   { id: 'armor-piercer', name: 'Бронебойный сердечник', category: 'weapon', rarity: 'rare', icon: '◆', levels: [
     'Уничтожение громилы или бронированного зомби выпускает пробивной выстрел по следующей крупной цели.',
     'Пробивной выстрел наносит 2 единицы текстового урона.',
-    'Пробивной выстрел срабатывает дважды за волну.'
+    'Пробивной выстрел срабатывает дважды за день.'
   ]},
   { id: 'double-magazine', name: 'Двойной магазин', category: 'weapon', rarity: 'common', icon: 'Ⅱ', levels: [
     'После 3 чистых убийств следующая завершённая цель выпускает дополнительный выстрел.',
@@ -466,9 +466,9 @@ const UPGRADE_CARDS = [
 
   // Tower defense
   { id: 'sandbags', name: 'Мешки с песком', category: 'defense', rarity: 'common', icon: '▰', levels: [
-    'Первый прорыв каждой волны наносит на 50% меньше урона.',
-    'Первые 2 прорыва каждой волны наносят на 50% меньше урона.',
-    'Первые 2 прорыва каждой волны наносят на 60% меньше урона.'
+    'Первый прорыв каждого дня наносит на 50% меньше урона.',
+    'Первые 2 прорыва каждого дня наносят на 50% меньше урона.',
+    'Первые 2 прорыва каждого дня наносят на 60% меньше урона.'
   ]},
   { id: 'spotlight', name: 'Прожектор', category: 'defense', rarity: 'rare', icon: '✧', levels: [
     'Самый быстрый враг в радиусе башни движется на 15% медленнее.',
@@ -1706,11 +1706,11 @@ const EN_TRANSLATIONS = {
 'ОСАДА НЕ НАЧАЛАСЬ':'SIEGE NOT STARTED','ОСАДА ИДЁТ':'SIEGE IN PROGRESS','ПАУЗА':'PAUSED','ОСАДА':'SIEGE',
 'ЛУЧШИЙ РЕЗУЛЬТАТ':'BEST SCORE','РЕКОРД':'BEST SCORE','Печатай.':'Type.','Защищай башню.':'Defend the tower.','ТРЕНИРОВКА':'TRAINING','НОРМАЛЬНО':'NORMAL','БЕЗ ПОЩАДЫ':'NO MERCY','СЛОЖНОСТЬ':'DIFFICULTY','НАЧАТЬ':'START','ОРДА ПРИБЛИЖАЕТСЯ':'THE HORDE IS APPROACHING',
 'Игровая статистика':'Game statistics','Звуковые эффекты включены/выключены':'Sound effects on/off','Переключить звуковые эффекты':'Toggle sound effects','Пауза':'Pause','Заново':'Restart','Арена: защитник на башне отбивается от зомби. Каждая правильно введённая буква наносит урон.':'Arena: a tower defender fights off zombies. Every correctly typed letter deals damage.',
-'Выбор улучшения':'Choose an upgrade','Ввод слов и предложений':'Word and phrase input','БАШНЯ':'TOWER','ВОЛНА':'WAVE','УБИЙСТВА':'KILLS','ОЧКИ':'SCORE','КОМБО':'COMBO',
-'ОБОРОНА БАШНИ':'TOWER DEFENSE','ОРДА ПРИБЛИЖАЕТСЯ':'THE HORDE IS APPROACHING','Печатай. Защищай башню.':'Type. Defend the tower.','СЛОЖНОСТЬ':'DIFFICULTY','ЦЕЛЬ':'TARGET','КАЛИБРОВКА':'CALIBRATION','ВОЛНА':'WAVE','ЗАЩИТА':'DEFENSE','ОРУЖИЕ':'WEAPONS','ПЕЧАТЬ':'TYPING','ЗАЩИТА БАШНИ':'TOWER DEFENSE','МАСТЕРСТВО ПЕЧАТИ':'TYPING MASTERY','НОВАЯ КАРТА · I':'NEW CARD · I','УЛУЧШЕНИЕ':'UPGRADE',' УРОНА':' DAMAGE','ЗАРЯЖЕН':'CHARGED','Бой начался':'Battle started','НЕТ СЛОВА С ТАКОЙ БУКВЫ — ИЩИ ДРУГУЮ ЦЕЛЬ':'NO WORD STARTS WITH THAT LETTER — PICK ANOTHER TARGET','ДЛЯ ИСПРАВЛЕНИЯ':'TO CORRECT','БЕЗ ПОТЕРИ ЗДОРОВЬЯ':'WITHOUT HEALTH LOSS','УРОВЕНЬ':'LEVEL','СРАБОТАЛО':'TRIGGERED','ЗАРЯЖЕНО':'CHARGED','ВЫБРАНА':'SELECTED','БАШНЯ ДОЛЖНА ВЫСТОЯТЬ':'THE TOWER MUST STAND',
+'Выбор улучшения':'Choose an upgrade','Ввод слов и предложений':'Word and phrase input','БАШНЯ':'TOWER','ДЕНЬ':'DAY','УБИЙСТВА':'KILLS','ОЧКИ':'SCORE','КОМБО':'COMBO',
+'ОБОРОНА БАШНИ':'TOWER DEFENSE','ОРДА ПРИБЛИЖАЕТСЯ':'THE HORDE IS APPROACHING','Печатай. Защищай башню.':'Type. Defend the tower.','СЛОЖНОСТЬ':'DIFFICULTY','ЦЕЛЬ':'TARGET','КАЛИБРОВКА':'CALIBRATION','ДЕНЬ':'DAY','ЗАЩИТА':'DEFENSE','ОРУЖИЕ':'WEAPONS','ПЕЧАТЬ':'TYPING','ЗАЩИТА БАШНИ':'TOWER DEFENSE','МАСТЕРСТВО ПЕЧАТИ':'TYPING MASTERY','НОВАЯ КАРТА · I':'NEW CARD · I','УЛУЧШЕНИЕ':'UPGRADE',' УРОНА':' DAMAGE','ЗАРЯЖЕН':'CHARGED','Бой начался':'Battle started','НЕТ СЛОВА С ТАКОЙ БУКВЫ — ИЩИ ДРУГУЮ ЦЕЛЬ':'NO WORD STARTS WITH THAT LETTER — PICK ANOTHER TARGET','ДЛЯ ИСПРАВЛЕНИЯ':'TO CORRECT','БЕЗ ПОТЕРИ ЗДОРОВЬЯ':'WITHOUT HEALTH LOSS','УРОВЕНЬ':'LEVEL','СРАБОТАЛО':'TRIGGERED','ЗАРЯЖЕНО':'CHARGED','ВЫБРАНА':'SELECTED','БАШНЯ ДОЛЖНА ВЫСТОЯТЬ':'THE TOWER MUST STAND',
 'СЛОЖНОСТЬ':'DIFFICULTY','ТРЕНИРОВКА':'TRAINING','НОРМАЛЬНО':'NORMAL','БЕЗ ПОЩАДЫ':'NO MERCY','НАЧАТЬ':'START GAME',
 'ЛУЧШИЙ РЕЗУЛЬТАТ':'BEST SCORE','ОЧКОВ':'POINTS','ПЕРЕДЫШКА':'BREATHER','ПРОДОЛЖИТЬ':'RESUME','БАШНЯ ПАЛА':'THE TOWER HAS FALLEN',
-'КОНЕЦ ОБОРОНЫ':'END OF DEFENSE','ЕЩЁ РАЗ':'PLAY AGAIN','РЕКОРД':'RECORD','ПЕРЕДЫШКА МЕЖДУ ВОЛНАМИ':'BREATHER BETWEEN WAVES',
+'КОНЕЦ ОБОРОНЫ':'END OF DEFENSE','ЕЩЁ РАЗ':'PLAY AGAIN','РЕКОРД':'RECORD','ПЕРЕДЫШКА МЕЖДУ ДНЯМИ':'BREATHER BETWEEN DAYS',
 'ВЫБЕРИ УЛУЧШЕНИЕ':'CHOOSE AN UPGRADE','ОДНА КАРТА ИЗ ТРЁХ · ПОВТОРНЫЕ КАРТЫ УСИЛИВАЮТСЯ':'ONE OF THREE CARDS · DUPLICATES BECOME STRONGER',
 'КЛАВИШИ 1 · 2 · 3':'KEYS 1 · 2 · 3','ЦЕЛЬ':'TARGET','НАЧНИ ПЕЧАТАТЬ':'START TYPING','ТОЧНОСТЬ':'ACCURACY','КЛАВ/СЕК':'KEYS/SEC','ОПЫТ · XP':'XP',
 'ШАТКИЙ':'SHAMBLER','БЕГУН':'RUNNER','ГРОМИЛА':'BRUTE','БРОНЕВИК':'ARMORED','ВОЖАК':'ALPHA',
@@ -1724,7 +1724,7 @@ const EN_TRANSLATIONS = {
 'Убийство словом от 7 букв наносит 1 урон врагам рядом с целью.':'Killing an enemy with a 7+ letter word deals 1 damage to nearby enemies.',
 'Взрыв наносит 2 урона.':'The explosion deals 2 damage.','Радиус взрыва увеличен; длинные слова наносят ещё +1 урон.':'Blast radius increased; long words deal +1 extra damage.',
 'Уничтожение громилы или бронированного зомби выпускает пробивной выстрел по следующей крупной цели.':'Killing a brute or armored zombie fires a piercing shot at the next heavy target.',
-'Пробивной выстрел наносит 2 единицы текстового урона.':'Piercing shot deals 2 typing damage.','Пробивной выстрел срабатывает дважды за волну.':'Piercing shot triggers twice per wave.',
+'Пробивной выстрел наносит 2 единицы текстового урона.':'Piercing shot deals 2 typing damage.','Пробивной выстрел срабатывает дважды за день.':'Piercing shot triggers twice per day.',
 'После 3 чистых убийств следующая завершённая цель выпускает дополнительный выстрел.':'After 3 clean kills, the next completed target fires an extra shot.',
 'После 2 чистых убийств дополнительный выстрел заряжен.':'After 2 clean kills, the extra shot is charged.','Дополнительный выстрел наносит 2 единицы текстового урона.':'The extra shot deals 2 typing damage.',
 'Убитый бегун оставляет огонь на 3 секунды. Враги в зоне получают 1 урон.':'A killed runner leaves fire for 3 seconds. Enemies in the area take 1 damage.',
@@ -1732,9 +1732,9 @@ const EN_TRANSLATIONS = {
 'Слово без Backspace даёт +5 очков и заряд Overdrive.':'A word typed without Backspace grants +5 points and an Overdrive charge.',
 'Слово без Backspace даёт +8 очков и заряд Overdrive.':'A word typed without Backspace grants +8 points and an Overdrive charge.',
 'Слово без Backspace даёт +12 очков и 2 заряда Overdrive.':'A word typed without Backspace grants +12 points and 2 Overdrive charges.',
-'Первый прорыв каждой волны наносит на 50% меньше урона.':'The first breach each wave deals 50% less damage.',
-'Первые 2 прорыва каждой волны наносят на 50% меньше урона.':'The first 2 breaches each wave deal 50% less damage.',
-'Первые 2 прорыва каждой волны наносят на 60% меньше урона.':'The first 2 breaches each wave deal 60% less damage.',
+'Первый прорыв каждого дня наносит на 50% меньше урона.':'The first breach each day deals 50% less damage.',
+'Первые 2 прорыва каждого дня наносят на 50% меньше урона.':'The first 2 breaches each day deal 50% less damage.',
+'Первые 2 прорыва каждого дня наносят на 60% меньше урона.':'The first 2 breaches each day deal 60% less damage.',
 'Самый быстрый враг в радиусе башни движется на 15% медленнее.':'The fastest enemy in tower range moves 15% slower.',
 'Самый быстрый враг движется на 20% медленнее.':'The fastest enemy moves 20% slower.',
 'Самый быстрый враг движется на 25% медленнее; радиус света увеличен.':'The fastest enemy moves 25% slower; spotlight radius increased.',
@@ -1765,7 +1765,7 @@ const EN_TRANSLATIONS = {
 'ОБЫЧНАЯ':'COMMON','РЕДКАЯ':'RARE','ЭПИЧЕСКАЯ':'EPIC',
 'ЗВУК ВКЛ':'SOUND ON','ЗВУК ВЫКЛ':'SOUND OFF','Выключить звук':'Mute sound','Включить звук':'Enable sound',
 'Выключить фоновую музыку':'Mute background music','Включить фоновую музыку':'Enable background music','Фоновая музыка: включена':'Background music: on','Фоновая музыка: выключена':'Background music: off',
-'БАШНЯ':'TOWER','ВОЛНА':'WAVE','УБИЙСТВА':'KILLS','ОЧКИ':'SCORE','КОМБО':'COMBO',
+'БАШНЯ':'TOWER','ДЕНЬ':'DAY','УБИЙСТВА':'KILLS','ОЧКИ':'SCORE','КОМБО':'COMBO',
 'ЦЕЛЬ':'TARGET','ТОЧНОСТЬ':'ACCURACY','КЛАВ/СЕК':'KEYS/SEC','ОПЫТ · XP':'XP','НАЧНИ ПЕЧАТАТЬ':'START TYPING',
 'ОБОРОНА БАШНИ':'TOWER DEFENSE','ПЕЧАТАЙ':'TYPE','СИМВОЛОВ — ПРОДОЛЖАЙ':'CHARACTERS — KEEP GOING',
 'ОШИБКА: НУЖНА БУКВА':'ERROR: EXPECTED LETTER','НЕТ СЛОВА С ТАКОЙ БУКВЫ — ИЩИ ДРУГУЮ ЦЕЛЬ':'NO WORD STARTS WITH THAT LETTER — PICK ANOTHER TARGET',
@@ -1779,10 +1779,14 @@ const EN_TRANSLATIONS = {
 'КОЛЮЧИЙ ПЕРИМЕТР + ПОЛЕВОЙ МЕДИК':'BARBED PERIMETER + FIELD MEDIC','МОТОРНАЯ ПАМЯТЬ + ХЛАДНОКРОВИЕ':'MUSCLE MEMORY + COOL HEAD',
 'РИКОШЕТ + РОВНЫЙ РИТМ':'RICOCHET + STEADY RHYTHM','РАЗРЫВНЫЕ ПАТРОНЫ + ДЛИННАЯ ДИСТАНЦИЯ':'EXPLOSIVE ROUNDS + LONG HAUL',
 'ПРОЖЕКТОР + МЕТКИЙ ВЫСТРЕЛ':'SPOTLIGHT + SHARPSHOOTER',
+  'Язык':'Language','Найденная история':'Found story','НАЙДЕНА ИСТОРИЯ':'FOUND STORY',
+  'Прочитай историю, затем выбери улучшение.':'Read the story, then choose an upgrade.',
+  'Не удалось запустить игру. Перезагрузи страницу.':'Could not start the game. Please reload the page.',
+  'Ошибка игры. Перезагрузи страницу и попробуй снова.':'A game error occurred. Reload the page to try again.'
 };
 const EN_PREFIX = [
-['ЦЕЛЬ ВЫБРАНА:','TARGET SELECTED:'],['Цель выбрана:','Target selected:'],['ВОЛНА ','WAVE '],['ЦЕЛЬ ВЫБРАНА','TARGET SELECTED'],['ОСТАЛОСЬ ','REMAINING '],['СЕРИЯ ×','STREAK ×'],['ПРОРЫВ! ЯДРО ПОЛУЧИЛО ','BREACH! CORE TOOK '],
-['АДАПТАЦИЯ:','ADAPTATION:'],['ВОЛНА ','WAVE '],['ВОЛНА: ВЫБЕРИ ОДНУ КАРТУ','WAVE: CHOOSE ONE CARD'],
+['ЦЕЛЬ ВЫБРАНА:','TARGET SELECTED:'],['Цель выбрана:','Target selected:'],['ДЕНЬ ','DAY '],['ЦЕЛЬ ВЫБРАНА','TARGET SELECTED'],['ОСТАЛОСЬ ','REMAINING '],['СЕРИЯ ×','STREAK ×'],['ПРОРЫВ! ЯДРО ПОЛУЧИЛО ','BREACH! CORE TOOK '],
+['АДАПТАЦИЯ:','ADAPTATION:'],['ДЕНЬ ','DAY '],['ДЕНЬ: ВЫБЕРИ ОДНУ КАРТУ','DAY: CHOOSE ONE CARD'],
 ['КАЛИБРОВКА ','CALIBRATING '],['АДАПТАЦИЯ · ','ADAPTATION · '],['СИМВОЛОВ — ПРОДОЛЖАЙ','CHARACTERS — KEEP GOING'],
 ['ОШИБКА: НУЖНА БУКВА','ERROR: EXPECTED LETTER'],['СИНЕРГИЯ:','SYNERGY:'],['УЛУЧШЕНИЕ ','UPGRADE '],['КЛАВИША ','KEY '],
 ['ПРОТИВНИКИ СТАЛИ ОПАСНЕЕ','ENEMIES ARE MORE DANGEROUS'],
@@ -1853,7 +1857,6 @@ function applyLocale(locale) {
   if(gameTitle) gameTitle.innerHTML=currentLocale==='en'?'Type.<br>Defend the tower.':'Печатай.<br>Защищай башню.';
   elements.bestStart.textContent=bestScore.toLocaleString(currentLocale==='en'?'en-US':'ru-RU');
   elements.bestEnd.textContent=bestScore.toLocaleString(currentLocale==='en'?'en-US':'ru-RU');
-  if(gameTitle) gameTitle.innerHTML='Печатай.<br>Защищай башню.';
   translateDOM(document.body);
   const labels=currentLocale==='en'
     ? {drone:'SHAMBLER',runner:'RUNNER',brute:'BRUTE',tank:'ARMORED',boss:'ALPHA'}
@@ -2042,11 +2045,11 @@ function onEngineEvent(event) {
     sound(e.tier === 'support' ? 460 : 780, .16, 'sine', .025);
   } else if (e.type === 'wave') {
     waveBannerTimer = 1.65;
-    elements.waveBanner.innerHTML = `ВОЛНА <strong>${String(e.wave).padStart(2, '0')}</strong>`;
+    elements.waveBanner.innerHTML = `${currentLocale === 'en' ? 'DAY' : 'ДЕНЬ'} <strong>${String(e.wave).padStart(2, '0')}</strong>`;
     elements.waveBanner.classList.add('show');
     sound(700, .12, 'triangle', .04);
     setTimeout(() => elements.waveBanner.classList.remove('show'), 1550);
-    elements.feedback.textContent = `ВОЛНА ${e.wave}: ПРОТИВНИКИ СТАЛИ ОПАСНЕЕ`;
+    elements.feedback.textContent = `${currentLocale === 'en' ? 'DAY' : 'ДЕНЬ'} ${e.wave}: ${currentLocale === 'en' ? 'ENEMIES ARE MORE DANGEROUS' : 'ПРОТИВНИКИ СТАЛИ ОПАСНЕЕ'}`;
   } else if (e.type === 'story-found') {
     renderFoundStory(e.story, e.wave);
     showOverlay('story');
@@ -2059,8 +2062,8 @@ function onEngineEvent(event) {
     renderUpgradeCards(e.cards);
     showOverlay('upgrade');
     elements.pause.disabled = true;
-    elements.status.textContent = 'ВЫБЕРИ УЛУЧШЕНИЕ';
-    elements.feedback.textContent = `ВОЛНА ${e.wave}: ВЫБЕРИ ОДНУ КАРТУ`;
+    elements.status.textContent = currentLocale === 'en' ? 'CHOOSE AN UPGRADE' : 'ВЫБЕРИ УЛУЧШЕНИЕ';
+    elements.feedback.textContent = `${currentLocale === 'en' ? 'DAY' : 'ДЕНЬ'} ${e.wave}: ${currentLocale === 'en' ? 'CHOOSE ONE CARD' : 'ВЫБЕРИ ОДНУ КАРТУ'}`;
   } else if (e.type === 'upgrade-selected') {
     showOverlay('none');
     elements.pause.disabled = false;
@@ -2098,7 +2101,7 @@ function onEngineEvent(event) {
     showOverlay('over');
     elements.pause.disabled = true;
     elements.status.textContent = 'БАШНЯ ПАЛА';
-    elements.finalScore.textContent = e.score.toLocaleString('ru-RU');
+    elements.finalScore.textContent = e.score.toLocaleString(currentLocale === 'en' ? 'en-US' : 'ru-RU');
     elements.finalKills.textContent = e.kills;
     elements.finalWave.textContent = e.wave;
     updateBest();
@@ -2117,10 +2120,10 @@ function renderFoundStory(story, wave) {
   const backgroundFile = storyBackgrounds[story.format];
   const storyPanel = $('storyPanel');
   if (backgroundFile && storyPanel) {
-    const shade = 'rgba(3, 8, 14, .4)';
+    const shade = 'rgba(3, 8, 14, .6)';
     storyPanel.style.backgroundImage = `linear-gradient(${shade}, ${shade}), url("assets/sprites/${backgroundFile}")`;
   } else if (storyPanel) {
-    storyPanel.style.backgroundImage = 'linear-gradient(rgba(3, 8, 14, .4), rgba(3, 8, 14, .4))';
+    storyPanel.style.backgroundImage = 'linear-gradient(rgba(3, 8, 14, .6), rgba(3, 8, 14, .6))';
   }
   const formatLabels = currentLocale === 'en'
     ? { diary: 'FOUND DIARY', letter: 'FOUND LETTER', note: 'FOUND NOTE', radio: 'INTERCEPTED RADIO MESSAGE' }
@@ -2132,7 +2135,7 @@ function renderFoundStory(story, wave) {
   const location = story.location?.[locale] || story.location?.ru || '';
   $('storyMeta').textContent = [author, location].filter(Boolean).join(' · ');
   $('storyBody').textContent = story.body?.[locale] || story.body?.ru || '';
-  $('storyFoundAt').textContent = locale === 'en' ? `RECOVERED AFTER WAVE ${wave}` : `НАЙДЕНО ПОСЛЕ ВОЛНЫ ${wave}`;
+  $('storyFoundAt').textContent = locale === 'en' ? `RECOVERED AFTER DAY ${wave}` : `НАЙДЕНО ПОСЛЕ ДНИ ${wave}`;
   $('storyContinueButton').querySelector('span').textContent = locale === 'en' ? 'CONTINUE' : 'ПРОДОЛЖИТЬ';
 }
 
@@ -2580,7 +2583,7 @@ function updateHUD(force = false) {
       elements.adaptation.classList.remove('is-hidden');
       elements.adaptation.removeAttribute?.('data-tier');
       elements.adaptation.textContent = `КАЛИБРОВКА ${adaptive.sampleCount}/${adaptive.sampleRequired}`;
-      elements.adaptation.title = currentLocale === 'en' ? 'Adaptive difficulty starts at wave 5 after 15 completed targets' : 'Адаптация начнётся с пятой волны после 15 завершённых текстовых целей';
+      elements.adaptation.title = currentLocale === 'en' ? 'Adaptive difficulty starts on day 5 after 15 completed targets' : 'Адаптация начнётся с пятого дня после 15 завершённых текстовых целей';
     } else if (adaptive.active) {
       const labels = currentLocale === 'en'
         ? { support: 'EASY PACE', standard: 'STANDARD', challenge: 'CHALLENGE', mastery: 'MASTERY' }
