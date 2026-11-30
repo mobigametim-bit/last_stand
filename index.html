@@ -644,6 +644,7 @@ class TypingArena {
     this.pendingUpgradeCards = [];
     this.nextUpgradeWave = 3;
     this.usedStoryIds = new Set();
+    this.usedEnemyWords = new Set();
     this.activeStory = null;
     this.pendingStory = null;
     this.wordHadError = false;
@@ -842,19 +843,28 @@ class TypingArena {
 
   makeWord(range = null) {
     const [min, max] = range || this.getWordLengthRange();
-    const used = new Set(this.enemies.filter(e => e.hp > 0).map(e => e.word[0]));
+    const isUnused = text => !this.usedEnemyWords.has(String(text).trim().toLowerCase());
+    const fitsRange = text => symbolCount(text) >= min && symbolCount(text) <= max;
     const storyTargets = this.getActiveStoryTargets();
     const sourceTexts = storyTargets.length ? storyTargets : ALL_TEXTS;
-    let candidates = sourceTexts.filter(text => symbolCount(text) >= min && symbolCount(text) <= max && !used.has(text[0]));
-    if (!candidates.length) candidates = sourceTexts.filter(text => symbolCount(text) >= min && symbolCount(text) <= max);
+
+    // Prefer phrases from the current story, but never reuse a target already
+    // assigned to another enemy in this run.
+    let candidates = sourceTexts.filter(text => fitsRange(text) && isUnused(text));
+
+    // If the story has no unused phrase of the required length, fall back to
+    // the general vocabulary instead of repeating its only matching phrase.
     if (!candidates.length && sourceTexts !== ALL_TEXTS) {
-      candidates = ALL_TEXTS.filter(text => symbolCount(text) >= min && symbolCount(text) <= max && !used.has(text[0]));
-      if (!candidates.length) candidates = ALL_TEXTS.filter(text => symbolCount(text) >= min && symbolCount(text) <= max);
+      candidates = ALL_TEXTS.filter(text => fitsRange(text) && isUnused(text));
     }
+
+    // If the requested length range is exhausted, choose the closest unused
+    // word or phrase from the general vocabulary.
     if (!candidates.length) {
-      // Preserve the original nearest-length fallback for the existing vocabulary.
-      const nearestDistance = Math.min(...ALL_TEXTS.map(text => Math.abs(symbolCount(text) - (min + max) / 2)));
-      candidates = ALL_TEXTS.filter(text => Math.abs(symbolCount(text) - (min + max) / 2) === nearestDistance);
+      const unusedFallback = ALL_TEXTS.filter(isUnused);
+      const fallbackPool = unusedFallback.length ? unusedFallback : ALL_TEXTS;
+      const nearestDistance = Math.min(...fallbackPool.map(text => Math.abs(symbolCount(text) - (min + max) / 2)));
+      candidates = fallbackPool.filter(text => Math.abs(symbolCount(text) - (min + max) / 2) === nearestDistance);
     }
 
     if (this.hasCard('motor-memory')) {
@@ -1050,6 +1060,7 @@ class TypingArena {
     const kind = type || this.chooseEnemyType();
     const base = ENEMY_TYPES[kind] || ENEMY_TYPES.drone;
     const word = this.makeWord(this.getEnemyWordRange(kind));
+    if (word) this.usedEnemyWords.add(String(word).trim().toLowerCase());
     const textHealth = symbolCount(word);
     const speed = base.speed * ENEMY_SPEED_SCALE * this.difficultyConfig.speed;
     const enemy = {
