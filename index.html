@@ -471,9 +471,9 @@ const UPGRADE_CARDS = [
     'Первые 2 прорыва каждого дня наносят на 60% меньше урона.'
   ]},
   { id: 'spotlight', name: 'Прожектор', category: 'defense', rarity: 'rare', icon: '✧', levels: [
-    'Самый быстрый враг в радиусе башни движется на 15% медленнее.',
-    'Самый быстрый враг движется на 20% медленнее.',
-    'Самый быстрый враг движется на 25% медленнее; радиус света увеличен.'
+    'Ближайший к башне враг в радиусе света движется на 15% медленнее.',
+    'Ближайший к башне враг в радиусе света движется на 20% медленнее.',
+    'Ближайший к башне враг движется на 25% медленнее; радиус света увеличен.'
   ]},
   { id: 'barbed-wire', name: 'Колючий периметр', category: 'defense', rarity: 'common', icon: '╳', levels: [
     'Зомби в 150 единицах от башни движутся на 20% медленнее.',
@@ -582,6 +582,7 @@ const EN_PHRASES = [
 let currentLocale = 'ru';
 let ALL_TEXTS = [...new Set([...WORDS, ...PHRASES])];
 
+const STORY_DECK_STORAGE_KEY = 'lastStand.storyDeck.v1';
 
 class TypingArena {
   constructor(options = {}) {
@@ -590,6 +591,9 @@ class TypingArena {
     this.world = { width: 1200, height: 520, player: { x: 600, y: 260, radius: 38 } };
     this.difficulty = options.difficulty || 'normal';
     this.storyLibrary = [];
+    this.storyDeckLibraryIds = [];
+    this.storyDeckRemainingIds = [];
+    this.storyDeckCycle = 0;
     this.reset();
   }
 
@@ -674,8 +678,83 @@ class TypingArena {
     this.spotlightTargetId = null;
   }
 
+  shuffleStoryIds(ids) {
+    const shuffled = [...ids];
+    for (let i = shuffled.length - 1; i > 0; i--) {
+      const j = Math.floor(this.rng() * (i + 1));
+      [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+    }
+    return shuffled;
+  }
+
+  saveStoryDeck() {
+    try {
+      localStorage.setItem(STORY_DECK_STORAGE_KEY, JSON.stringify({
+        version: 1,
+        libraryIds: this.storyDeckLibraryIds,
+        remainingIds: this.storyDeckRemainingIds,
+        cycle: this.storyDeckCycle
+      }));
+    } catch (error) {
+      console.warn('LAST STAND: story rotation could not be saved in this browser.', error);
+    }
+  }
+
   setStoryLibrary(stories) {
-    this.storyLibrary = Array.isArray(stories) ? stories.filter(story => story && story.id && story.body) : [];
+    const seen = new Set();
+    this.storyLibrary = Array.isArray(stories)
+      ? stories.filter(story => {
+          if (!story || !story.id || !story.body || seen.has(story.id)) return false;
+          seen.add(story.id);
+          return true;
+        })
+      : [];
+
+    const libraryIds = this.storyLibrary.map(story => story.id);
+    const validIds = new Set(libraryIds);
+    let savedDeck = null;
+    try {
+      const stored = localStorage.getItem(STORY_DECK_STORAGE_KEY);
+      if (stored) savedDeck = JSON.parse(stored);
+    } catch (error) {
+      console.warn('LAST STAND: saved story rotation could not be read; starting a new deck.', error);
+    }
+
+    if (savedDeck?.version === 1 && Array.isArray(savedDeck.libraryIds) && Array.isArray(savedDeck.remainingIds)) {
+      const knownIds = new Set(savedDeck.libraryIds.filter(id => typeof id === 'string'));
+      const remainingSeen = new Set();
+      this.storyDeckRemainingIds = [];
+      for (const id of savedDeck.remainingIds) {
+        if (validIds.has(id) && !remainingSeen.has(id)) {
+          remainingSeen.add(id);
+          this.storyDeckRemainingIds.push(id);
+        }
+      }
+      const newlyAddedIds = libraryIds.filter(id => !knownIds.has(id));
+      this.storyDeckRemainingIds.push(...this.shuffleStoryIds(newlyAddedIds));
+      this.storyDeckCycle = Number.isSafeInteger(savedDeck.cycle) && savedDeck.cycle >= 1 ? savedDeck.cycle : 1;
+    } else {
+      this.storyDeckCycle = 1;
+      this.storyDeckRemainingIds = this.shuffleStoryIds(libraryIds);
+    }
+
+    this.storyDeckLibraryIds = libraryIds;
+    this.saveStoryDeck();
+  }
+
+  startNewStoryDeckCycle() {
+    this.storyDeckCycle++;
+    this.storyDeckLibraryIds = this.storyLibrary.map(story => story.id);
+    this.storyDeckRemainingIds = this.shuffleStoryIds(this.storyDeckLibraryIds);
+    this.saveStoryDeck();
+  }
+
+  consumeStoryFromDeck(storyId) {
+    const index = this.storyDeckRemainingIds.indexOf(storyId);
+    if (index < 0) return false;
+    this.storyDeckRemainingIds.splice(index, 1);
+    this.saveStoryDeck();
+    return true;
   }
 
   chooseNextStory() {
@@ -685,7 +764,18 @@ class TypingArena {
       this.pendingStory = null;
       return null;
     }
-    const selected = available[Math.floor(this.rng() * available.length) % available.length];
+
+    const nextId = this.storyDeckRemainingIds.find(id => !this.usedStoryIds.has(id));
+    const selected = available.find(story => story.id === nextId);
+    if (!selected) {
+      this.activeStory = null;
+      this.pendingStory = null;
+      console.warn('LAST STAND: story deck has no unused entry for the current run.');
+      return null;
+    }
+
+    // Reserve the next story now, but remove it from the deck only when it is actually shown.
+    // If a run ends before the story interlude, the same unread story remains at the front.
     this.usedStoryIds.add(selected.id);
     this.activeStory = selected;
     this.pendingStory = null;
@@ -703,6 +793,8 @@ class TypingArena {
 
   start() {
     this.reset();
+    // A new shuffle starts only after every story in the current deck has been shown.
+    if (!this.storyDeckRemainingIds.length && this.storyLibrary.length) this.startNewStoryDeckCycle();
     this.chooseNextStory();
     this.mode = 'playing';
     this.spawnTimer = 0.08;
@@ -1356,6 +1448,7 @@ class TypingArena {
       this.openUpgradeDraft();
       return;
     }
+    this.consumeStoryFromDeck(this.activeStory.id);
     this.pendingStory = this.activeStory;
     this.mode = 'story';
     this.emit('story-found', { story: this.pendingStory, wave: this.wave });
@@ -1442,14 +1535,15 @@ class TypingArena {
       this.spawnTimer = waveBalance.spawnInterval / this.difficultyConfig.spawn * (this.adaptation.active ? adaptation.spawnIntervalMultiplier : 1);
     }
 
-    // Build the spotlight lock once each frame: only the fastest nearby enemy is slowed.
+    // Lock the closest enemy to the tower; spotlight range still grows at level 3.
     this.spotlightTargetId = null;
     const spotlightLevel = this.getCardLevel('spotlight');
     if (spotlightLevel && this.enemies.length) {
       const range = spotlightLevel >= 3 ? 510 : 430;
-      const fastest = this.enemies.filter(e => distance(e, this.world.player) <= range)
-        .sort((a, b) => b.speed - a.speed)[0];
-      if (fastest) this.spotlightTargetId = fastest.id;
+      const closestToTower = this.enemies
+        .filter(enemy => enemy.hp > 0 && distance(enemy, this.world.player) <= range)
+        .sort((a, b) => distance(a, this.world.player) - distance(b, this.world.player))[0];
+      if (closestToTower) this.spotlightTargetId = closestToTower.id;
     }
 
     const mineLevel = this.getCardLevel('signal-mines');
@@ -1756,9 +1850,9 @@ const EN_TRANSLATIONS = {
 'Первый прорыв каждого дня наносит на 50% меньше урона.':'The first breach each day deals 50% less damage.',
 'Первые 2 прорыва каждого дня наносят на 50% меньше урона.':'The first 2 breaches each day deal 50% less damage.',
 'Первые 2 прорыва каждого дня наносят на 60% меньше урона.':'The first 2 breaches each day deal 60% less damage.',
-'Самый быстрый враг в радиусе башни движется на 15% медленнее.':'The fastest enemy in tower range moves 15% slower.',
-'Самый быстрый враг движется на 20% медленнее.':'The fastest enemy moves 20% slower.',
-'Самый быстрый враг движется на 25% медленнее; радиус света увеличен.':'The fastest enemy moves 25% slower; spotlight radius increased.',
+'Ближайший к башне враг в радиусе света движется на 15% медленнее.':'The closest enemy to the tower within spotlight range moves 15% slower.',
+'Ближайший к башне враг в радиусе света движется на 20% медленнее.':'The closest enemy to the tower within spotlight range moves 20% slower.',
+'Ближайший к башне враг движется на 25% медленнее; радиус света увеличен.':'The closest enemy to the tower moves 25% slower; spotlight range increased.',
 'Зомби в 150 единицах от башни движутся на 20% медленнее.':'Zombies within 150 units of the tower move 20% slower.',
 'Зомби у башни движутся на 25% медленнее.':'Zombies near the tower move 25% slower.','Зомби у башни движутся на 30% медленнее.':'Zombies near the tower move 30% slower.',
 'Раз в 45 секунд блокирует один прорыв без потери здоровья.':'Blocks one breach every 45 seconds without health loss.',
