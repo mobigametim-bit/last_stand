@@ -1607,8 +1607,20 @@ const storyLibraryReady = (async () => {
     const stream = new Blob([compressed]).stream().pipeThrough(new DecompressionStream('gzip'));
     const data = JSON.parse(await new Response(stream).text());
     if (!Array.isArray(data.stories)) throw new Error('Story library has an invalid format.');
-    arena.setStoryLibrary(data.stories);
-    console.info(`LAST STAND: loaded ${data.stories.length} found stories.`);
+
+    let expansionStories = [];
+    const expansionResponse = await fetch('assets/data/stories_expansion.json');
+    if (expansionResponse.ok) {
+      const expansionData = await expansionResponse.json();
+      if (!Array.isArray(expansionData.stories)) throw new Error('Expanded story library has an invalid format.');
+      expansionStories = expansionData.stories;
+    } else {
+      console.warn('LAST STAND: expanded story library could not be loaded.', expansionResponse.status);
+    }
+
+    const allStories = [...data.stories, ...expansionStories];
+    arena.setStoryLibrary(allStories);
+    console.info(`LAST STAND: loaded ${data.stories.length} original + ${expansionStories.length} expanded found stories.`);
   } catch (error) {
     console.warn('LAST STAND story library unavailable; using the original word pool.', error);
     arena.setStoryLibrary([]);
