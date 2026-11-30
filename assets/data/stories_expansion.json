@@ -1,0 +1,1285 @@
+{
+  "schemaVersion": 1,
+  "stories": [
+    {
+      "id": "last_signature",
+      "title": {
+        "ru": "Последняя подпись",
+        "en": "The Last Signature"
+      },
+      "format": "diary",
+      "author": {
+        "ru": "Михаил Громов, заместитель мэра",
+        "en": "Mikhail Gromov, Deputy Mayor"
+      },
+      "location": {
+        "ru": "Здание городской администрации",
+        "en": "City Administration Building"
+      },
+      "body": {
+        "ru": "В 04:17 я подписал распоряжение об эвакуации трёх северных кварталов. Юрист просил заменить слово «немедленно» на «по мере готовности транспорта». Я отказался. Через двадцать минут диспетчер сообщил, что автобусы не могут пройти к автовокзалу. Ещё через час связь с двумя пунктами сбора пропала. На столе лежит список адресов, которые мы обещали проверить лично. Я всё ещё ставлю галочки напротив тех, куда никто уже не дозвонится.",
+        "en": "At 4:17 a.m. I signed the order to evacuate three northern districts. The legal adviser wanted to replace “immediately” with “as transport becomes available.” I refused. Twenty minutes later, dispatch reported that buses could not reach the terminal. An hour after that, two assembly points stopped answering. A list of addresses we promised to check in person is still on my desk. I keep ticking boxes beside places nobody can call anymore."
+      },
+      "typingPhrases": {
+        "ru": [
+          "подписал распоряжение об эвакуации",
+          "автобусы не могут пройти",
+          "список адресов на столе"
+        ],
+        "en": [
+          "signed the order to evacuate",
+          "buses could not reach the terminal",
+          "a list of addresses"
+        ]
+      }
+    },
+    {
+      "id": "no_word_evacuation",
+      "title": {
+        "ru": "Не употреблять слово «эвакуация»",
+        "en": "Do Not Use the Word “Evacuation”"
+      },
+      "format": "note",
+      "author": {
+        "ru": "Дарья Левина, пресс-служба",
+        "en": "Darya Levina, Press Office"
+      },
+      "location": {
+        "ru": "Пресс-служба администрации",
+        "en": "City Administration Press Office"
+      },
+      "body": {
+        "ru": "В новой версии обращения нельзя писать «эвакуация», «нападение» и «потеря контроля». Предпочтительные формулировки: «временное перемещение», «нештатная обстановка», «организованный отход». Отдельно попросили не упоминать школу № 8: там уже находится слишком много людей, и официально пункт размещения не открывали. Я отправила файл на согласование. В ответ пришло одно сообщение: «Сохраните предыдущую версию».",
+        "en": "The revised public statement must not use the words “evacuation,” “attack,” or “loss of control.” Preferred wording: “temporary relocation,” “unusual conditions,” and “organized withdrawal.” I was also asked not to mention School No. 8. Too many people are already sheltering there, and officially the site was never opened. I sent the file for approval. The reply was a single message: “Keep the previous version.”"
+      },
+      "typingPhrases": {
+        "ru": [
+          "в новой версии обращения",
+          "официально пункт размещения не открывали",
+          "сохраните предыдущую версию"
+        ],
+        "en": [
+          "the revised public statement",
+          "the site was never opened",
+          "keep the previous version"
+        ]
+      }
+    },
+    {
+      "id": "thousand_names",
+      "title": {
+        "ru": "Список на тысячу человек",
+        "en": "A List of a Thousand Names"
+      },
+      "format": "diary",
+      "author": {
+        "ru": "Лидия Сафонова, регистратор",
+        "en": "Lidia Safonova, Registrar"
+      },
+      "location": {
+        "ru": "Регистрационный пункт в Доме культуры",
+        "en": "Registration Desk at the Community Hall"
+      },
+      "body": {
+        "ru": "Мне дали таблицу на тысячу строк и сказали отмечать тех, кого вывезли. Сначала люди называли адреса, номера автобусов и фамилии родственников. Потом стали приносить чужие записки: «видели у школы», «пошёл к аптеке», «искал девочку с медведем». Я записывала всё, даже если не могла проверить. К вечеру в таблице было больше отметок, чем отправленных автобусов. Начальник велел не исправлять цифры до официального отчёта.",
+        "en": "I was given a spreadsheet with a thousand rows and told to mark everyone who had been evacuated. At first, people gave addresses, bus numbers, and relatives’ names. Then they began bringing scraps of paper: “seen near the school,” “went to the pharmacy,” “looking for a girl with a teddy bear.” I wrote everything down, even when I could not verify it. By evening, the sheet had more checkmarks than buses had departed. My supervisor told me not to change the numbers before the official report."
+      },
+      "typingPhrases": {
+        "ru": [
+          "таблицу на тысячу строк",
+          "девочку с медведем",
+          "больше отметок чем автобусов"
+        ],
+        "en": [
+          "a spreadsheet with a thousand rows",
+          "a girl with a teddy bear",
+          "more checkmarks than buses"
+        ]
+      }
+    },
+    {
+      "id": "room_214",
+      "title": {
+        "ru": "Комната 214",
+        "en": "Room 214"
+      },
+      "format": "note",
+      "author": {
+        "ru": "Алина Морозова, секретарь",
+        "en": "Alina Morozova, Secretary"
+      },
+      "location": {
+        "ru": "Комната 214, здание администрации",
+        "en": "Room 214, City Administration Building"
+      },
+      "body": {
+        "ru": "Ключ от комнаты 214 оставлен в верхнем ящике. Внутри находятся два радиоприёмника, запасные батареи и папка с планом подземных коммуникаций. Не включайте оба приёмника одновременно: один из них создаёт помехи на служебной частоте. Если придёт Громов, передайте ему папку. Если придут люди в форме без сопровождающего офицера, ничего не открывайте. Я ушла через запасной выход и не вернусь.",
+        "en": "The key to Room 214 is in the top drawer. Inside are two radio receivers, spare batteries, and a folder containing the underground utility plan. Do not switch on both receivers at once; one interferes with the service frequency. If Gromov arrives, give him the folder. If people in uniform come without an escorting officer, do not open the door. I left through the emergency exit and will not be coming back."
+      },
+      "typingPhrases": {
+        "ru": [
+          "ключ оставлен в верхнем ящике",
+          "план подземных коммуникаций",
+          "не открывайте дверь"
+        ],
+        "en": [
+          "the key is in the top drawer",
+          "the underground utility plan",
+          "do not open the door"
+        ]
+      }
+    },
+    {
+      "id": "temporary_shelter",
+      "title": {
+        "ru": "Пункт временного размещения",
+        "en": "Temporary Shelter"
+      },
+      "format": "diary",
+      "author": {
+        "ru": "Вера Нечаева, социальный работник",
+        "en": "Vera Nechayeva, Social Worker"
+      },
+      "location": {
+        "ru": "Спортивный зал районного центра",
+        "en": "District Centre Gymnasium"
+      },
+      "body": {
+        "ru": "Мы открыли зал в семь утра. На входе поставили стол, на столе — журнал и коробку с детскими браслетами. В первой партии пришли семьи из северного квартала, потом привезли пациентов из маленькой клиники. Через несколько часов охрана получила приказ никого не впускать без отметки администрации. Я сняла табличку с двери и оставила её на полу. Люди продолжали заходить через окно раздевалки.",
+        "en": "We opened the gym at seven in the morning. A desk stood by the entrance, with a logbook and a box of children’s wristbands on it. The first group came from the northern district; later, patients from a small clinic were brought in. A few hours later, security was ordered to admit no one without an official stamp. I took the sign off the door and left it on the floor. People kept coming in through the changing-room window."
+      },
+      "typingPhrases": {
+        "ru": [
+          "журнал и коробку с детскими браслетами",
+          "никого не впускать без отметки",
+          "через окно раздевалки"
+        ],
+        "en": [
+          "a logbook and a box of wristbands",
+          "admit no one without a stamp",
+          "through the changing-room window"
+        ]
+      }
+    },
+    {
+      "id": "four_minutes_on_air",
+      "title": {
+        "ru": "Четыре минуты эфира",
+        "en": "Four Minutes on Air"
+      },
+      "format": "note",
+      "author": {
+        "ru": "Глеб Савельев, редактор обращения",
+        "en": "Gleb Saveliev, Speech Editor"
+      },
+      "location": {
+        "ru": "Радиорубка городской администрации",
+        "en": "City Hall Broadcast Room"
+      },
+      "body": {
+        "ru": "Черновик обращения занимал семь страниц. В окончательный эфир попали четыре минуты: просьба сохранять спокойствие, указание не приближаться к северной дороге и обещание сообщить подробности позже. Фразу о том, что городская больница переполнена, вычеркнули. Я оставил её на полях красным карандашом. Когда запись закончилась, диктор спросил, будет ли продолжение. Я ответил, что продолжение уже не согласовано.",
+        "en": "The draft statement ran to seven pages. Four minutes made it into the final broadcast: a request to remain calm, an instruction to avoid the northern road, and a promise of further details. The sentence about the city hospital being full was removed. I left it in the margin in red pencil. When the recording ended, the announcer asked whether there would be another message. I told him the continuation had not been approved."
+      },
+      "typingPhrases": {
+        "ru": [
+          "черновик обращения занимал семь страниц",
+          "городская больница переполнена",
+          "продолжение уже не согласовано"
+        ],
+        "en": [
+          "the draft statement ran to seven pages",
+          "the city hospital was full",
+          "the continuation had not been approved"
+        ]
+      }
+    },
+    {
+      "id": "reserve_protocol",
+      "title": {
+        "ru": "Резервный протокол",
+        "en": "The Contingency Protocol"
+      },
+      "format": "note",
+      "author": {
+        "ru": "Антон Крылов, специалист ГО",
+        "en": "Anton Krylov, Civil Defence Officer"
+      },
+      "location": {
+        "ru": "Архив гражданской обороны",
+        "en": "Civil Defence Archive"
+      },
+      "body": {
+        "ru": "Папка «Резервный протокол» хранилась в нижнем сейфе. Согласно инструкции, при потере связи районные пункты должны перейти на автономное питание, а школы и подвалы — использоваться как укрытия. В приложении есть схема запасных маршрутов, но часть улиц на ней давно перекрыта новым строительством. Я позвонил в администрацию, чтобы предупредить об ошибке. Телефон ответил коротким сигналом, как будто линия занята.",
+        "en": "The folder marked “Contingency Protocol” was kept in the lower safe. According to the instructions, district centres must switch to backup power when communications fail, while schools and basements are to be used as shelters. The appendix contains alternate routes, but several streets on the map have been blocked by newer construction. I called City Hall to report the mistake. The phone returned a short tone, as if the line were busy."
+      },
+      "typingPhrases": {
+        "ru": [
+          "резервный протокол хранился в сейфе",
+          "школы и подвалы использоваться как укрытия",
+          "запасные маршруты"
+        ],
+        "en": [
+          "the contingency protocol",
+          "schools and basements as shelters",
+          "alternate routes"
+        ]
+      }
+    },
+    {
+      "id": "column_four",
+      "title": {
+        "ru": "Колонна номер четыре",
+        "en": "Convoy Number Four"
+      },
+      "format": "radio",
+      "author": {
+        "ru": "Ольга Миронова, диспетчер транспорта",
+        "en": "Olga Mironova, Transport Dispatcher"
+      },
+      "location": {
+        "ru": "Диспетчерская городского автопарка",
+        "en": "Municipal Bus Depot Dispatch Room"
+      },
+      "body": {
+        "ru": "— Колонна четыре, подтвердите маршрут. — Приняли, идём к северному автовокзалу. — Отмена. Северный въезд закрыт, двигайтесь к школе номер восемь. — Там люди на проезжей части. — Тогда к старому рынку. — Старый рынок уже перекрыт. — Ожидайте следующего указания. Через три минуты диспетчерская перестала отвечать. В журнале напротив колонны четыре записано: «маршрут не подтверждён».",
+        "en": "“Convoy Four, confirm your route.” “Copy, heading for the North Bus Terminal.” “Cancel. Northern entrance is closed. Proceed to School No. 8.” “There are people in the road.” “Then go to the old market.” “The old market is blocked.” “Stand by for new instructions.” Three minutes later, dispatch stopped responding. The logbook entry beside Convoy Four reads: “Route unconfirmed.”"
+      },
+      "typingPhrases": {
+        "ru": [
+          "подтвердите маршрут",
+          "северный въезд закрыт",
+          "маршрут не подтверждён"
+        ],
+        "en": [
+          "confirm your route",
+          "the northern entrance is closed",
+          "route unconfirmed"
+        ]
+      }
+    },
+    {
+      "id": "keys_to_shelter",
+      "title": {
+        "ru": "Ключи от убежища",
+        "en": "Keys to the Shelter"
+      },
+      "format": "diary",
+      "author": {
+        "ru": "Валерий Климов, начальник ЖЭКа",
+        "en": "Valery Klimov, Housing Office Chief"
+      },
+      "location": {
+        "ru": "Подъезд дома на Мостовой улице",
+        "en": "Entrance Hall, Mostovaya Street"
+      },
+      "body": {
+        "ru": "В подвале дома на Мостовой хранились старые трубы, краска и мебель после ремонта. На плане он числился убежищем, но дверь заклинило ещё прошлой зимой. Я позвал Виктора: у него нашёлся лом и привычка не задавать лишних вопросов. Мы открыли помещение к вечеру. Внутри уже сидела Зина с двумя соседями. Я отдал им связку ключей и впервые за день перестал смотреть на часы.",
+        "en": "The basement of the building on Mostovaya Street held old pipes, paint, and furniture left after renovations. On the official plan it was marked as a shelter, but the door had jammed the previous winter. I called Viktor; he had a crowbar and a habit of asking no unnecessary questions. We got it open by evening. Zina was already inside with two neighbours. I handed them the keys and, for the first time that day, stopped watching the clock."
+      },
+      "typingPhrases": {
+        "ru": [
+          "на плане он числился убежищем",
+          "дверь заклинило прошлой зимой",
+          "отдал им связку ключей"
+        ],
+        "en": [
+          "it was marked as a shelter",
+          "the door had jammed",
+          "handed them the keys"
+        ]
+      }
+    },
+    {
+      "id": "water_by_report",
+      "title": {
+        "ru": "Вода по ведомости",
+        "en": "Water on Paper"
+      },
+      "format": "note",
+      "author": {
+        "ru": "Роман Белецкий, инженер водоканала",
+        "en": "Roman Beletsky, Water Utility Engineer"
+      },
+      "location": {
+        "ru": "Центральная насосная станция",
+        "en": "Central Pumping Station"
+      },
+      "body": {
+        "ru": "В 09:20 давление на северной магистрали упало ниже нормы. В 09:35 мы перевели резервный насос, но питание на подстанции уже проседало. В официальной ведомости по-прежнему стоит «режим штатный». Я распечатал фактические показатели и положил копию в шкаф с инструментами. Если кто-то найдёт эту запись, проверьте ручной кран у старой водонапорной башни. Он ещё может работать без электричества.",
+        "en": "At 9:20, pressure in the northern main fell below the required level. At 9:35, we switched to the backup pump, but power at the substation was already failing. The official report still says “normal operation.” I printed the actual readings and left a copy in the tool cabinet. If anyone finds this note, check the manual valve at the old water tower. It may still work without electricity."
+      },
+      "typingPhrases": {
+        "ru": [
+          "давление на северной магистрали",
+          "режим штатный",
+          "ручной кран у старой водонапорной башни"
+        ],
+        "en": [
+          "pressure in the northern main",
+          "normal operation",
+          "the manual valve at the old water tower"
+        ]
+      }
+    },
+    {
+      "id": "not_for_publication",
+      "title": {
+        "ru": "Не для публикации",
+        "en": "Not for Publication"
+      },
+      "format": "letter",
+      "author": {
+        "ru": "Ирина Белова, корреспондент",
+        "en": "Irina Belova, Reporter"
+      },
+      "location": {
+        "ru": "Редакция городской газеты",
+        "en": "City Newspaper Office"
+      },
+      "body": {
+        "ru": "Я отправляю тебе копии документов, потому что редактор отказался даже регистрировать материал. В них видно, что администрация получила предупреждение о перебоях на северной линии за два дня до первых сирен. Есть и договор на приоритетное снабжение закрытого комплекса. Не знаю, связаны ли эти вещи. Не публикуй всё сразу: сначала проверь даты и поговори с инженерами. Если газета закроется, оригиналы спрячь у себя.",
+        "en": "I'm sending you copies of the documents because the editor refused even to register the story. They show that City Hall received a warning about failures on the northern line two days before the first sirens. There is also a contract giving priority supplies to a restricted complex. I do not know whether the two are connected. Do not publish everything at once: check the dates and speak to the engineers first. If the paper closes, hide the originals."
+      },
+      "typingPhrases": {
+        "ru": [
+          "предупреждение о перебоях",
+          "договор на приоритетное снабжение",
+          "проверь даты"
+        ],
+        "en": [
+          "a warning about failures",
+          "a priority supply contract",
+          "check the dates"
+        ]
+      }
+    },
+    {
+      "id": "order_from_above",
+      "title": {
+        "ru": "Указание сверху",
+        "en": "An Order from Above"
+      },
+      "format": "radio",
+      "author": {
+        "ru": "Сергей Данилов, глава района",
+        "en": "Sergei Danilov, District Administrator"
+      },
+      "location": {
+        "ru": "Районная администрация",
+        "en": "District Administration"
+      },
+      "body": {
+        "ru": "— Оставайтесь на местах, пока не поступит отдельное распоряжение. — У нас у здания люди, им нужна вода. — Передайте им, что пункт откроется после проверки. — Проверка уже была, резервуар пустой. — Не обсуждайте это по открытой связи. — Сергей Петрович, моя дочь в школе номер восемь. Мне туда ехать? Пауза длилась почти полминуты. — Езжайте. И никому не говорите, что я разрешил.",
+        "en": "“Remain at your posts until a separate order arrives.” “There are people outside. They need water.” “Tell them the centre will open after inspection.” “The inspection is over. The tank is empty.” “Do not discuss this on an open channel.” “Sergei Petrovich, my daughter is at School No. 8. Should I go there?” The pause lasted almost half a minute. “Go. And do not tell anyone I gave permission.”"
+      },
+      "typingPhrases": {
+        "ru": [
+          "оставайтесь на местах",
+          "резервуар пустой",
+          "никому не говорите что я разрешил"
+        ],
+        "en": [
+          "remain at your posts",
+          "the tank is empty",
+          "do not tell anyone I gave permission"
+        ]
+      }
+    },
+    {
+      "id": "city_seal",
+      "title": {
+        "ru": "Печать города",
+        "en": "The City's Seal"
+      },
+      "format": "diary",
+      "author": {
+        "ru": "Раиса Мельник, архивист",
+        "en": "Raisa Melnik, Archivist"
+      },
+      "location": {
+        "ru": "Городской архив",
+        "en": "City Archive"
+      },
+      "body": {
+        "ru": "Я вынесла из читального зала книги регистрации и старые планы подземных ходов. В коридоре уже разбили окно, но никто не тронул шкаф с гербовыми печатями. Видимо, даже в такой день люди не знают, что с ними делать. Я оставила одну печать на стойке и подписала коробку: «Не имущество администрации. История города». Если вернётся хоть один человек, пусть заберёт её.",
+        "en": "I carried the registration books and old underground route plans out of the reading room. A window had already been smashed in the corridor, but nobody had touched the cabinet of official seals. Apparently, even now people do not know what to do with them. I left one seal on the counter and labelled the box: “Not City Hall property. The city's history.” If anyone comes back, let them take it."
+      },
+      "typingPhrases": {
+        "ru": [
+          "старые планы подземных ходов",
+          "шкаф с гербовыми печатями",
+          "история города"
+        ],
+        "en": [
+          "old underground route plans",
+          "the cabinet of official seals",
+          "the city's history"
+        ]
+      }
+    },
+    {
+      "id": "callsign_raven",
+      "title": {
+        "ru": "Позывной Ворон",
+        "en": "Call Sign Raven"
+      },
+      "format": "diary",
+      "author": {
+        "ru": "Капитан Семён Орлов, разведгруппа",
+        "en": "Captain Semyon Orlov, Recon Team"
+      },
+      "location": {
+        "ru": "Северная окраина города",
+        "en": "Northern Edge of the City"
+      },
+      "body": {
+        "ru": "Мы вышли к окраине в сумерках. На дороге лежали следы от гусениц, хотя в секторе не было ни одной нашей машины. За бетонным ограждением нашли три свежих кострища и пустые упаковки армейского сухпайка. Командир приказал не трогать их до осмотра. Через час следы появились уже с нашей стороны ограждения. Я доложил об этом по рации. Ответил знакомый голос, но назвал меня не по позывному, а по имени.",
+        "en": "We reached the outskirts at dusk. Tracks like those left by tank treads crossed the road, though none of our vehicles had entered the sector. Behind the concrete barrier we found three fresh fire pits and empty military ration wrappers. The commander ordered us to leave them untouched. An hour later, the tracks appeared on our side of the barrier. I reported it over the radio. A familiar voice answered, but used my real name instead of my call sign."
+      },
+      "typingPhrases": {
+        "ru": [
+          "следы от гусениц",
+          "не трогать их до осмотра",
+          "назвал меня по имени"
+        ],
+        "en": [
+          "tracks like tank treads",
+          "leave them untouched",
+          "used my real name"
+        ]
+      }
+    },
+    {
+      "id": "north_checkpoint",
+      "title": {
+        "ru": "Блокпост на северной дороге",
+        "en": "Checkpoint on the Northern Road"
+      },
+      "format": "note",
+      "author": {
+        "ru": "Старший сержант Назаров",
+        "en": "Staff Sergeant Nazarov"
+      },
+      "location": {
+        "ru": "Северная дорога, блокпост",
+        "en": "Northern Road Checkpoint"
+      },
+      "body": {
+        "ru": "Смена приняла пост в 06:00. Пропускать машины с детьми, ранеными и сотрудниками больницы. Гражданских без документов не задерживать, оружие не демонстрировать. В 11:40 поступил приказ перекрыть дорогу полностью. Через пять минут к шлагбауму подошёл мужчина с пустой тележкой и спросил, можно ли пройти к водонапорной башне. Я поднял ленту. В журнале это не отмечено.",
+        "en": "The shift took over at 06:00. Let through vehicles carrying children, wounded people, and hospital staff. Do not detain civilians without papers or display weapons. At 11:40, an order came to close the road completely. Five minutes later, a man with an empty cart approached the barrier and asked whether he could reach the water tower. I raised the tape. It is not recorded in the log."
+      },
+      "typingPhrases": {
+        "ru": [
+          "приняла пост в шесть утра",
+          "перекрыть дорогу полностью",
+          "поднял ленту"
+        ],
+        "en": [
+          "took over at six",
+          "close the road completely",
+          "I raised the tape"
+        ]
+      }
+    },
+    {
+      "id": "do_not_retreat",
+      "title": {
+        "ru": "Приказ не отступать",
+        "en": "The Order to Hold Position"
+      },
+      "format": "radio",
+      "author": {
+        "ru": "Лейтенант Иван Черев",
+        "en": "Lieutenant Ivan Cherev"
+      },
+      "location": {
+        "ru": "Полевой командный пункт",
+        "en": "Field Command Post"
+      },
+      "body": {
+        "ru": "— Штаб, разрешите отход к резервной линии. На позиции нет боеприпасов. — Удерживать рубеж. — Повторяю, личный состав не может удерживать рубеж. — Приказ прежний. — Нам нужна медицинская эвакуация. — Сначала выполните задачу. На заднем плане слышно, как кто-то просит открыть ворота. Затем связь переключается на общий канал, и тот же приказ звучит уже другим голосом.",
+        "en": "“Headquarters, request permission to fall back to the reserve line. We are out of ammunition.” “Hold the position.” “I repeat, the unit cannot hold the position.” “The order stands.” “We need medical evacuation.” “Complete the objective first.” In the background, someone can be heard asking for the gates to be opened. Then the channel switches to general, and the same order comes through in a different voice."
+      },
+      "typingPhrases": {
+        "ru": [
+          "разрешите отход к резервной линии",
+          "личный состав не может удерживать рубеж",
+          "приказ прежний"
+        ],
+        "en": [
+          "permission to fall back",
+          "the unit cannot hold the position",
+          "the order stands"
+        ]
+      }
+    },
+    {
+      "id": "fifth_soldier",
+      "title": {
+        "ru": "Пятый боец",
+        "en": "The Fifth Soldier"
+      },
+      "format": "letter",
+      "author": {
+        "ru": "Ефрейтор Кирилл Мартынов",
+        "en": "Private First Class Kirill Martynov"
+      },
+      "location": {
+        "ru": "Временная казарма на стадионе",
+        "en": "Temporary Barracks at the Stadium"
+      },
+      "body": {
+        "ru": "Мама, нас было четверо, когда мы заняли стадион. Теперь в списке дежурств пять фамилий. Пятый спит у двери и никогда не ест вместе с нами. Я спросил у сержанта, кто это, но он посмотрел на список и сказал, что нас всегда было пятеро. Вчера я нашёл в своём рюкзаке сухую пару носков, хотя точно помню, что отдал их раненому. Не знаю, зачем пишу это. Просто хочу, чтобы ты знала, что я помню.",
+        "en": "Mom, there were four of us when we took the stadium. Now the duty roster has five names. The fifth one sleeps by the door and never eats with us. I asked the sergeant who he was, but he looked at the roster and said there had always been five of us. Yesterday I found a dry pair of socks in my pack, though I clearly remember giving them to a wounded man. I do not know why I am writing this. I just want you to know that I remember."
+      },
+      "typingPhrases": {
+        "ru": [
+          "в списке дежурств пять фамилий",
+          "нас всегда было пятеро",
+          "хочу чтобы ты знала что я помню"
+        ],
+        "en": [
+          "the duty roster has five names",
+          "there had always been five of us",
+          "I want you to know that I remember"
+        ]
+      }
+    },
+    {
+      "id": "empty_magazines",
+      "title": {
+        "ru": "Пустые магазины",
+        "en": "Empty Magazines"
+      },
+      "format": "note",
+      "author": {
+        "ru": "Прапорщик Ксения Волкова, снабжение",
+        "en": "Warrant Officer Ksenia Volkova, Supply"
+      },
+      "location": {
+        "ru": "Склад полевого снабжения",
+        "en": "Field Supply Depot"
+      },
+      "body": {
+        "ru": "Остаток на 18:00: два ящика сухого пайка, одна канистра дизеля, четырнадцать медицинских наборов. Боеприпасы по накладным числятся в полном объёме, фактически склад пуст. Не списывать имущество до подписи начальника снабжения. Если подпись получить невозможно, передать воду и медикаменты гражданскому пункту у школы. Это распоряжение не согласовано, но я оставляю его здесь.",
+        "en": "Stock at 18:00: two crates of field rations, one diesel canister, fourteen medical kits. Ammunition remains listed as fully stocked on the forms, but the shelves are empty. Do not write off equipment without the supply chief's signature. If that signature cannot be obtained, send water and medical kits to the civilian station near the school. This order has not been approved, but I am leaving it here."
+      },
+      "typingPhrases": {
+        "ru": [
+          "фактически склад пуст",
+          "не списывать имущество",
+          "передать воду и медикаменты"
+        ],
+        "en": [
+          "the shelves are empty",
+          "do not write off equipment",
+          "send water and medical kits"
+        ]
+      }
+    },
+    {
+      "id": "last_medical_run",
+      "title": {
+        "ru": "Последний санитарный рейс",
+        "en": "The Last Medical Run"
+      },
+      "format": "diary",
+      "author": {
+        "ru": "Старший водитель Андрей Волков",
+        "en": "Senior Driver Andrey Volkov"
+      },
+      "location": {
+        "ru": "Военный санитарный пункт",
+        "en": "Military Medical Station"
+      },
+      "body": {
+        "ru": "Первый рейс был обычным: двое раненых, один сломанный нос, женщина с ребёнком. Во втором мы забрали Анну из больницы и ещё троих без документов. На третьем медик попросил остановиться у школьных ворот, потому что там стояли люди с носилками. Я сказал, что машина уже не вывезет всех. Он ответил: «Тогда поедем медленно». В кабине пахнет антисептиком и мокрой тканью. Бензина осталось на один круг.",
+        "en": "The first run was routine: two wounded soldiers, one broken nose, and a woman with a child. On the second, we picked up Anna from the hospital and three people without papers. On the third, the medic asked me to stop by the school gates because people were waiting with stretchers. I said the vehicle could not carry everyone. He replied, “Then we will drive slowly.” The cab smells of antiseptic and wet cloth. There is enough fuel for one more circuit."
+      },
+      "typingPhrases": {
+        "ru": [
+          "забрали Анну из больницы",
+          "люди с носилками",
+          "бензина осталось на один круг"
+        ],
+        "en": [
+          "picked up Anna from the hospital",
+          "people were waiting with stretchers",
+          "enough fuel for one more circuit"
+        ]
+      }
+    },
+    {
+      "id": "silence_on_air",
+      "title": {
+        "ru": "Тишина в эфире",
+        "en": "Silence on the Air"
+      },
+      "format": "radio",
+      "author": {
+        "ru": "Сержант связи Павел Руденко",
+        "en": "Communications Sergeant Pavel Rudenko"
+      },
+      "location": {
+        "ru": "Мобильный узел связи",
+        "en": "Mobile Communications Unit"
+      },
+      "body": {
+        "ru": "— Первый пост, ответьте. — Второй пост, ответьте. — Северная группа, проверка связи. В течение минуты никто не отвечает. Потом на частоте появляется ровный шум и три коротких щелчка. Я отключаю передатчик, но щелчки продолжаются в наушниках. Проверяю аккумулятор — питание снято. Записываю время и слышу собственный голос, который спокойно сообщает: «Связь восстановлена».",
+        "en": "“First post, respond. Second post, respond. Northern unit, radio check.” Nobody answers for a full minute. Then a steady hiss comes through, followed by three short clicks. I switch off the transmitter, but the clicks continue in my headset. I check the battery; the power is disconnected. I write down the time and hear my own voice calmly reporting: “Communications restored.”"
+      },
+      "typingPhrases": {
+        "ru": [
+          "проверка связи",
+          "три коротких щелчка",
+          "питание снято"
+        ],
+        "en": [
+          "radio check",
+          "three short clicks",
+          "the power is disconnected"
+        ]
+      }
+    },
+    {
+      "id": "unknown_object",
+      "title": {
+        "ru": "Неизвестный объект",
+        "en": "Unidentified Object"
+      },
+      "format": "note",
+      "author": {
+        "ru": "Старший лейтенант Марк Беляев, наблюдение",
+        "en": "Senior Lieutenant Mark Belyaev, Observation"
+      },
+      "location": {
+        "ru": "Наблюдательный пост у старого резервуара",
+        "en": "Observation Post near the Old Reservoir"
+      },
+      "body": {
+        "ru": "В 02:13 прибор зафиксировал движение на склоне. Скорость не соответствует пешеходу, но тепловой след отсутствует. Объект остановился у ограждения, затем переместился на крышу насосной станции без видимого подъёма. Повторная проверка не дала результата. Командованию рекомендовано не направлять патруль в одиночку. На приложенной фотографии видна только пустая лестница.",
+        "en": "At 02:13, the sensor detected movement on the slope. The speed did not match a person on foot, but there was no thermal trace. The object stopped at the fence, then appeared on the roof of the pumping station without any visible climb. A second scan found nothing. Command was advised not to send a patrol alone. The attached photograph shows only an empty staircase."
+      },
+      "typingPhrases": {
+        "ru": [
+          "скорость не соответствует пешеходу",
+          "тепловой след отсутствует",
+          "не направлять патруль в одиночку"
+        ],
+        "en": [
+          "the speed did not match a person",
+          "there was no thermal trace",
+          "do not send a patrol alone"
+        ]
+      }
+    },
+    {
+      "id": "two_at_gate",
+      "title": {
+        "ru": "Двое у ворот",
+        "en": "Two at the Gate"
+      },
+      "format": "letter",
+      "author": {
+        "ru": "Ефрейтор Артём Лавров",
+        "en": "Private First Class Artyom Lavrov"
+      },
+      "location": {
+        "ru": "Восточные ворота военного периметра",
+        "en": "Eastern Gate of the Military Perimeter"
+      },
+      "body": {
+        "ru": "Лена, я нарушил приказ. За воротами стояли мужчина и девочка, у неё была игрушка под мышкой. Они не просили еды, только спрашивали, можно ли пройти к северной дороге. Старший велел никого не пропускать. Я отвёл их к старому складу и показал обход. Не знаю, дошли ли они. В рапорте меня могут записать как самовольщика. Но если однажды ты окажешься по другую сторону ограждения, я надеюсь, кто-нибудь поступит так же.",
+        "en": "Lena, I disobeyed an order. A man and a girl were standing outside the gate; she had a toy tucked under her arm. They did not ask for food, only whether they could reach the northern road. The sergeant ordered us to let nobody through. I led them to the old warehouse and showed them a way around. I do not know whether they made it. The report may list me as absent without leave. But if you ever end up on the other side of a fence, I hope someone does the same for you."
+      },
+      "typingPhrases": {
+        "ru": [
+          "я нарушил приказ",
+          "игрушка под мышкой",
+          "показал обход"
+        ],
+        "en": [
+          "I disobeyed an order",
+          "a toy tucked under her arm",
+          "showed them a way around"
+        ]
+      }
+    },
+    {
+      "id": "dry_rations",
+      "title": {
+        "ru": "Сухой паёк",
+        "en": "Field Rations"
+      },
+      "format": "diary",
+      "author": {
+        "ru": "Старшина Максим Чернов, полевая кухня",
+        "en": "Chief Petty Officer Maksim Chernov, Field Kitchen"
+      },
+      "location": {
+        "ru": "Полевой лагерь на стадионе",
+        "en": "Field Camp at the Stadium"
+      },
+      "body": {
+        "ru": "Готовлю на двенадцать человек, хотя в столовую приходит семь. Остальные либо на постах, либо уже не вернутся. Сегодня принесли коробку из школы: в ней детские рисунки и записка «для тех, кто охраняет дорогу». Я раздал рисунки по койкам. Один солдат долго смотрел на нарисованную башню, потом попросил оставить ему два листа. Еду он так и не взял.",
+        "en": "I cook for twelve, though only seven come to the mess. The others are either on watch or will not be coming back. Today someone brought a box from the school. It contained children's drawings and a note saying, “for those guarding the road.” I placed the drawings on the bunks. One soldier stared at a picture of the tower for a long time, then asked to keep two sheets. He never took his meal."
+      },
+      "typingPhrases": {
+        "ru": [
+          "готовлю на двенадцать человек",
+          "детские рисунки",
+          "оставить ему два листа"
+        ],
+        "en": [
+          "I cook for twelve",
+          "children's drawings",
+          "asked to keep two sheets"
+        ]
+      }
+    },
+    {
+      "id": "operation_cancelled",
+      "title": {
+        "ru": "Отмена операции",
+        "en": "Operation Cancelled"
+      },
+      "format": "note",
+      "author": {
+        "ru": "Подполковник Алексей Карпов",
+        "en": "Lieutenant Colonel Alexei Karpov"
+      },
+      "location": {
+        "ru": "Штаб восточного сектора",
+        "en": "Eastern Sector Headquarters"
+      },
+      "body": {
+        "ru": "Операция по выводу группы из промышленного района отменена в 16:40. Подтверждение получено от штаба. Радиостанция группы не отвечает с 15:55. По регламенту приказ об отмене необходимо передать повторно по резервному каналу и через связного. Связной не прибыл. В 19:10 на основном канале услышали голос командира группы. Он сообщил, что задача выполнена и возвращается. Операция была отменена, но группа продолжала её выполнять.",
+        "en": "The operation to extract the team from the industrial district was cancelled at 16:40. Headquarters confirmed the order. The team's radio has been silent since 15:55. Regulations require the cancellation to be repeated over a backup channel and delivered by a messenger. The messenger never arrived. At 19:10, the team leader's voice came through on the main channel. He said the mission was complete and the team was returning. The operation had been cancelled, but the team had kept carrying it out."
+      },
+      "typingPhrases": {
+        "ru": [
+          "операция отменена в шестнадцать сорок",
+          "радиостанция группы не отвечает",
+          "задача выполнена и возвращается"
+        ],
+        "en": [
+          "the operation was cancelled at 16:40",
+          "the team's radio has been silent",
+          "the mission was complete"
+        ]
+      }
+    },
+    {
+      "id": "friend_or_foe",
+      "title": {
+        "ru": "Свой-чужой",
+        "en": "Friend or Foe"
+      },
+      "format": "diary",
+      "author": {
+        "ru": "Прапорщик Зоя Миронова, военная полиция",
+        "en": "Warrant Officer Zoya Mironova, Military Police"
+      },
+      "location": {
+        "ru": "Контрольно-пропускной пункт у депо",
+        "en": "Checkpoint near the Depot"
+      },
+      "body": {
+        "ru": "Мужчина вышел из переулка прямо к прожектору. На окрик не повернул голову, на предупреждение не остановился. Солдат снял предохранитель. Я увидела у мужчины на рукаве больничную бирку и встала перед стволом. Он прошёл мимо нас, не взглянув. Через минуту на земле осталась только бирка. В журнале я написала: «Гражданский пропущен». Другую формулировку подобрать не смогла.",
+        "en": "A man stepped out of the alley and walked straight into the searchlight. He did not turn at the challenge or stop at the warning. A soldier took the safety off his rifle. I saw a hospital tag on the man's sleeve and stepped in front of the barrel. He walked past without looking at us. A minute later, only the tag remained on the ground. In the log I wrote: “Civilian allowed through.” I could not find another way to put it."
+      },
+      "typingPhrases": {
+        "ru": [
+          "не повернул голову",
+          "больничную бирку",
+          "гражданский пропущен"
+        ],
+        "en": [
+          "did not turn his head",
+          "a hospital tag",
+          "civilian allowed through"
+        ]
+      }
+    },
+    {
+      "id": "last_post_coordinates",
+      "title": {
+        "ru": "Координаты последнего поста",
+        "en": "Coordinates of the Last Post"
+      },
+      "format": "radio",
+      "author": {
+        "ru": "Разведчик с позывным Крот",
+        "en": "Scout with the Call Sign Mole"
+      },
+      "location": {
+        "ru": "Северный склон у водонапорной башни",
+        "en": "Northern Slope near the Water Tower"
+      },
+      "body": {
+        "ru": "— Центр, это Крот. Передаю координаты последнего поста. — Повторите координаты. — Приём нестабилен. Ориентир — старая башня, северный склон, бетонный колодец. Не подходить со стороны дороги. — Что там? — Там наши. По крайней мере, форма наша. Они стоят лицом к стене и не отвечают. Я оставляю метку на развилке. Не посылайте за мной никого.",
+        "en": "“Command, this is Mole. Transmitting the coordinates of the last post.” “Repeat the coordinates.” “Signal is unstable. Landmark: old tower, northern slope, concrete well. Do not approach from the road.” “What is there?” “Our people. At least, they are wearing our uniforms. They stand facing the wall and do not respond. I am leaving a marker at the fork. Do not send anyone after me.”"
+      },
+      "typingPhrases": {
+        "ru": [
+          "координаты последнего поста",
+          "старая башня северный склон",
+          "не посылайте за мной никого"
+        ],
+        "en": [
+          "coordinates of the last post",
+          "old tower northern slope",
+          "do not send anyone after me"
+        ]
+      }
+    },
+    {
+      "id": "meeting_0830",
+      "title": {
+        "ru": "Совещание в 08:30",
+        "en": "The 08:30 Meeting"
+      },
+      "format": "note",
+      "author": {
+        "ru": "Нора Фельдман, секретарь правления «Гелиос»",
+        "en": "Nora Feldman, Helios Board Secretary"
+      },
+      "location": {
+        "ru": "Главный офис компании «Гелиос»",
+        "en": "Helios Corporate Headquarters"
+      },
+      "body": {
+        "ru": "Повестка совещания: эвакуация руководства, сохранность серверного оборудования, охрана объекта К-12. Вопрос о вывозе семей сотрудников перенесён на следующий пункт и затем снят из-за нехватки времени. Генеральный директор распорядился отправить к объекту две грузовые машины и один автобус. Автобус вернулся пустым: охрана не получила списка пассажиров. Серверное оборудование доставлено полностью.",
+        "en": "Meeting agenda: evacuation of senior management, protection of server equipment, security at Site K-12. The question of evacuating employees' families was moved to the next item and then removed for lack of time. The CEO ordered two cargo trucks and one bus to the site. The bus returned empty because security had not received a passenger list. All server equipment arrived safely."
+      },
+      "typingPhrases": {
+        "ru": [
+          "эвакуация руководства",
+          "вопрос о вывозе семей",
+          "серверное оборудование доставлено"
+        ],
+        "en": [
+          "evacuation of senior management",
+          "evacuating employees' families",
+          "server equipment arrived"
+        ]
+      }
+    },
+    {
+      "id": "not_for_writeoff",
+      "title": {
+        "ru": "Объект не подлежит списанию",
+        "en": "Asset Not to Be Written Off"
+      },
+      "format": "note",
+      "author": {
+        "ru": "Инструкция службы безопасности «Гелиос»",
+        "en": "Helios Security Instruction"
+      },
+      "location": {
+        "ru": "Комплекс К-12, внутренний пост",
+        "en": "K-12 Complex, Internal Security Post"
+      },
+      "body": {
+        "ru": "До особого распоряжения запрещается покидать объект К-12, отключать питание лабораторного корпуса и перемещать контейнеры из сектора Б. Пропуска сотрудников не действуют за пределами периметра. В случае потери связи перейти на внутреннюю линию 4-2. Не отвечать на обращения снаружи, даже если голос принадлежит сотруднику компании. Двери сектора Б не открывать вручную.",
+        "en": "Until further notice, personnel must not leave Site K-12, disconnect power to the laboratory building, or move containers from Sector B. Employee badges are invalid outside the perimeter. If communications fail, switch to internal line 4-2. Do not respond to anyone outside, even if the voice belongs to a company employee. Do not open the doors to Sector B manually."
+      },
+      "typingPhrases": {
+        "ru": [
+          "не покидать объект К-12",
+          "контейнеры из сектора Б",
+          "не открывать вручную"
+        ],
+        "en": [
+          "must not leave Site K-12",
+          "containers from Sector B",
+          "do not open manually"
+        ]
+      }
+    },
+    {
+      "id": "staff_housing",
+      "title": {
+        "ru": "Служебное жильё",
+        "en": "Staff Housing"
+      },
+      "format": "letter",
+      "author": {
+        "ru": "Ирина Лазарева, аналитик «Гелиос»",
+        "en": "Irina Lazareva, Helios Analyst"
+      },
+      "location": {
+        "ru": "Жилой комплекс «Северный парк»",
+        "en": "Northern Park Residential Compound"
+      },
+      "body": {
+        "ru": "Саша, нас поселили в корпусе за ограждением. Здесь есть вода, генератор и врач. Сказали, что это временно, пока город не восстановит работу служб. Я спросила про маму, но в списке жильцов её фамилии нет. Охранник обещал уточнить утром. Утром сменился охранник, а список остался прежним. Я передала маме пропуск через водителя, но автобус обратно не пустили.",
+        "en": "Sasha, they moved us into the building behind the fence. There is water, a generator, and a doctor here. They said it is temporary, until the city services are restored. I asked about Mom, but her name is not on the residents' list. The guard promised to check in the morning. In the morning, the guard changed, but the list stayed the same. I sent Mom a pass with a driver, but the bus was not allowed back in."
+      },
+      "typingPhrases": {
+        "ru": [
+          "за ограждением",
+          "её фамилии нет в списке жильцов",
+          "автобус обратно не пустили"
+        ],
+        "en": [
+          "behind the fence",
+          "her name is not on the residents' list",
+          "the bus was not allowed back"
+        ]
+      }
+    },
+    {
+      "id": "night_server",
+      "title": {
+        "ru": "Ночной сервер",
+        "en": "The Night Server"
+      },
+      "format": "diary",
+      "author": {
+        "ru": "Тимур Лебедев, сетевой инженер",
+        "en": "Timur Lebedev, Network Engineer"
+      },
+      "location": {
+        "ru": "Серверная узла связи «Гелиос»",
+        "en": "Helios Communications Server Room"
+      },
+      "body": {
+        "ru": "Внутренняя сеть работает, внешняя связь — нет. На резервном сервере появился узел, которого нет в схеме. Он передаёт короткие пакеты на частоте, совпадающей с передатчиком «Маяка». Я отключил маршрут, но через минуту он восстановился с другого порта. В журнале доступа указано моё имя и время входа через двадцать минут после того, как я покинул здание.",
+        "en": "The internal network is running; external communications are not. A node absent from the network diagram has appeared on the backup server. It sends short packets on a frequency matching the Mayak transmitter. I disabled the route, but a minute later it returned through another port. The access log shows my name and an entry time twenty minutes after I had left the building."
+      },
+      "typingPhrases": {
+        "ru": [
+          "внешняя связь не работает",
+          "передатчиком Маяка",
+          "время входа после ухода"
+        ],
+        "en": [
+          "external communications are down",
+          "the Mayak transmitter",
+          "an entry time after I had left"
+        ]
+      }
+    },
+    {
+      "id": "contract_771",
+      "title": {
+        "ru": "Контракт № 771",
+        "en": "Contract No. 771"
+      },
+      "format": "note",
+      "author": {
+        "ru": "Юридический отдел «Гелиос»",
+        "en": "Helios Legal Department"
+      },
+      "location": {
+        "ru": "Архив договорного отдела",
+        "en": "Contracts Department Archive"
+      },
+      "body": {
+        "ru": "Приложение 6 к контракту № 771 устанавливает приоритетное снабжение комплекса К-12 водой, топливом и резервными аккумуляторами. Муниципальные объекты могут получать остатки после подтверждения потребностей объекта. Срок действия пункта — до завершения режима чрезвычайной готовности. В архивной копии нет подписи со стороны города. На скане, отправленном руководству, подпись присутствует.",
+        "en": "Appendix 6 to Contract No. 771 grants Site K-12 priority access to water, fuel, and backup batteries. Municipal facilities may receive whatever remains after the site's needs are confirmed. The clause stays in force until the emergency status ends. The archived copy has no signature from the city. In the scan sent to management, the signature is present."
+      },
+      "typingPhrases": {
+        "ru": [
+          "приоритетное снабжение комплекса К-12",
+          "муниципальные объекты",
+          "подпись присутствует"
+        ],
+        "en": [
+          "priority access to Site K-12",
+          "municipal facilities",
+          "the signature is present"
+        ]
+      }
+    },
+    {
+      "id": "last_truck",
+      "title": {
+        "ru": "Последний грузовик",
+        "en": "The Last Truck"
+      },
+      "format": "diary",
+      "author": {
+        "ru": "Павел Сидоров, водитель логистики",
+        "en": "Pavel Sidorov, Logistics Driver"
+      },
+      "location": {
+        "ru": "Логистический терминал на юге города",
+        "en": "Southern Logistics Terminal"
+      },
+      "body": {
+        "ru": "Мне выдали маршрут до К-12 и запретили останавливаться. В кузове были фильтры, аккумуляторы и несколько ящиков с водой. На перекрёстке стояла женщина с ребёнком, дальше — люди возле аптеки. Я свернул к школе и выгрузил два ящика у ворот. В накладной написал, что груз повреждён при резком торможении. На терминале меня уже не ждут, но я оставил ключи в кабине для следующего водителя.",
+        "en": "I was given a route to K-12 and told not to stop. The truck carried filters, batteries, and several crates of water. At the intersection, a woman stood with a child; farther on, people were gathered near the pharmacy. I turned toward the school and unloaded two crates by the gates. On the delivery form, I wrote that the cargo had been damaged during sudden braking. Nobody is expecting me back at the terminal, but I left the keys in the cab for the next driver."
+      },
+      "typingPhrases": {
+        "ru": [
+          "запретили останавливаться",
+          "выгрузил два ящика у ворот",
+          "повреждён при резком торможении"
+        ],
+        "en": [
+          "told not to stop",
+          "unloaded two crates by the gates",
+          "damaged during sudden braking"
+        ]
+      }
+    },
+    {
+      "id": "staff_evacuation_plan",
+      "title": {
+        "ru": "План эвакуации персонала",
+        "en": "Employee Evacuation Plan"
+      },
+      "format": "note",
+      "author": {
+        "ru": "Галина Рябова, отдел кадров",
+        "en": "Galina Ryabova, Human Resources"
+      },
+      "location": {
+        "ru": "Отдел кадров компании «Гелиос»",
+        "en": "Helios Human Resources Office"
+      },
+      "body": {
+        "ru": "Список А: руководство и ключевые инженеры — выезд немедленно. Список Б: охрана и технический персонал — оставаться на объекте до отдельного распоряжения. Список В: подрядчики, временные сотрудники и члены семей — порядок эвакуации не определён. Внизу страницы кто-то приписал: «Они всё равно придут к проходной». Я узнала почерк начальника отдела. Он всегда писал эту фразу, когда хотел закончить спор.",
+        "en": "List A: management and key engineers — depart immediately. List B: security and technical staff — remain on site until further notice. List C: contractors, temporary workers, and family members — evacuation procedure undefined. At the bottom of the page, someone added: “They will come to the gate anyway.” I recognized the department head's handwriting. He always used that phrase when he wanted to end an argument."
+      },
+      "typingPhrases": {
+        "ru": [
+          "выезд немедленно",
+          "порядок эвакуации не определён",
+          "придут к проходной"
+        ],
+        "en": [
+          "depart immediately",
+          "evacuation procedure undefined",
+          "come to the gate"
+        ]
+      }
+    },
+    {
+      "id": "warranty_case",
+      "title": {
+        "ru": "Гарантийный случай",
+        "en": "A Warranty Case"
+      },
+      "format": "radio",
+      "author": {
+        "ru": "Мария Котова, оператор частной клиники",
+        "en": "Maria Kotova, Private Clinic Operator"
+      },
+      "location": {
+        "ru": "Приёмная клиники «Медлайн»",
+        "en": "Medline Clinic Reception"
+      },
+      "body": {
+        "ru": "— Пациент без полиса, осколочное ранение, нужна операция. — Уточните плательщика. — Он пришёл с военными, но документы потеряны. — Без подтверждения не открывайте случай. — У нас нет времени ждать. — Тогда оформляйте как экстренную помощь и укажите фамилию врача. После паузы оператор тихо добавляет: «Не записывайте разговор. Они слушают общую линию».",
+        "en": "“Patient without insurance, shrapnel wound, needs surgery.” “Confirm the payer.” “He arrived with the military, but his papers are missing.” “Do not open a case without confirmation.” “We do not have time to wait.” “Then register it as emergency care and use the doctor's name.” After a pause, the operator adds quietly: “Do not record this call. They are listening on the main line.”"
+      },
+      "typingPhrases": {
+        "ru": [
+          "пациент без полиса",
+          "оформляйте как экстренную помощь",
+          "они слушают общую линию"
+        ],
+        "en": [
+          "patient without insurance",
+          "register it as emergency care",
+          "they are listening on the main line"
+        ]
+      }
+    },
+    {
+      "id": "power_cut",
+      "title": {
+        "ru": "Отключение питания",
+        "en": "Power Cut"
+      },
+      "format": "note",
+      "author": {
+        "ru": "Евгений Серов, инженер энергосети",
+        "en": "Evgeny Serov, Grid Engineer"
+      },
+      "location": {
+        "ru": "Распределительная подстанция № 3",
+        "en": "Distribution Substation No. 3"
+      },
+      "body": {
+        "ru": "Приказано отключить линии, питающие северный жилой сектор, и направить мощность на комплекс К-12. По расчётам, резервов хватит на шесть часов. Я попросил оставить питание на насосной станции: без него верхние этажи останутся без воды. В ответ прислали новый план, где насосная отмечена как объект третьей очереди. Я выполнил переключение, но оставил ручной рубильник в доступном положении.",
+        "en": "We were ordered to disconnect the lines serving the northern residential district and redirect power to Site K-12. Calculations show that the reserves will last six hours. I asked them to keep the pumping station powered; without it, the upper floors will lose water. They sent back a revised plan marking the pumps as a third-priority facility. I carried out the switch, but left the manual breaker accessible."
+      },
+      "typingPhrases": {
+        "ru": [
+          "отключить линии северного сектора",
+          "направить мощность на комплекс К-12",
+          "ручной рубильник"
+        ],
+        "en": [
+          "disconnect the northern district lines",
+          "redirect power to Site K-12",
+          "the manual breaker"
+        ]
+      }
+    },
+    {
+      "id": "corporate_smile",
+      "title": {
+        "ru": "Корпоративная улыбка",
+        "en": "The Corporate Smile"
+      },
+      "format": "letter",
+      "author": {
+        "ru": "Анастасия Фомина, копирайтер",
+        "en": "Anastasia Fomina, Copywriter"
+      },
+      "location": {
+        "ru": "Маркетинговый отдел «Гелиос»",
+        "en": "Helios Marketing Department"
+      },
+      "body": {
+        "ru": "Текст для публикации: «Гелиос остаётся рядом. Наши специалисты продолжают обеспечивать город надёжной энергией и связью». Я написала это утром, когда ещё работал кондиционер и кофемашина. Сейчас в офисе темно, а на улице люди разбирают ограждение вокруг нашего склада. Редактор просит оставить улыбку в последнем абзаце. Я удаляю весь текст. Не хочу, чтобы кто-нибудь прочитал его вслух.",
+        "en": "Copy for publication: “Helios is still here. Our specialists continue to provide the city with reliable power and communications.” I wrote it in the morning, while the air conditioning and coffee machine were still running. Now the office is dark, and outside people are dismantling the fence around our warehouse. The editor asks me to keep the reassuring tone in the final paragraph. I delete the entire text. I do not want anyone reading it aloud."
+      },
+      "typingPhrases": {
+        "ru": [
+          "Гелиос остаётся рядом",
+          "в офисе темно",
+          "удаляю весь текст"
+        ],
+        "en": [
+          "Helios is still here",
+          "the office is dark",
+          "I delete the entire text"
+        ]
+      }
+    },
+    {
+      "id": "inventory",
+      "title": {
+        "ru": "Инвентаризация",
+        "en": "Inventory"
+      },
+      "format": "note",
+      "author": {
+        "ru": "Станислав Орехов, кладовщик",
+        "en": "Stanislav Orekhov, Warehouse Manager"
+      },
+      "location": {
+        "ru": "Закрытый склад «Гелиос», сектор Б",
+        "en": "Helios Restricted Warehouse, Sector B"
+      },
+      "body": {
+        "ru": "По ведомости в секторе Б хранятся фильтры, переносные генераторы и медицинские контейнеры. Фактически часть ящиков не имеет маркировки, а номера пломб не совпадают с накладными. Три контейнера охлаждаются отдельной системой, хотя в учёте они проходят как пустые. Я запросил акт вскрытия. Ответ пришёл от службы безопасности: «Инвентаризацию продолжить. Содержимое не проверять».",
+        "en": "According to the inventory, Sector B stores filters, portable generators, and medical containers. In reality, some crates have no labels, and their seal numbers do not match the delivery forms. Three containers are cooled by a separate system, although the records list them as empty. I requested an inspection report. Security replied: “Continue the inventory. Do not check the contents.”"
+      },
+      "typingPhrases": {
+        "ru": [
+          "номера пломб не совпадают",
+          "проходят как пустые",
+          "содержимое не проверять"
+        ],
+        "en": [
+          "seal numbers do not match",
+          "listed as empty",
+          "do not check the contents"
+        ]
+      }
+    },
+    {
+      "id": "man_without_badge",
+      "title": {
+        "ru": "Человек без пропуска",
+        "en": "The Man Without a Badge"
+      },
+      "format": "diary",
+      "author": {
+        "ru": "Роман Климов, охранник комплекса",
+        "en": "Roman Klimov, Site Security Guard"
+      },
+      "location": {
+        "ru": "Главная проходная комплекса К-12",
+        "en": "K-12 Main Gate"
+      },
+      "body": {
+        "ru": "В 23:48 к проходной подошёл мужчина без пропуска. Он назвал внутренний код, который меняли три недели назад, и попросил открыть ворота на несколько секунд. Камера показала пустой тротуар, но датчик движения сработал. Я спросил фамилию. Мужчина ответил: «Вы уже записали её в журнал». На мониторе действительно появилась новая строка с моей подписью. Я не помню, чтобы вводил её.",
+        "en": "At 23:48, a man without a badge approached the gate. He gave an internal access code that had been changed three weeks earlier and asked me to open the gate for a few seconds. The camera showed an empty pavement, but the motion sensor had triggered. I asked for his name. He replied, “You have already written it in the log.” A new entry appeared on the monitor, bearing my signature. I do not remember entering it."
+      },
+      "typingPhrases": {
+        "ru": [
+          "мужчина без пропуска",
+          "код который меняли три недели назад",
+          "появилась новая строка"
+        ],
+        "en": [
+          "a man without a badge",
+          "a code changed three weeks ago",
+          "a new entry appeared"
+        ]
+      }
+    },
+    {
+      "id": "beta_test",
+      "title": {
+        "ru": "Бета-тестирование",
+        "en": "Beta Testing"
+      },
+      "format": "note",
+      "author": {
+        "ru": "Лев Никифоров, разработчик системы мониторинга",
+        "en": "Lev Nikiforov, Monitoring System Developer"
+      },
+      "location": {
+        "ru": "Лаборатория автоматизации «Гелиос»",
+        "en": "Helios Automation Lab"
+      },
+      "body": {
+        "ru": "Система «Орион» должна распознавать движение по камерам и отмечать подозрительные маршруты. Сегодня она начала выделять людей, которых нет на изображении. Метки появляются на пустых лестницах, в закрытых помещениях и на стенах без проходов. Я отключил модуль распознавания, но карта продолжила обновляться. В последнем отчёте система просит добавить новую категорию: «объект, следующий за оператором».",
+        "en": "The Orion system is designed to detect movement on cameras and flag suspicious routes. Today it began marking people who are not visible in the footage. The markers appear on empty staircases, in locked rooms, and on walls with no passages. I disabled the recognition module, but the map kept updating. In its latest report, the system asks for a new category: “entity following the operator.”"
+      },
+      "typingPhrases": {
+        "ru": [
+          "людей которых нет на изображении",
+          "карта продолжила обновляться",
+          "следующий за оператором"
+        ],
+        "en": [
+          "people who are not visible",
+          "the map kept updating",
+          "following the operator"
+        ]
+      }
+    },
+    {
+      "id": "after_office",
+      "title": {
+        "ru": "После закрытия офиса",
+        "en": "After the Office Closed"
+      },
+      "format": "diary",
+      "author": {
+        "ru": "Никита Васильев, младший бухгалтер",
+        "en": "Nikita Vasiliev, Junior Accountant"
+      },
+      "location": {
+        "ru": "Офисный центр «Гелиос», третий этаж",
+        "en": "Helios Office Centre, Third Floor"
+      },
+      "body": {
+        "ru": "Я вернулся за телефоном после того, как здание закрыли. На третьем этаже горел свет в переговорной. За стеклом сидели шестеро и смотрели на экран, хотя в офисе не осталось ни компьютеров, ни стульев. Я постучал. Никто не повернулся. На экране была открыта таблица зарплат, и напротив моей фамилии стояла дата завтрашнего дня. Я забрал телефон с ресепшена и больше не поднимался.",
+        "en": "I came back for my phone after the building had closed. A light was on in the third-floor meeting room. Six people sat behind the glass, looking at a screen, although the office had no computers or chairs left. I knocked. Nobody turned around. The screen showed the payroll spreadsheet, and tomorrow's date appeared beside my name. I collected my phone from reception and did not go upstairs again."
+      },
+      "typingPhrases": {
+        "ru": [
+          "свет в переговорной",
+          "в офисе не осталось компьютеров",
+          "дата завтрашнего дня"
+        ],
+        "en": [
+          "a light was on in the meeting room",
+          "the office had no computers",
+          "tomorrow's date"
+        ]
+      }
+    }
+  ]
+}
