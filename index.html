@@ -323,9 +323,9 @@ canvas { display: block; width: auto; height: 100%; max-width: 100%; max-height:
           <div class="overlay story-overlay hidden" id="storyOverlay" role="dialog" aria-modal="true" aria-label="Найденная история">
             <div class="story-panel">
               <div class="story-kicker" id="storyKicker">НАЙДЕН ДНЕВНИК</div>
-              <h2 class="story-title" id="storyTitle"></h2>
-              <div class="story-meta" id="storyMeta"></div>
-              <div class="story-body" id="storyBody"></div>
+              <h2 class="story-title story-authored" id="storyTitle"></h2>
+              <div class="story-meta story-authored" id="storyMeta"></div>
+              <div class="story-body story-authored" id="storyBody"></div>
               <div class="story-found-at" id="storyFoundAt"></div>
               <button class="start-button story-continue" id="storyContinueButton" type="button"><span>ПРОДОЛЖИТЬ</span><b>↗</b></button>
             </div>
@@ -1820,6 +1820,7 @@ function translateString(value) {
 function translateDOM(root=document.body) {
   const applyText = node => {
     if (!node || node.nodeType !== Node.TEXT_NODE) return;
+    if (node.parentElement?.closest('.story-authored')) return;
     if (node.__ruText === undefined) node.__ruText = node.nodeValue;
     const next = currentLocale === 'en' ? translateString(node.__ruText) : node.__ruText;
     if (node.nodeValue !== next) node.nodeValue = next;
