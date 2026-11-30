@@ -1597,6 +1597,7 @@ const elements = {
   upgradeOverlay: $('upgradeOverlay'), upgradeCards: $('upgradeCards'), storyOverlay: $('storyOverlay'), adaptation: $('adaptationBadge')
 };
 
+// Keep the original compressed archive intact; load the additional story pack separately.
 const arena = new TypingArena({ difficulty: elements.difficulty.value });
 const storyLibraryReady = (async () => {
   try {
