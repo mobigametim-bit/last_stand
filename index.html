@@ -2135,7 +2135,7 @@ function renderFoundStory(story, wave) {
   const location = story.location?.[locale] || story.location?.ru || '';
   $('storyMeta').textContent = [author, location].filter(Boolean).join(' · ');
   $('storyBody').textContent = story.body?.[locale] || story.body?.ru || '';
-  $('storyFoundAt').textContent = locale === 'en' ? `RECOVERED AFTER DAY ${wave}` : `НАЙДЕНО ПОСЛЕ ДНИ ${wave}`;
+  $('storyFoundAt').textContent = locale === 'en' ? `RECOVERED AFTER DAY ${wave}` : `НАЙДЕНО ПОСЛЕ ДНЯ ${wave}`;
   $('storyContinueButton').querySelector('span').textContent = locale === 'en' ? 'CONTINUE' : 'ПРОДОЛЖИТЬ';
 }
 
