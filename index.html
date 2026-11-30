@@ -183,7 +183,7 @@ canvas { display: block; width: auto; height: 100%; max-width: 100%; max-height:
 
 /* Found-story interlude */
 .story-overlay { z-index: 9; padding: clamp(9px, 2vw, 22px); background: radial-gradient(ellipse at center, rgba(5,12,22,.95), rgba(4,8,15,.985)); }
-.story-panel { width: min(100%, 780px); max-height: 100%; display: flex; flex-direction: column; align-items: center; gap: clamp(7px, 1.2vw, 13px); padding: clamp(12px, 2vw, 22px); border: 1px solid rgba(98,238,226,.34); background: linear-gradient(150deg, rgba(15,31,43,.99), rgba(6,12,22,.99)); box-shadow: 0 18px 60px rgba(0,0,0,.4), inset 0 0 28px rgba(98,238,226,.035); }
+.story-panel { width: min(100%, 960px); max-height: 100%; min-height: min(100%, 350px); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: clamp(7px, 1.2vw, 13px); padding: clamp(12px, 2vw, 22px); border: 1px solid rgba(98,238,226,.42); background-color: #08111b; background-repeat: no-repeat; background-size: cover; background-position: center; box-shadow: 0 18px 60px rgba(0,0,0,.4), inset 0 0 28px rgba(98,238,226,.035); }
 .story-kicker { color: var(--cyan); font-size: clamp(8px, .9vw, 10px); letter-spacing: 2px; }
 .story-title { margin: 0 !important; color: #efffff !important; font: 800 clamp(20px, 3vw, 32px) var(--display) !important; letter-spacing: .5px !important; line-height: 1.18; }
 .story-meta { color: #91a9b5; font-size: clamp(8px, 1vw, 11px); letter-spacing: 1px; }
@@ -321,7 +321,7 @@ canvas { display: block; width: auto; height: 100%; max-width: 100%; max-height:
             <div class="best-record"><span>ЛУЧШИЙ РЕЗУЛЬТАТ</span><strong id="bestScoreEnd">0</strong></div>
           </div>
           <div class="overlay story-overlay hidden" id="storyOverlay" role="dialog" aria-modal="true" aria-label="Найденная история">
-            <div class="story-panel">
+            <div class="story-panel" id="storyPanel">
               <div class="story-kicker" id="storyKicker">НАЙДЕН ДНЕВНИК</div>
               <h2 class="story-title story-authored" id="storyTitle"></h2>
               <div class="story-meta story-authored" id="storyMeta"></div>
@@ -2108,6 +2108,20 @@ function onEngineEvent(event) {
 }
 
 function renderFoundStory(story, wave) {
+  const storyBackgrounds = {
+    diary: 'story_bg_diary.jpeg',
+    letter: 'story_bg_letter.jpeg',
+    note: 'story_bg_note.jpeg',
+    radio: 'story_bg_radio.jpeg'
+  };
+  const backgroundFile = storyBackgrounds[story.format];
+  const storyPanel = $('storyPanel');
+  if (backgroundFile && storyPanel) {
+    const shade = 'rgba(3, 8, 14, .4)';
+    storyPanel.style.backgroundImage = `linear-gradient(${shade}, ${shade}), url("assets/sprites/${backgroundFile}")`;
+  } else if (storyPanel) {
+    storyPanel.style.backgroundImage = 'linear-gradient(rgba(3, 8, 14, .4), rgba(3, 8, 14, .4))';
+  }
   const formatLabels = currentLocale === 'en'
     ? { diary: 'FOUND DIARY', letter: 'FOUND LETTER', note: 'FOUND NOTE', radio: 'INTERCEPTED RADIO MESSAGE' }
     : { diary: 'НАЙДЕН ДНЕВНИК', letter: 'НАЙДЕНО ПИСЬМО', note: 'НАЙДЕНА ЗАПИСКА', radio: 'ПЕРЕХВАЧЕНО РАДИОСООБЩЕНИЕ' };
