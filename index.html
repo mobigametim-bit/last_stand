@@ -733,6 +733,13 @@ class TypingArena {
     return this.enemies.find(enemy => enemy.id === id && enemy.hp > 0) || null;
   }
 
+  getEnemyTypingWord(enemy) {
+    if (!enemy?.word) return '';
+    const chars = Array.from(enemy.word);
+    const skillDamage = Math.max(0, Math.min(chars.length, Math.floor(enemy.bonusDamageTaken || 0)));
+    return chars.slice(0, chars.length - skillDamage).join('');
+  }
+
   getCardLevel(id) {
     return this.cardLevels[id] || 0;
   }
@@ -1057,7 +1064,8 @@ class TypingArena {
       }
     }
 
-    const expected = target.word[this.typed.length];
+    const activeWord = this.getEnemyTypingWord(target);
+    const expected = activeWord[this.typed.length];
     if (key !== expected) {
       this.wrongChars++;
       this.typingSampleErrors++;
@@ -1073,7 +1081,7 @@ class TypingArena {
     this.correctChars++;
     this.typed += key;
     this.emit('type', { key, typed: this.typed, word: target.word, enemyId: target.id });
-    if (this.typed === target.word) this.completeWord(target);
+    if (this.typed === activeWord) this.completeWord(target);
     else this.damageEnemy(target, 1, 'typing');
     return { accepted: true, correct: true, typed: this.typed };
   }
@@ -1185,7 +1193,7 @@ class TypingArena {
     // A magazine charged by this kill belongs to the next completed word.
     const hadDoubleMagazineReady = this.doubleMagazineReady;
     const completedWord = enemy.word;
-    this.recordTypingSample(completedWord);
+    this.recordTypingSample(this.typed);
     const clean = !this.wordHadError && !this.wordHadBackspace;
     const noBackspace = !this.wordHadBackspace;
     const length = symbolCount(completedWord);
@@ -1548,7 +1556,7 @@ class TypingArena {
       wpm, kps, elapsed: this.elapsed, correctChars: this.correctChars,
       totalChars: this.totalChars, wrongChars: this.wrongChars,
       enemies: this.enemies.length, typed: this.typed,
-      targetWord: target?.word || '', targetId: target?.id || null,
+      targetWord: target ? this.getEnemyTypingWord(target) : '', targetId: target?.id || null,
       shieldCharges: this.shieldCharges, overdriveCharge: this.overdriveCharge,
       adaptation: {
         active: this.adaptation.active,
@@ -2120,10 +2128,10 @@ function renderFoundStory(story, wave) {
   const backgroundFile = storyBackgrounds[story.format];
   const storyPanel = $('storyPanel');
   if (backgroundFile && storyPanel) {
-    const shade = 'rgba(3, 8, 14, .6)';
+    const shade = 'rgba(3, 8, 14, .8)';
     storyPanel.style.backgroundImage = `linear-gradient(${shade}, ${shade}), url("assets/sprites/${backgroundFile}")`;
   } else if (storyPanel) {
-    storyPanel.style.backgroundImage = 'linear-gradient(rgba(3, 8, 14, .6), rgba(3, 8, 14, .6))';
+    storyPanel.style.backgroundImage = 'linear-gradient(rgba(3, 8, 14, .8), rgba(3, 8, 14, .8))';
   }
   const formatLabels = currentLocale === 'en'
     ? { diary: 'FOUND DIARY', letter: 'FOUND LETTER', note: 'FOUND NOTE', radio: 'INTERCEPTED RADIO MESSAGE' }
@@ -2437,12 +2445,6 @@ function drawEnemy(enemy, time) {
   ctx.filter = 'none';
   ctx.restore();
 
-  // Remaining text-health is visible on every zombie, not only the heavy ones.
-  const barW = Math.max(26, spriteW * .72), barY = enemy.y + spriteH * .44 + 3 + bob;
-  ctx.fillStyle = 'rgba(7,12,17,.92)'; roundedRect(ctx, enemy.x - barW / 2, barY, barW, 4, 2); ctx.fill();
-  ctx.fillStyle = enemy.hp <= Math.ceil(enemy.maxHp * .25) ? '#ff7b82' : enemy.color;
-  roundedRect(ctx, enemy.x - barW / 2, barY, barW * Math.max(0, enemy.hp / enemy.maxHp), 4, 2); ctx.fill();
-
   // Long words and sentences wrap into compact two/three-line plates above the zombie.
   ctx.save();
   ctx.font = '700 11px "IBM Plex Mono", monospace';
@@ -2457,18 +2459,29 @@ function drawEnemy(enemy, time) {
   ctx.strokeStyle = selected ? 'rgba(182,239,134,.94)' : `${enemy.color}b0`; ctx.lineWidth = selected ? 1.6 : 1;
   roundedRect(ctx, tagX, tagY, tagW, tagH, 4); ctx.fill(); ctx.stroke();
   const prefix = selected ? arena.typed.toUpperCase() : '';
+  const skillDamage = Math.max(0, Math.min(full.length, Math.floor(enemy.bonusDamageTaken || 0)));
+  const damagedSuffixStart = full.length - skillDamage;
   lines.forEach((line, index) => {
     const prefixChars = Math.max(0, Math.min(line.text.length, prefix.length - line.start));
+    const suffixLocalStart = Math.max(0, Math.min(line.text.length, damagedSuffixStart - line.start));
+    const normalStart = Math.min(line.text.length, Math.max(prefixChars, suffixLocalStart));
     const typedPart = line.text.slice(0, prefixChars);
-    const restPart = line.text.slice(prefixChars);
-    const typedW = ctx.measureText(typedPart).width;
-    const restW = ctx.measureText(restPart).width;
-    let tx = tagX + (tagW - typedW - restW) / 2;
+    const restPart = line.text.slice(prefixChars, normalStart);
+    const damagedPart = line.text.slice(normalStart);
+    const lineW = ctx.measureText(line.text).width;
+    let tx = tagX + (tagW - lineW) / 2;
     const ty = tagY + 4 + index * lineHeight + lineHeight / 2;
     ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
-    if (typedPart) { ctx.fillStyle = '#b6ef86'; ctx.fillText(typedPart, tx, ty); }
+    if (typedPart) { ctx.fillStyle = '#b6ef86'; ctx.fillText(typedPart, tx, ty); tx += ctx.measureText(typedPart).width; }
     ctx.fillStyle = selected ? '#f5fff0' : '#e5f2e8';
-    ctx.fillText(restPart, tx + typedW, ty);
+    if (restPart) { ctx.fillText(restPart, tx, ty); tx += ctx.measureText(restPart).width; }
+    if (damagedPart) {
+      ctx.fillStyle = '#8df2a5';
+      ctx.shadowColor = '#58e879';
+      ctx.shadowBlur = 7;
+      ctx.fillText(damagedPart, tx, ty);
+      ctx.shadowBlur = 0;
+    }
   });
   ctx.restore();
 }
