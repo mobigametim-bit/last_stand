@@ -1726,6 +1726,12 @@ function applyLocale(locale) {
   translateDOM(document.body);
   updateMusicButton();
   updateHUD(true);
+  if (arena.mode === 'upgrade' && arena.pendingUpgradeCards.length) renderUpgradeCards(arena.pendingUpgradeCards);
+  if (arena.mode === 'over') elements.finalScore.textContent = arena.score.toLocaleString(currentLocale === 'en' ? 'en-US' : 'ru-RU');
+  const startError = $('startError');
+  if (startError && !startError.hidden) startError.textContent = currentLocale === 'en'
+    ? 'Could not start the game. Please reload the page.'
+    : 'Не удалось запустить игру. Перезагрузи страницу.';
 }
 $('langRu').addEventListener('click',()=>applyLocale('ru'));
 $('langEn').addEventListener('click',()=>applyLocale('en'));
