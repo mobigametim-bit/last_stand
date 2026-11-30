@@ -1520,8 +1520,14 @@ const spriteSheetPaths = {
   runner: 'assets/sprites/enemies/runner_walk_death.png',
   brute: 'assets/sprites/enemies/brute_walk_death.png',
   tank: 'assets/sprites/enemies/tank_walk_death.png',
+  boss: 'assets/sprites/enemies/boss_walk_death.png',
   defender: 'assets/sprites/tower/defender_attack.png'
 };
+const arenaBackground = new Image();
+arenaBackground.onload = () => draw(performance.now() / 1000);
+arenaBackground.onerror = () => console.warn('LAST STAND arena background failed to load; using procedural fallback.');
+arenaBackground.src = 'assets/sprites/arena.png';
+
 const spriteSheets = {};
 for (const [name, path] of Object.entries(spriteSheetPaths)) {
   const image = new Image();
@@ -2040,6 +2046,24 @@ function roundedRect(c, x, y, w, h, r) {
 }
 
 function drawBackground(time) {
+  if (arenaBackground.complete && arenaBackground.naturalWidth && arenaBackground.naturalHeight) {
+    // Scale to cover the playfield without distorting the source image.
+    const scale = Math.max(W / arenaBackground.naturalWidth, H / arenaBackground.naturalHeight);
+    const width = arenaBackground.naturalWidth * scale;
+    const height = arenaBackground.naturalHeight * scale;
+    ctx.drawImage(arenaBackground, (W - width) / 2, (H - height) / 2, width, height);
+
+    // Keep sprites and typing labels readable over the detailed environment art.
+    ctx.fillStyle = 'rgba(4, 10, 14, .20)';
+    ctx.fillRect(0, 0, W, H);
+    const vignette = ctx.createRadialGradient(W / 2, H / 2, Math.min(W, H) * .18, W / 2, H / 2, Math.max(W, H) * .72);
+    vignette.addColorStop(0, 'rgba(3, 8, 12, 0)');
+    vignette.addColorStop(1, 'rgba(3, 8, 12, .36)');
+    ctx.fillStyle = vignette;
+    ctx.fillRect(0, 0, W, H);
+    return;
+  }
+
   const gradient = ctx.createRadialGradient(W / 2, H / 2, 20, W / 2, H / 2, 690);
   gradient.addColorStop(0, '#182821');
   gradient.addColorStop(.52, '#101e1d');
@@ -2238,7 +2262,7 @@ function drawEnemy(enemy, time) {
   ctx.rotate(sway * (enemy.facing || 1));
   ctx.scale(enemy.facing < 0 ? -1 : 1, 1);
   const sheet = spriteSheets[enemy.type];
-  const walkRates = { drone: 10, runner: 14, brute: 7.5, tank: 6.5 };
+  const walkRates = { drone: 10, runner: 14, brute: 7.5, tank: 6.5, boss: 5.5 };
   const walkFrame = Math.floor((enemy.age || 0) * (walkRates[enemy.type] || 9)) % 8;
   ctx.filter = enemy.flash > 0 ? 'brightness(2.0) saturate(.35)' : 'none';
   ctx.shadowColor = enemy.color;
