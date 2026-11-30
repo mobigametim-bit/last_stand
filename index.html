@@ -109,6 +109,7 @@ canvas { display: block; width: auto; height: 100%; max-width: 100%; max-height:
 .start-button { min-width: 198px; display: flex; align-items: center; justify-content: space-between; gap: 25px; padding: 12px 16px; border: 1px solid var(--cyan); background: var(--cyan); color: #041318; font: 800 11px var(--display); letter-spacing: 1.6px; cursor: pointer; box-shadow: 0 0 27px rgba(98,238,226,.18); transition: transform .15s, box-shadow .15s; }
 .start-button:hover { transform: translateY(-2px); box-shadow: 0 0 36px rgba(98,238,226,.35); }
 .start-button b { font-size: 16px; }
+.start-error { margin: 8px 0 0; color: var(--red); font-size: 10px; line-height: 1.4; max-width: 90%; }
 .best-record { margin-top: 11px; color: #6c8492; font-size: 8px; letter-spacing: 1.5px; }
 .best-record strong { margin-left: 7px; color: #b6dadd; font-size: 20px; }
 .danger-kicker { color: var(--red); }
@@ -281,6 +282,7 @@ canvas { display: block; width: auto; height: 100%; max-width: 100%; max-height:
               </select>
             </div>
             <button class="start-button" id="startButton"><span>НАЧАТЬ</span><b>↗</b></button>
+            <p class="start-error" id="startError" role="alert" hidden></p>
             <div class="best-record start-record"><span>ЛУЧШИЙ РЕЗУЛЬТАТ</span><strong id="bestScoreStart">0</strong></div>
           </div>
           <div class="overlay hidden" id="pauseOverlay">
@@ -1621,10 +1623,18 @@ const EN_TRANSLATIONS = {
 'Щит за 4 чистых слова, максимум 2 накопленных щита.':'Shield for 4 perfect words, up to 2 stored shields.',
 'ОБЫЧНАЯ':'COMMON','РЕДКАЯ':'RARE','ЭПИЧЕСКАЯ':'EPIC',
 'ЗВУК ВКЛ':'SOUND ON','ЗВУК ВЫКЛ':'SOUND OFF','Выключить звук':'Mute sound','Включить звук':'Enable sound',
-'Выключить фоновую музыку':'Mute background music','Включить фоновую музыку':'Enable background music','Фоновая музыка: включена':'Background music: on','Фоновая музыка: выключена':'Background music: off'
+'Выключить фоновую музыку':'Mute background music','Включить фоновую музыку':'Enable background music','Фоновая музыка: включена':'Background music: on','Фоновая музыка: выключена':'Background music: off',
+'БАШНЯ':'TOWER','ВОЛНА':'WAVE','УБИЙСТВА':'KILLS','ОЧКИ':'SCORE','КОМБО':'COMBO',
+'ЦЕЛЬ':'TARGET','ТОЧНОСТЬ':'ACCURACY','КЛАВ/СЕК':'KEYS/SEC','ОПЫТ · XP':'XP','НАЧНИ ПЕЧАТАТЬ':'START TYPING',
+'ОБОРОНА БАШНИ':'TOWER DEFENSE','ПЕЧАТАЙ':'TYPE','СИМВОЛОВ — ПРОДОЛЖАЙ':'CHARACTERS — KEEP GOING',
+'ОШИБКА: НУЖНА БУКВА':'ERROR: EXPECTED LETTER','НЕТ СЛОВА С ТАКОЙ БУКВЫ — ИЩИ ДРУГУЮ ЦЕЛЬ':'NO WORD STARTS WITH THAT LETTER — PICK ANOTHER TARGET',
+'OVERDRIVE! ИМПУЛЬС ПО ВСЕМ ВРАГАМ':'OVERDRIVE! PULSE HIT ALL ENEMIES','АДАПТАЦИЯ':'ADAPTATION','КАЛИБРОВКА':'CALIBRATION',
+'БАШНЯ ПАЛА':'THE TOWER HAS FALLEN','ГЕНЕРАТОР СПАС!':'GENERATOR SAVED YOU!','ЩИТ ПОГЛОТИЛ УДАР':'SHIELD BLOCKED THE HIT','ПРОРЫВ СМЯГЧЁН':'BREACH MITIGATED',
+'ЗВУК ВКЛ':'SOUND ON','ЗВУК ВЫКЛ':'SOUND OFF','Бой начался':'Battle started','Цель выбрана':'Target selected',
+'МУЗЫКА НЕ ЗАГРУЗИЛАСЬ — ПРОВЕРЬ ФАЙЛ ASSETS':'MUSIC FAILED TO LOAD — CHECK THE AUDIO FILE'
 };
 const EN_PREFIX = [
-['ЦЕЛЬ ВЫБРАНА:','TARGET SELECTED:'],['ВОЛНА ','WAVE '],['ЦЕЛЬ ВЫБРАНА','TARGET SELECTED'],['ОСТАЛОСЬ ','REMAINING '],['СЕРИЯ ×','STREAK ×'],['ПРОРЫВ! ЯДРО ПОЛУЧИЛО ','BREACH! CORE TOOK '],
+['ЦЕЛЬ ВЫБРАНА:','TARGET SELECTED:'],['Цель выбрана:','Target selected:'],['ВОЛНА ','WAVE '],['ЦЕЛЬ ВЫБРАНА','TARGET SELECTED'],['ОСТАЛОСЬ ','REMAINING '],['СЕРИЯ ×','STREAK ×'],['ПРОРЫВ! ЯДРО ПОЛУЧИЛО ','BREACH! CORE TOOK '],
 ['АДАПТАЦИЯ:','ADAPTATION:'],['ВОЛНА ','WAVE '],['ВОЛНА: ВЫБЕРИ ОДНУ КАРТУ','WAVE: CHOOSE ONE CARD'],
 ['КАЛИБРОВКА ','CALIBRATING '],['АДАПТАЦИЯ · ','ADAPTATION · '],['СИМВОЛОВ — ПРОДОЛЖАЙ','CHARACTERS — KEEP GOING'],
 ['ОШИБКА: НУЖНА БУКВА','ERROR: EXPECTED LETTER'],['СИНЕРГИЯ:','SYNERGY:'],['УЛУЧШЕНИЕ ','UPGRADE '],['КЛАВИША ','KEY '],
@@ -1750,6 +1760,8 @@ function showOverlay(name) {
 
 function startGame() {
   try {
+    const startError = $('startError');
+    if (startError) { startError.hidden = true; startError.textContent = ''; }
     cancelAnimationFrame(rafId);
     arena.setDifficulty(elements.difficulty.value);
     arena.start();
@@ -1768,9 +1780,12 @@ function startGame() {
     console.error('LAST STAND start failed:', error);
     showOverlay('start');
     elements.pause.disabled = true;
-    elements.feedback.textContent = currentLocale === 'en'
+    const message = currentLocale === 'en'
       ? 'Could not start the game. Please reload the page.'
       : 'Не удалось запустить игру. Перезагрузи страницу.';
+    const startError = $('startError');
+    if (startError) { startError.hidden = false; startError.textContent = message; }
+    elements.feedback.textContent = message;
   }
 }
 
@@ -2303,7 +2318,9 @@ function updateHUD(force = false) {
       elements.adaptation.classList.remove('is-hidden');
       elements.adaptation.dataset.tier = adaptive.tier;
       elements.adaptation.textContent = `АДАПТАЦИЯ · ${labels[adaptive.tier] || adaptive.tier.toUpperCase()}`;
-      elements.adaptation.title = `${Math.round(adaptive.wpm)} WPM · точность ${Math.round(adaptive.accuracy)}% · последние ${adaptive.sampleRequired} целей; переоценка каждые 15 целей`;
+      elements.adaptation.title = currentLocale === 'en'
+        ? `${Math.round(adaptive.wpm)} WPM · ${Math.round(adaptive.accuracy)}% accuracy · last ${adaptive.sampleRequired} targets; recalibrates every 15 targets`
+        : `${Math.round(adaptive.wpm)} WPM · точность ${Math.round(adaptive.accuracy)}% · последние ${adaptive.sampleRequired} целей; переоценка каждые 15 целей`;
     } else {
       elements.adaptation.classList.add('is-hidden');
       elements.adaptation.textContent = '';
@@ -2330,9 +2347,12 @@ function loop(now) {
     pauseBackgroundMusic();
     showOverlay('start');
     elements.pause.disabled = true;
-    elements.feedback.textContent = currentLocale === 'en'
+    const message = currentLocale === 'en'
       ? 'A game error occurred. Reload the page to try again.'
       : 'Ошибка игры. Перезагрузи страницу и попробуй снова.';
+    const startError = $('startError');
+    if (startError) { startError.hidden = false; startError.textContent = message; }
+    elements.feedback.textContent = message;
   }
 }
 
@@ -2387,8 +2407,8 @@ elements.musicButton.addEventListener('click', () => {
 });
 elements.soundButton.addEventListener('click', () => {
   soundEnabled = !soundEnabled;
-  elements.soundLabel.textContent = soundEnabled ? 'ЗВУК ВКЛ' : 'ЗВУК ВЫКЛ';
-  elements.soundButton.setAttribute('aria-label', soundEnabled ? 'Выключить звук' : 'Включить звук');
+  elements.soundLabel.textContent = currentLocale === 'en' ? (soundEnabled ? 'SOUND ON' : 'SOUND OFF') : (soundEnabled ? 'ЗВУК ВКЛ' : 'ЗВУК ВЫКЛ');
+  elements.soundButton.setAttribute('aria-label', currentLocale === 'en' ? (soundEnabled ? 'Mute sound' : 'Enable sound') : (soundEnabled ? 'Выключить звук' : 'Включить звук'));
   elements.soundButton.style.color = soundEnabled ? 'var(--cyan)' : '';
   if (soundEnabled) sound(520, .08, 'triangle', .025);
 });
