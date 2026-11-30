@@ -93,6 +93,9 @@ canvas { display: block; width: auto; height: 100%; max-width: 100%; max-height:
 .overlay h1 em { color: var(--cyan); font-style: normal; }
 .overlay h2 { margin: 0 0 12px; color: #fff; font: 800 clamp(28px, 4vw, 46px) var(--display); letter-spacing: 4px; }
 .overlay-lead { margin: 7px 0 16px; color: #bdcdd2; font-size: 12px; letter-spacing: .5px; }
+.language-row { display:flex; align-items:center; gap:8px; margin:0 0 10px; color:#8299a7; font-size:8px; letter-spacing:1.2px; }
+.language-row button { min-width:38px; padding:6px 9px; border:1px solid rgba(98,238,226,.28); background:#0e1e2b; color:#9bb2bd; font:700 9px var(--font); cursor:pointer; }
+.language-row button.active { color:#041318; background:var(--cyan); border-color:var(--cyan); }
 .difficulty-row { display: flex; align-items: center; gap: 12px; margin: 0 0 11px; color: #8299a7; font-size: 8px; letter-spacing: 1.2px; }
 .difficulty-row select { padding: 7px 10px; border: 1px solid rgba(98,238,226,.35); background: #0e1e2b; color: #c7e4e6; font: 600 9px var(--font); outline: none; }
 .start-button { min-width: 198px; display: flex; align-items: center; justify-content: space-between; gap: 25px; padding: 12px 16px; border: 1px solid var(--cyan); background: var(--cyan); color: #041318; font: 800 11px var(--display); letter-spacing: 1.6px; cursor: pointer; box-shadow: 0 0 27px rgba(98,238,226,.18); transition: transform .15s, box-shadow .15s; }
@@ -211,8 +214,8 @@ canvas { display: block; width: auto; height: 100%; max-width: 100%; max-height:
 .music-btn:not(.is-active) { color: #748999; border-color: var(--line); }
 .start-record { display: flex; align-items: baseline; justify-content: center; gap: 9px; margin-top: 15px; padding: 9px 16px; border: 1px solid rgba(98,238,226,.2); background: rgba(11,25,36,.68); }
 .start-record span { color: #8fa8b4; font-size: 8px; letter-spacing: 1.5px; }
-.start-record strong { color: var(--cyan); font: 800 17px var(--display); letter-spacing: 1px; text-shadow: 0 0 15px rgba(98,238,226,.2); }
-.start-record small { color: #647d8b; font-size: 7px; letter-spacing: 1.2px; }
+.start-record strong { color: var(--cyan); font: 800 34px var(--display); letter-spacing: 1px; text-shadow: 0 0 15px rgba(98,238,226,.2); }
+.start-record small { color: #647d8b; font-size: 9px; letter-spacing: 1.2px; }
 
 </style>
 </head>
@@ -228,7 +231,7 @@ canvas { display: block; width: auto; height: 100%; max-width: 100%; max-height:
       </div>
       <div class="top-actions">
         <div class="live-indicator"><i></i><span id="statusText">ОСАДА НЕ НАЧАЛАСЬ</span></div>
-        <button class="icon-btn music-btn" id="musicButton" title="Фоновая музыка временно недоступна в веб-версии" aria-label="Фоновая музыка временно недоступна" disabled>♪</button>
+        <button class="icon-btn music-btn" id="musicButton" title="Фоновая музыка: включена" aria-label="Выключить фоновую музыку">♪</button>
         <button class="icon-btn" id="soundButton" title="Звуковые эффекты включены/выключены" aria-label="Переключить звуковые эффекты">✦</button>
         <button class="icon-btn" id="pauseButton" title="Пауза" aria-label="Пауза" disabled>Ⅱ</button>
         <button class="icon-btn" id="resetButton" title="Заново" aria-label="Заново">↻</button>
@@ -261,6 +264,7 @@ canvas { display: block; width: auto; height: 100%; max-width: 100%; max-height:
             <div class="overlay-kicker"><span></span> ОРДА ПРИБЛИЖАЕТСЯ <span></span></div>
             <h1>LAST <em>STAND</em></h1>
             <p class="overlay-lead">Печатай. Защищай башню.</p>
+            <div class="language-row"><span>LANGUAGE / ЯЗЫК</span><button type="button" id="langRu" class="active" aria-pressed="true">RU</button><button type="button" id="langEn" aria-pressed="false">EN</button></div>
             <div class="difficulty-row">
               <label for="difficultySelect">СЛОЖНОСТЬ</label>
               <select id="difficultySelect">
@@ -315,6 +319,7 @@ canvas { display: block; width: auto; height: 100%; max-width: 100%; max-height:
     
     <span class="sr-only" id="typeFeedback" aria-live="polite"></span>
   </div>
+  <audio id="backgroundMusic" loop preload="metadata"><source src="inner-stillness.mp3" type="audio/mpeg"></audio>
   <script>
 const WORDS = [
   'дом','кот','лес','мир','час','снег','свет','мост','вода','поле','сила','путь','река','шум','дым','щит','сон','бой','знак','шаг',
@@ -493,7 +498,49 @@ const RARE_LETTERS = new Set('ёъэфцщ'.split(''));
 const clamp = (v, min, max) => Math.max(min, Math.min(max, v));
 const distance = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
 const symbolCount = text => Array.from(String(text || '')).length;
-const ALL_TEXTS = [...new Set([...WORDS, ...PHRASES])];
+
+const EXTRA_RU_WORDS = [
+'убежище','баррикада','патроны','магазин','прицел','снайпер','стрелок','караул','дозор','рубеж','периметр','укрытие','подкрепление','выстрел','перезарядка','боеприпас','осколок','обломок','руины','заражение',
+'выживший','командир','разведчик','механик','медик','инженер','генератор','прожектор','турель','ловушка','мина','колючка','проволока','бетон','сталь','кирпич','порох','пламя','искра','дымовая','сирена',
+'радиация','мутация','инфекция','зараза','эпидемия','карантин','убежище','убеждать','побег','отступление','наступление','оборона','атака','контратака','столкновение','опасность','угроза','сопротивление','выносливость','реакция',
+'точность','скоропечатание','клавиатура','символ','опечатка','исправление','скорость','ритм','комбинация','серия','рекорд','достижение','награда','улучшение','модификация','снаряжение','арсенал','тактика','стратегия','манёвр',
+'разрушение','восстановление','прочность','здоровье','энергия','перегрев','охлаждение','активация','перегрузка','сигнал','частота','импульс','контур','матрица','протокол','команда','приказ','сектор','координаты','маяк'
+];
+const EXTRA_RU_PHRASES = [
+'держи строй','цель обнаружена','готовься к бою','не теряй темп','перезаряди турель','враг у периметра','сектор под атакой','снайпер на позиции',
+'прикрой левый фланг','держи правый фланг','баррикада долго не продержится','не дай им прорваться','время работает против нас','каждая секунда на счету',
+'проверь боезапас','включи прожектор','подкрепление уже в пути','сохраняй хладнокровие','точность важнее скорости','не сбивай ритм',
+'башня ещё держится','враг приближается к воротам','последний патрон оставь на босса','отступать больше некуда','система обороны активирована',
+'снайпер готов к выстрелу','турель захватила цель','огонь по команде','не подпускай их ближе','держи оборону до конца',
+'внешний рубеж потерян','внутренний рубеж под угрозой','мы не отдадим эту башню','пока есть свет есть надежда'
+];
+WORDS.push(...EXTRA_RU_WORDS);
+PHRASES.push(...EXTRA_RU_PHRASES);
+const EN_WORDS = [
+'home','cat','forest','world','hour','snow','light','bridge','water','field','power','path','river','noise','smoke','shield','dream','battle','sign','step',
+'wind','stone','air','memory','planet','road','engine','music','work','human','speed','energy','team','victory','freedom','rocket','robot','city','shore','ocean',
+'lightning','building','spring','system','motion','signal','sun','star','flame','weapon','defense','pilot','chase','alarm','station','space','balance','direction','adventure','control',
+'electricity','temperature','research','safety','chance','impression','overload','pattern','life','number','phrase','focus','figure','target','center','school','whisper','dust','wonder','screen',
+'blueprint','siege','chain','feeling','desire','function','cycle','sketch','enthusiasm','shelter','barricade','ammo','magazine','scope','sniper','shooter','guard','watch','frontier','cover',
+'reinforcement','shot','reload','bullet','shard','debris','ruins','survivor','commander','scout','mechanic','medic','engineer','generator','spotlight','turret','trap','mine','wire','concrete',
+'steel','brick','gunpowder','spark','siren','radiation','mutation','infection','epidemic','quarantine','escape','retreat','advance','assault','counterattack','collision','threat','resistance','stamina','reaction',
+'accuracy','keyboard','symbol','mistake','correction','rhythm','combo','record','achievement','reward','upgrade','gear','arsenal','tactics','strategy','maneuver','destruction','repair','durability','health',
+'cooldown','activation','frequency','pulse','circuit','matrix','protocol','sector','coordinates','beacon'
+];
+const EN_PHRASES = [
+'quiet forest','angry crowd','the horde is coming','night is falling','northern wind','dead city','hold the line','they are already here','the last stand','do not let them pass',
+'hold until sunrise','stay alive until dawn','zombies from the north','the final line of defense','protect the tower at all costs','they are coming from all sides','hold your position','keep them away from the tower',
+'the last line will not fall','the tower must survive until dawn','fire at the incoming horde','every letter matters','stay at your post','do not let the tower fall','hold the line at all costs',
+'they are at the gates','defend the tower until sunrise','the horde is coming from every side','you are our last hope','do not take a single step back','fight to the last bullet',
+'the outer perimeter is breached','the fate of the tower is in your hands','every keystroke brings us closer to victory','target acquired','prepare for battle','do not lose your rhythm',
+'reload the turret','enemy at the perimeter','sniper in position','cover the left flank','hold the right flank','the barricade will not last','do not let them break through','time is running out',
+'check your ammunition','turn on the spotlight','reinforcements are on the way','stay calm and focused','accuracy beats speed','the tower is still standing','enemy approaching the gate',
+'save the last round for the boss','there is nowhere left to retreat','defense systems activated','sniper ready to fire','turret has locked the target','fire on my mark','keep them back',
+'outer line lost','inner line under threat','we will not surrender this tower','while there is light there is hope'
+];
+let currentLocale = 'ru';
+let ALL_TEXTS = [...new Set([...WORDS, ...PHRASES])];
+
 
 class TypingArena {
   constructor(options = {}) {
@@ -1493,7 +1540,132 @@ function sound(freq = 440, duration = .07, type = 'sine', volume = .035) {
 
 function updateBest() {
   bestScore = Math.max(bestScore, arena.score);
-  elements.bestStart.textContent = bestScore.toLocaleString('ru-RU');
+  
+const EN_TRANSLATIONS = {
+'ОСАДА НЕ НАЧАЛАСЬ':'SIEGE NOT STARTED','ОСАДА ИДЁТ':'SIEGE IN PROGRESS','ПАУЗА':'PAUSED','ОСАДА':'SIEGE',
+'Игровая статистика':'Game statistics','Арена: защитник на башне отбивается от зомби. Каждая правильно введённая буква наносит урон.':'Arena: a tower defender fights off zombies. Every correctly typed letter deals damage.',
+'Выбор улучшения':'Choose an upgrade','Ввод слов и предложений':'Word and phrase input','БАШНЯ':'TOWER','ВОЛНА':'WAVE','УБИЙСТВА':'KILLS','ОЧКИ':'SCORE','КОМБО':'COMBO',
+'ОБОРОНА БАШНИ':'TOWER DEFENSE','ОРДА ПРИБЛИЖАЕТСЯ':'THE HORDE IS APPROACHING','Печатай. Защищай башню.':'Type. Defend the tower.',
+'СЛОЖНОСТЬ':'DIFFICULTY','ТРЕНИРОВКА':'TRAINING','НОРМАЛЬНО':'NORMAL','БЕЗ ПОЩАДЫ':'NO MERCY','НАЧАТЬ':'START GAME',
+'ЛУЧШИЙ РЕЗУЛЬТАТ':'BEST SCORE','ОЧКОВ':'POINTS','ПЕРЕДЫШКА':'BREATHER','ПРОДОЛЖИТЬ':'RESUME','БАШНЯ ПАЛА':'THE TOWER HAS FALLEN',
+'КОНЕЦ ОБОРОНЫ':'END OF DEFENSE','ЕЩЁ РАЗ':'PLAY AGAIN','РЕКОРД':'RECORD','ПЕРЕДЫШКА МЕЖДУ ВОЛНАМИ':'BREATHER BETWEEN WAVES',
+'ВЫБЕРИ УЛУЧШЕНИЕ':'CHOOSE AN UPGRADE','ОДНА КАРТА ИЗ ТРЁХ · ПОВТОРНЫЕ КАРТЫ УСИЛИВАЮТСЯ':'ONE OF THREE CARDS · DUPLICATES BECOME STRONGER',
+'КЛАВИШИ 1 · 2 · 3':'KEYS 1 · 2 · 3','ЦЕЛЬ':'TARGET','НАЧНИ ПЕЧАТАТЬ':'START TYPING','ТОЧНОСТЬ':'ACCURACY','КЛАВ/СЕК':'KEYS/SEC','ОПЫТ · XP':'XP',
+'ШАТКИЙ':'SHAMBLER','БЕГУН':'RUNNER','ГРОМИЛА':'BRUTE','БРОНЕВИК':'ARMORED','ВОЖАК':'ALPHA',
+'ЩАДЯЩИЙ ТЕМП':'EASY PACE','СТАНДАРТ':'STANDARD','УСЛОЖНЁННЫЙ':'CHALLENGE','МАСТЕРСКИЙ':'MASTERY','ОБЫЧНАЯ':'COMMON','РЕДКАЯ':'RARE','ЭПИЧЕСКАЯ':'EPIC',
+'Рикошет':'Ricochet','Разрывные патроны':'Explosive Rounds','Бронебойный сердечник':'Armor Piercer','Двойной магазин':'Double Magazine','Зажигательная смесь':'Incendiary Mix','Меткий выстрел':'Sharpshooter',
+'Мешки с песком':'Sandbags','Прожектор':'Spotlight','Колючий периметр':'Barbed Perimeter','Аварийный генератор':'Emergency Generator','Полевой медик':'Field Medic','Сигнальные мины':'Signal Mines',
+'Ровный ритм':'Steady Rhythm','Моторная память':'Muscle Memory','Длинная дистанция':'Long Haul','Хладнокровие':'Cool Head','Смена регистра':'Rare Letters','Чистая серия':'Clean Streak',
+'Каждое 5-е точное слово наносит 1 урон ближайшему другому зомби.':'Every 5th perfect word deals 1 damage to the nearest other zombie.',
+'Каждое 4-е точное слово наносит 1 урон ближайшему другому зомби.':'Every 4th perfect word deals 1 damage to the nearest other zombie.',
+'Каждое 3-е точное слово наносит 2 урона ближайшему другому зомби.':'Every 3rd perfect word deals 2 damage to the nearest other zombie.',
+'Убийство словом от 7 букв наносит 1 урон врагам рядом с целью.':'Killing an enemy with a 7+ letter word deals 1 damage to nearby enemies.',
+'Взрыв наносит 2 урона.':'The explosion deals 2 damage.','Радиус взрыва увеличен; длинные слова наносят ещё +1 урон.':'Blast radius increased; long words deal +1 extra damage.',
+'Уничтожение громилы или бронированного зомби выпускает пробивной выстрел по следующей крупной цели.':'Killing a brute or armored zombie fires a piercing shot at the next heavy target.',
+'Пробивной выстрел наносит 2 единицы текстового урона.':'Piercing shot deals 2 typing damage.','Пробивной выстрел срабатывает дважды за волну.':'Piercing shot triggers twice per wave.',
+'После 3 чистых убийств следующая завершённая цель выпускает дополнительный выстрел.':'After 3 clean kills, the next completed target fires an extra shot.',
+'После 2 чистых убийств дополнительный выстрел заряжен.':'After 2 clean kills, the extra shot is charged.','Дополнительный выстрел наносит 2 единицы текстового урона.':'The extra shot deals 2 typing damage.',
+'Убитый бегун оставляет огонь на 3 секунды. Враги в зоне получают 1 урон.':'A killed runner leaves fire for 3 seconds. Enemies in the area take 1 damage.',
+'Огонь длится 4 секунды.':'Fire lasts 4 seconds.','Радиус огня увеличен; первый тик наносит 2 урона.':'Fire radius increased; the first tick deals 2 damage.',
+'Слово без Backspace даёт +5 очков и заряд Overdrive.':'A word typed without Backspace grants +5 points and an Overdrive charge.',
+'Слово без Backspace даёт +8 очков и заряд Overdrive.':'A word typed without Backspace grants +8 points and an Overdrive charge.',
+'Слово без Backspace даёт +12 очков и 2 заряда Overdrive.':'A word typed without Backspace grants +12 points and 2 Overdrive charges.',
+'Первый прорыв каждой волны наносит на 50% меньше урона.':'The first breach each wave deals 50% less damage.',
+'Первые 2 прорыва каждой волны наносят на 50% меньше урона.':'The first 2 breaches each wave deal 50% less damage.',
+'Первые 2 прорыва каждой волны наносят на 60% меньше урона.':'The first 2 breaches each wave deal 60% less damage.',
+'Самый быстрый враг в радиусе башни движется на 15% медленнее.':'The fastest enemy in tower range moves 15% slower.',
+'Самый быстрый враг движется на 20% медленнее.':'The fastest enemy moves 20% slower.',
+'Самый быстрый враг движется на 25% медленнее; радиус света увеличен.':'The fastest enemy moves 25% slower; spotlight radius increased.',
+'Зомби в 150 единицах от башни движутся на 20% медленнее.':'Zombies within 150 units of the tower move 20% slower.',
+'Зомби у башни движутся на 25% медленнее.':'Zombies near the tower move 25% slower.','Зомби у башни движутся на 30% медленнее.':'Zombies near the tower move 30% slower.',
+'Раз в 45 секунд блокирует один прорыв без потери здоровья.':'Blocks one breach every 45 seconds without health loss.',
+'Раз в 40 секунд блокирует один прорыв.':'Blocks one breach every 40 seconds.','Раз в 35 секунд блокирует один прорыв.':'Blocks one breach every 35 seconds.',
+'Каждые 12 убийств восстанавливает 4% здоровья башни.':'Restores 4% tower health every 12 kills.',
+'Каждые 10 убийств восстанавливает 6% здоровья.':'Restores 6% health every 10 kills.','Каждые 8 убийств восстанавливает 8% здоровья.':'Restores 8% health every 8 kills.',
+'Каждые 30 секунд мина наносит 1 урон ближайшему врагу у башни.':'Every 30 seconds, a mine deals 1 damage to the nearest enemy by the tower.',
+'Перезарядка 25 секунд.':'25-second cooldown.','Перезарядка 20 секунд; радиус срабатывания увеличен.':'20-second cooldown; trigger radius increased.',
+'3 чистых слова подряд дают множитель очков ×1,2 на 8 секунд.':'3 perfect words in a row grant a ×1.2 score multiplier for 8 seconds.',
+'Множитель ×1,3 на 10 секунд.':'×1.3 multiplier for 10 seconds.','Множитель ×1,4 на 12 секунд.':'×1.4 multiplier for 12 seconds.',
+'Слова чаще содержат буквы, на которых ты ошибаешься. Чистое слово по слабой букве даёт +8 очков.':'Words more often include letters you struggle with. A perfect word using a weak letter grants +8 points.',
+'Приоритет слов усилен; бонус +12 очков.':'Weak-letter priority increased; +12 point bonus.',
+'Приоритет слов максимален; бонус +16 очков и заряд Overdrive.':'Maximum weak-letter priority; +16 points and an Overdrive charge.',
+'Чистое слово от 8 букв даёт 1 заряд Overdrive.':'A perfect word of 8+ letters grants 1 Overdrive charge.',
+'Слово от 8 букв даёт 2 заряда Overdrive.':'A word of 8+ letters grants 2 Overdrive charges.','Слово от 8 букв даёт 3 заряда Overdrive.':'A word of 8+ letters grants 3 Overdrive charges.',
+'Исправленная ошибка не сбрасывает серию комбо. Ошибки всё равно идут в статистику.':'Correcting a typo does not break your combo. Mistakes still count in statistics.',
+'Комбо сохраняется даже после нескольких исправлений одного слова.':'Combo is preserved even after several corrections in one word.',
+'Дополнительно: после исправленного слова серия комбо не теряет таймер.':'Additionally, the combo timer does not reset after correcting a word.',
+'Чаще появляются слова с редкими буквами. Чистое такое слово даёт +8 очков.':'Words with rare letters appear more often. A perfect word with one grants +8 points.',
+'Приоритет редких букв усилен; бонус +12 очков.':'Rare-letter priority increased; +12 point bonus.',
+'Приоритет редких букв максимален; бонус +16 очков и заряд Overdrive.':'Maximum rare-letter priority; +16 points and an Overdrive charge.',
+'5 слов без ошибок дают щит, поглощающий следующий прорыв.':'5 error-free words grant a shield that absorbs the next breach.',
+'Щит за 5 чистых слов, максимум 2 накопленных щита.':'Shield for 5 perfect words, up to 2 stored shields.',
+'Щит за 4 чистых слова, максимум 2 накопленных щита.':'Shield for 4 perfect words, up to 2 stored shields.',
+'ОБЫЧНАЯ':'COMMON','РЕДКАЯ':'RARE','ЭПИЧЕСКАЯ':'EPIC',
+'ЗВУК ВКЛ':'SOUND ON','ЗВУК ВЫКЛ':'SOUND OFF','Выключить звук':'Mute sound','Включить звук':'Enable sound',
+'Выключить фоновую музыку':'Mute background music','Включить фоновую музыку':'Enable background music','Фоновая музыка: включена':'Background music: on','Фоновая музыка: выключена':'Background music: off'
+};
+const EN_PREFIX = [
+['ЦЕЛЬ ВЫБРАНА:','TARGET SELECTED:'],['ОСТАЛОСЬ ','REMAINING '],['СЕРИЯ ×','STREAK ×'],['ПРОРЫВ! ЯДРО ПОЛУЧИЛО ','BREACH! CORE TOOK '],
+['АДАПТАЦИЯ:','ADAPTATION:'],['ВОЛНА ','WAVE '],['ВОЛНА: ВЫБЕРИ ОДНУ КАРТУ','WAVE: CHOOSE ONE CARD'],
+['КАЛИБРОВКА ','CALIBRATING '],['АДАПТАЦИЯ · ','ADAPTATION · '],['СИМВОЛОВ — ПРОДОЛЖАЙ','CHARACTERS — KEEP GOING'],
+['ОШИБКА: НУЖНА БУКВА','ERROR: EXPECTED LETTER'],['СИНЕРГИЯ:','SYNERGY:'],['УЛУЧШЕНИЕ ','UPGRADE '],['КЛАВИША ','KEY ']
+];
+function translateString(value) {
+  const raw=String(value), trimmed=raw.trim();
+  if (EN_TRANSLATIONS[trimmed]) return raw.replace(trimmed,EN_TRANSLATIONS[trimmed]);
+  for (const [from,to] of EN_PREFIX) if (trimmed.startsWith(from)) return raw.replace(trimmed,to+trimmed.slice(from.length));
+  return value;
+}
+function translateDOM(root=document.body) {
+  const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);
+  const nodes=[]; while(walker.nextNode()) nodes.push(walker.currentNode);
+  for(const node of nodes) { const next=translateString(node.nodeValue); if(next!==node.nodeValue) node.nodeValue=next; }
+  for(const el of root.querySelectorAll ? root.querySelectorAll('[title],[aria-label],[alt]') : []) {
+    for(const attr of ['title','aria-label','alt']) if(el.hasAttribute(attr)) el.setAttribute(attr,translateString(el.getAttribute(attr)));
+  }
+}
+function applyLocale(locale) {
+  currentLocale=locale==='en'?'en':'ru';
+  document.documentElement.lang=currentLocale;
+  try { localStorage.setItem('lastStandLocale',currentLocale); } catch {}
+  ALL_TEXTS=[...new Set(currentLocale==='en'?[...EN_WORDS,...EN_PHRASES]:[...WORDS,...PHRASES])];
+  const ru=$('langRu'), en=$('langEn');
+  ru?.classList.toggle('active',currentLocale==='ru'); en?.classList.toggle('active',currentLocale==='en');
+  ru?.setAttribute('aria-pressed',String(currentLocale==='ru')); en?.setAttribute('aria-pressed',String(currentLocale==='en'));
+  const staticNodes=document.querySelectorAll('body *');
+  for(const el of staticNodes) {
+    if(el.childElementCount===0 && el.textContent.trim()) {
+      const original=el.dataset.ruText || el.textContent;
+      if(!el.dataset.ruText) el.dataset.ruText=original;
+      el.textContent=currentLocale==='en'?translateString(original):original;
+    }
+    for(const attr of ['title','aria-label','alt']) if(el.hasAttribute(attr)) {
+      const original=el.dataset['ru'+attr] || el.getAttribute(attr);
+      if(!el.dataset['ru'+attr]) el.dataset['ru'+attr]=original;
+      el.setAttribute(attr,currentLocale==='en'?translateString(original):original);
+    }
+  }
+  const labels=currentLocale==='en'
+    ? {drone:'SHAMBLER',runner:'RUNNER',brute:'BRUTE',tank:'ARMORED',boss:'ALPHA'}
+    : {drone:'ШАТКИЙ',runner:'БЕГУН',brute:'ГРОМИЛА',tank:'БРОНЕВИК',boss:'ВОЖАК'};
+  for(const [key,label] of Object.entries(labels)) ENEMY_TYPES[key].label=label;
+  const tiers=currentLocale==='en'
+    ? {support:'EASY PACE',standard:'STANDARD',challenge:'CHALLENGE',mastery:'MASTERY'}
+    : {support:'ЩАДЯЩИЙ ТЕМП',standard:'СТАНДАРТ',challenge:'УСЛОЖНЁННЫЙ',mastery:'МАСТЕРСКИЙ'};
+  for(const [key,label] of Object.entries(tiers)) ADAPTATION_TIERS[key].label=label;
+  const rarities=currentLocale==='en'?{common:'COMMON',rare:'RARE',epic:'EPIC'}:{common:'ОБЫЧНАЯ',rare:'РЕДКАЯ',epic:'ЭПИЧЕСКАЯ'};
+  for(const [key,label] of Object.entries(rarities)) CARD_RARITIES[key].label=label;
+  translateDOM();
+  updateHUD(true);
+  updateMusicButton();
+}
+$('langRu').addEventListener('click',()=>applyLocale('ru'));
+$('langEn').addEventListener('click',()=>applyLocale('en'));
+const localeObserver=new MutationObserver(records=>{ if(currentLocale!=='en') return; for(const rec of records) { if(rec.type==='characterData') {const n=translateString(rec.target.nodeValue);if(n!==rec.target.nodeValue)rec.target.nodeValue=n;} else for(const node of rec.addedNodes) if(node.nodeType===Node.TEXT_NODE){const n=translateString(node.nodeValue);if(n!==node.nodeValue)node.nodeValue=n;} else if(node.nodeType===Node.ELEMENT_NODE) translateDOM(node); }});
+localeObserver.observe(document.body,{subtree:true,childList:true,characterData:true});
+
+elements.bestStart.textContent = bestScore.toLocaleString('ru-RU');
+try { applyLocale(localStorage.getItem('lastStandLocale') || 'ru'); } catch { applyLocale('ru'); }
   elements.bestEnd.textContent = bestScore.toLocaleString('ru-RU');
   try { localStorage.setItem('lastStandBest', String(bestScore)); } catch { /* Persistent record is optional. */ }
 }
