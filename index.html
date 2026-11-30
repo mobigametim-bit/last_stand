@@ -2021,7 +2021,7 @@ function onEngineEvent(event) {
   } else if (e.type === 'armored') {
     floatingTexts.push({ x: e.x, y: e.y - 24, text: `ОСТАЛОСЬ ${e.remainingHp}`, color: '#ffb35b', t: 0, life: .8 });
   } else if (e.type === 'xp') {
-    floatingTexts.push({ x: e.x ?? arena.world.player.x, y: (e.y ?? arena.world.player.y) - 25, text: `+${e.amount} XP`, color: '#ffe18a', t: 0, life: .95 });
+    floatingTexts.push({ x: e.x ?? arena.world.player.x, y: (e.y ?? arena.world.player.y) - 38, text: `+${e.amount} XP`, color: '#ffe18a', fontSize: 20, t: 0, life: .95 });
   } else if (e.type === 'kill') {
     dyingEnemies.push({
       id: e.enemyId, x: e.x, y: e.y, type: e.enemyType,
@@ -2029,7 +2029,7 @@ function onEngineEvent(event) {
       deathTime: 0, deathDuration: .68
     });
     spawnParticles(e.x, e.y, e.enemyType === 'boss' ? '#ff3bcb' : '#9cff79', e.enemyType === 'boss' ? 34 : 18, e.enemyType === 'boss' ? 150 : 105);
-    floatingTexts.push({ x: e.x, y: e.y - 12, text: `+${ENEMY_TYPES[e.enemyType]?.score || 100}`, color: '#c4ff85', t: 0, life: .9 });
+    floatingTexts.push({ x: e.x, y: e.y - 10, text: `+${ENEMY_TYPES[e.enemyType]?.score || 100}`, color: '#c4ff85', fontSize: 20, t: 0, life: .9 });
     sound(180, .15, 'triangle', .045);
     if (e.combo && e.combo % 5 === 0) elements.feedback.textContent = `СЕРИЯ ×${e.combo} — OVERDRIVE ЗАРЯЖЕН`;
   } else if (e.type === 'overdrive') {
@@ -2561,7 +2561,7 @@ function draw(time) {
   }
   for (const p of particles) { ctx.globalAlpha = Math.max(0, 1 - p.t / p.life); ctx.fillStyle = p.color; ctx.shadowColor = p.color; ctx.shadowBlur = 8; ctx.beginPath(); ctx.arc(p.x, p.y, p.r * (1 - p.t / p.life * .45), 0, Math.PI * 2); ctx.fill(); ctx.shadowBlur = 0; }
   ctx.globalAlpha = 1;
-  for (const text of floatingTexts) { ctx.globalAlpha = Math.max(0, 1 - text.t / text.life); ctx.fillStyle = text.color; ctx.font = '700 10px monospace'; ctx.textAlign = 'center'; ctx.fillText(text.text, text.x, text.y); }
+  for (const text of floatingTexts) { ctx.globalAlpha = Math.max(0, 1 - text.t / text.life); ctx.fillStyle = text.color; ctx.font = `700 ${text.fontSize || 10}px monospace`; ctx.textAlign = 'center'; ctx.fillText(text.text, text.x, text.y); }
   ctx.globalAlpha = 1; ctx.textAlign = 'left';
   ctx.restore();
 }
