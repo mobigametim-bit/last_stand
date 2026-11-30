@@ -950,7 +950,8 @@ class TypingArena {
     if (this.mode !== 'playing') return { accepted: false, reason: 'not-playing' };
     const key = String(rawKey ?? '').toLowerCase();
     // Spaces and common sentence punctuation are real keystrokes and consume one point of text health.
-    if (!/^[а-яё .,!?-]$/.test(key)) return { accepted: false, reason: 'not-supported-character' };
+      const supported = currentLocale === 'en' ? /^[a-z .,!?-]$/ : /^[а-яё .,!?-]$/;
+    if (!supported.test(key)) return { accepted: false, reason: 'not-supported-character' };
     this.totalChars += 1;
     if (this.typingSampleStartedAt === null) this.typingSampleStartedAt = this.elapsed;
     this.typingSampleAttempts++;
@@ -1660,11 +1661,23 @@ function translateString(value) {
   return raw.replace(trimmed,out);
 }
 function translateDOM(root=document.body) {
+  const applyText = node => {
+    if (!node || node.nodeType !== Node.TEXT_NODE) return;
+    if (node.__ruText === undefined) node.__ruText = node.nodeValue;
+    const next = currentLocale === 'en' ? translateString(node.__ruText) : node.__ruText;
+    if (node.nodeValue !== next) node.nodeValue = next;
+  };
+  if (root.nodeType === Node.TEXT_NODE) { applyText(root); return; }
   const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);
   const nodes=[]; while(walker.nextNode()) nodes.push(walker.currentNode);
-  for(const node of nodes) { const next=translateString(node.nodeValue); if(next!==node.nodeValue) node.nodeValue=next; }
-  for(const el of root.querySelectorAll ? root.querySelectorAll('[title],[aria-label],[alt]') : []) {
-    for(const attr of ['title','aria-label','alt']) if(el.hasAttribute(attr)) el.setAttribute(attr,translateString(el.getAttribute(attr)));
+  for(const node of nodes) applyText(node);
+  const elements = root.querySelectorAll ? root.querySelectorAll('[title],[aria-label],[alt]') : [];
+  for(const el of elements) {
+    for(const attr of ['title','aria-label','alt']) if(el.hasAttribute(attr)) {
+      const key = 'ru' + attr.charAt(0).toUpperCase() + attr.slice(1);
+      if (el.dataset[key] === undefined) el.dataset[key] = el.getAttribute(attr);
+      el.setAttribute(attr, currentLocale === 'en' ? translateString(el.dataset[key]) : el.dataset[key]);
+    }
   }
 }
 function applyLocale(locale) {
@@ -1680,19 +1693,8 @@ function applyLocale(locale) {
   if(gameTitle) gameTitle.innerHTML=currentLocale==='en'?'Type.<br>Defend the tower.':'Печатай.<br>Защищай башню.';
   elements.bestStart.textContent=bestScore.toLocaleString(currentLocale==='en'?'en-US':'ru-RU');
   elements.bestEnd.textContent=bestScore.toLocaleString(currentLocale==='en'?'en-US':'ru-RU');
-  const staticNodes=document.querySelectorAll('body *');
-  for(const el of staticNodes) {
-    if(el.childElementCount===0 && el.textContent.trim()) {
-      const original=el.dataset.ruText || el.textContent;
-      if(!el.dataset.ruText) el.dataset.ruText=original;
-      el.textContent=currentLocale==='en'?translateString(original):original;
-    }
-    for(const attr of ['title','aria-label','alt']) if(el.hasAttribute(attr)) {
-      const original=el.dataset['ru'+attr] || el.getAttribute(attr);
-      if(!el.dataset['ru'+attr]) el.dataset['ru'+attr]=original;
-      el.setAttribute(attr,currentLocale==='en'?translateString(original):original);
-    }
-  }
+  if(gameTitle) gameTitle.innerHTML='Печатай.<br>Защищай башню.';
+  translateDOM(document.body);
   const labels=currentLocale==='en'
     ? {drone:'SHAMBLER',runner:'RUNNER',brute:'BRUTE',tank:'ARMORED',boss:'ALPHA'}
     : {drone:'ШАТКИЙ',runner:'БЕГУН',brute:'ГРОМИЛА',tank:'БРОНЕВИК',boss:'ВОЖАК'};
@@ -1703,18 +1705,19 @@ function applyLocale(locale) {
   for(const [key,label] of Object.entries(tiers)) ADAPTATION_TIERS[key].label=label;
   const rarities=currentLocale==='en'?{common:'COMMON',rare:'RARE',epic:'EPIC'}:{common:'ОБЫЧНАЯ',rare:'РЕДКАЯ',epic:'ЭПИЧЕСКАЯ'};
   for(const [key,label] of Object.entries(rarities)) CARD_RARITIES[key].label=label;
-  translateDOM();
-  updateHUD(true);
+  translateDOM(document.body);
   updateMusicButton();
+  updateHUD(true);
 }
 $('langRu').addEventListener('click',()=>applyLocale('ru'));
 $('langEn').addEventListener('click',()=>applyLocale('en'));
-const localeObserver=new MutationObserver(records=>{ for(const rec of records) { if(rec.type==='characterData') {const n=translateString(rec.target.nodeValue);if(n!==rec.target.nodeValue)rec.target.nodeValue=n;} else for(const node of rec.addedNodes) if(node.nodeType===Node.TEXT_NODE){const n=translateString(node.nodeValue);if(n!==node.nodeValue)node.nodeValue=n;} else if(node.nodeType===Node.ELEMENT_NODE) translateDOM(node); }});
+const localeObserver=new MutationObserver(records=>{
+  for(const record of records) {
+    if(record.type === 'characterData') translateDOM(record.target);
+    else for(const node of record.addedNodes) if(node.nodeType === Node.TEXT_NODE || node.nodeType === Node.ELEMENT_NODE) translateDOM(node);
+  }
+});
 localeObserver.observe(document.body,{subtree:true,childList:true,characterData:true});
-
-elements.bestStart.textContent = bestScore.toLocaleString('ru-RU');
-elements.bestEnd.textContent = bestScore.toLocaleString('ru-RU');
-try { applyLocale(localStorage.getItem('lastStandLocale') || 'ru'); } catch { applyLocale('ru'); }
 
 function updateMusicButton() {
   elements.musicButton.classList.toggle('is-active', musicEnabled);
@@ -1746,20 +1749,29 @@ function showOverlay(name) {
 }
 
 function startGame() {
-  arena.setDifficulty(elements.difficulty.value);
-  arena.start();
-  visualShots = []; playerShot = null; particles = []; floatingTexts = []; ringEffects = [];
-  showOverlay('none');
-  elements.pause.disabled = false;
-  elements.status.textContent = 'ОСАДА ИДЁТ';
-  elements.feedback.textContent = 'Бой начался';
-  elements.canvasFrame.classList.remove('wrong-flash');
-  lastFrame = performance.now();
-  updateHUD(true);
-  sound(620, .1, 'triangle', .025);
-  startBackgroundMusic();
-  cancelAnimationFrame(rafId);
-  rafId = requestAnimationFrame(loop);
+  try {
+    cancelAnimationFrame(rafId);
+    arena.setDifficulty(elements.difficulty.value);
+    arena.start();
+    visualShots = []; playerShot = null; particles = []; floatingTexts = []; ringEffects = [];
+    showOverlay('none');
+    elements.pause.disabled = false;
+    elements.status.textContent = 'ОСАДА ИДЁТ';
+    elements.feedback.textContent = 'Бой начался';
+    elements.canvasFrame.classList.remove('wrong-flash');
+    lastFrame = performance.now();
+    updateHUD(true);
+    sound(620, .1, 'triangle', .025);
+    startBackgroundMusic();
+    rafId = requestAnimationFrame(loop);
+  } catch (error) {
+    console.error('LAST STAND start failed:', error);
+    showOverlay('start');
+    elements.pause.disabled = true;
+    elements.feedback.textContent = currentLocale === 'en'
+      ? 'Could not start the game. Please reload the page.'
+      : 'Не удалось запустить игру. Перезагрузи страницу.';
+  }
 }
 
 function pauseGame() {
@@ -2304,13 +2316,24 @@ function updateHUD(force = false) {
 function loop(now) {
   const dt = Math.min(.05, Math.max(0, (now - lastFrame) / 1000));
   lastFrame = now;
-  if (arena.mode === 'playing') {
-    arena.update(dt);
-    updateVisuals(dt);
-    if (now - lastStatsUpdate > 80) { updateHUD(); lastStatsUpdate = now; }
+  try {
+    if (arena.mode === 'playing') {
+      arena.update(dt);
+      updateVisuals(dt);
+      if (now - lastStatsUpdate > 80) { updateHUD(); lastStatsUpdate = now; }
+    }
+    draw(now / 1000);
+    if (arena.mode === 'playing') rafId = requestAnimationFrame(loop);
+  } catch (error) {
+    console.error('LAST STAND game loop failed:', error);
+    cancelAnimationFrame(rafId);
+    pauseBackgroundMusic();
+    showOverlay('start');
+    elements.pause.disabled = true;
+    elements.feedback.textContent = currentLocale === 'en'
+      ? 'A game error occurred. Reload the page to try again.'
+      : 'Ошибка игры. Перезагрузи страницу и попробуй снова.';
   }
-  draw(now / 1000);
-  if (arena.mode === 'playing') rafId = requestAnimationFrame(loop);
 }
 
 function keyHandler(event) {
@@ -2348,7 +2371,10 @@ canvas.addEventListener('click', event => {
   }
 });
 window.addEventListener('keydown', keyHandler);
-elements.start.addEventListener('click', startGame);
+document.addEventListener('click', event => {
+  const button = event.target instanceof Element ? event.target.closest('#startButton') : null;
+  if (button) { event.preventDefault(); startGame(); }
+});
 elements.resume.addEventListener('click', resumeGame);
 elements.restart.addEventListener('click', startGame);
 elements.pause.addEventListener('click', () => arena.mode === 'paused' ? resumeGame() : pauseGame());
@@ -2372,6 +2398,8 @@ elements.bestEnd.textContent = bestScore.toLocaleString('ru-RU');
 updateMusicButton();
 updateHUD(true);
 draw(0);
+try { applyLocale(localStorage.getItem('lastStandLocale') || 'ru'); }
+catch (error) { console.error('LAST STAND locale init failed:', error); }
 
 </script>
 </body>
