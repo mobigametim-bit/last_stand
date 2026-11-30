@@ -302,11 +302,8 @@ canvas { display: block; width: auto; height: 100%; max-width: 100%; max-height:
             <div class="best-record"><span>ЛУЧШИЙ РЕЗУЛЬТАТ</span><strong id="bestScoreEnd">0</strong></div>
           </div>
           <div class="overlay upgrade-overlay hidden" id="upgradeOverlay" aria-label="Выбор улучшения">
-            <div class="overlay-kicker"><span></span> ПЕРЕДЫШКА МЕЖДУ ВОЛНАМИ <span></span></div>
             <h2>ВЫБЕРИ УЛУЧШЕНИЕ</h2>
-            <div class="upgrade-subtitle">ОДНА КАРТА ИЗ ТРЁХ · ПОВТОРНЫЕ КАРТЫ УСИЛИВАЮТСЯ</div>
             <div class="upgrade-cards" id="upgradeCards"></div>
-            <div class="upgrade-keyhint">КЛАВИШИ 1 · 2 · 3</div>
           </div>
           <div class="wave-banner" id="waveBanner">ВОЛНА <strong>02</strong></div>
         </div>
@@ -2007,8 +2004,7 @@ function renderUpgradeCards(cards) {
     const desc = document.createElement('div'); desc.className = 'upgrade-card-desc'; desc.textContent = card.description;
     const category = document.createElement('div'); category.className = 'upgrade-card-category';
     category.textContent = ({ weapon: 'ОРУЖИЕ', defense: 'ЗАЩИТА БАШНИ', typing: 'МАСТЕРСТВО ПЕЧАТИ' })[card.category] || 'УЛУЧШЕНИЕ';
-    const number = document.createElement('div'); number.className = 'upgrade-card-number'; number.textContent = `КЛАВИША ${index + 1}`;
-    button.append(top, name, desc, category, number);
+    button.append(top, name, desc, category);
     button.addEventListener('click', () => {
       if (arena.chooseUpgrade(card.id)) updateHUD(true);
     });
