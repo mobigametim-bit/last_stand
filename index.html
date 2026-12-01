@@ -245,6 +245,7 @@ canvas { display: block; width: auto; height: 100%; max-width: 100%; max-height:
 .start-record strong { color: var(--cyan); font: 800 34px var(--display); letter-spacing: 1px; text-shadow: 0 0 15px rgba(98,238,226,.2); }
 .start-record small { color: #647d8b; font-size: 9px; letter-spacing: 1.2px; }
 
+body.gp-sticky-visible .page-shell { height: calc(100dvh - var(--last-stand-sticky-height, 110px)); }
 </style>
 </head>
 <body>
@@ -643,6 +644,7 @@ class TypingArena {
     this.cardLevels = {};
     this.pendingUpgradeCards = [];
     this.nextUpgradeWave = 3;
+    this.upgradePicks = 0;
     this.usedStoryIds = new Set();
     this.usedEnemyWords = new Set();
     this.activeStory = null;
@@ -1511,6 +1513,7 @@ class TypingArena {
     this.cardLevels[cardId] = Math.min(3, this.getCardLevel(cardId) + 1);
     const definition = UPGRADE_CARDS.find(card => card.id === cardId);
     const level = this.cardLevels[cardId];
+    const upgradeNumber = ++this.upgradePicks;
     if (level === 1) {
       if (cardId === 'steady-rhythm') this.cleanWordStreak = 0;
       if (cardId === 'clean-series') this.cleanSeriesStreak = 0;
@@ -1519,7 +1522,7 @@ class TypingArena {
     this.pendingUpgradeCards = [];
     this.chooseNextStory();
     this.mode = 'playing';
-    this.emit('upgrade-selected', { cardId, name: definition.name, level, category: definition.category, rarity: definition.rarity });
+    this.emit('upgrade-selected', { cardId, name: definition.name, level, category: definition.category, rarity: definition.rarity, upgradeNumber });
     return true;
   }
 
@@ -2193,13 +2196,41 @@ function onEngineEvent(event) {
   } else if (e.type === 'upgrade-selected') {
     showOverlay('none');
     elements.pause.disabled = false;
-    elements.status.textContent = 'ОСАДА ИДЁТ';
-    elements.feedback.textContent = `${e.name.toUpperCase()} · УРОВЕНЬ ${e.level}`;
+    elements.status.textContent = currentLocale === 'en' ? 'DEFENSE IN PROGRESS' : 'ОСАДА ИДЁТ';
+    elements.feedback.textContent = `${e.name.toUpperCase()} · ${currentLocale === 'en' ? 'LEVEL' : 'УРОВЕНЬ'} ${e.level}`;
     elements.pause.textContent = 'Ⅱ';
     updateHUD(true);
-    lastFrame = performance.now();
     cancelAnimationFrame(rafId);
-    rafId = requestAnimationFrame(loop);
+
+    const shouldShowInterstitial = e.upgradeNumber % 2 === 0
+      && Boolean(window.lastStandAds?.isFullscreenAvailable);
+
+    if (shouldShowInterstitial) {
+      // The ad is shown at a between-upgrade pause, never during an active wave.
+      arena.pause();
+      pauseBackgroundMusic();
+      elements.pause.disabled = true;
+      elements.status.textContent = currentLocale === 'en' ? 'AD BREAK' : 'РЕКЛАМНАЯ ПАУЗА';
+      void (async () => {
+        try {
+          await window.lastStandAds.showFullscreen();
+        } catch (error) {
+          console.warn('LAST STAND: fullscreen ad could not be shown.', error);
+        }
+        // Do not resume if the player left the run while the ad was opening.
+        if (arena.mode !== 'paused') return;
+        arena.resume();
+        startBackgroundMusic();
+        elements.pause.disabled = false;
+        elements.status.textContent = currentLocale === 'en' ? 'DEFENSE IN PROGRESS' : 'ОСАДА ИДЁТ';
+        elements.pause.textContent = 'Ⅱ';
+        lastFrame = performance.now();
+        rafId = requestAnimationFrame(loop);
+      })();
+    } else {
+      lastFrame = performance.now();
+      rafId = requestAnimationFrame(loop);
+    }
   } else if (e.type === 'card-trigger' || e.type === 'card-ready') {
     const labels = {
       ricochet: 'РИКОШЕТ', explosive: 'РАЗРЫВНЫЕ ПАТРОНЫ', 'armor-piercer': 'БРОНЕБОЙНЫЙ СЕРДЕЧНИК',
@@ -2826,5 +2857,7 @@ try { applyLocale(localStorage.getItem('lastStandLocale') || 'ru'); }
 catch (error) { console.error('LAST STAND locale init failed:', error); }
 
 </script>
+  <script src="gamepush-config.js"></script>
+  <script src="gamepush.js"></script>
 </body>
 </html>
