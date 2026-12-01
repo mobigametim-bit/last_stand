@@ -135,14 +135,14 @@ canvas { display: block; width: auto; height: 100%; max-width: 100%; max-height:
 .day-event-banner > strong { display: block; color: #fff1d9; font: 900 clamp(22px, 3.3vw, 38px) var(--display); letter-spacing: 2px; }
 .day-event-banner p, .achievement-banner p { margin: 10px 0 0; color: #c5d0d5; font-size: clamp(10px, 1.25vw, 14px); line-height: 1.5; }
 .achievement-banner {
-  z-index: 10; width: min(92%, 980px); min-height: 180px; padding: 34px 42px;
+  z-index: 10; width: min(96%, 1100px); min-height: 270px; padding: 54px 64px;
   border-color: rgba(182,239,134,.8);
   background: radial-gradient(ellipse at center, rgba(14,32,28,.98), rgba(5,12,19,.98));
   box-shadow: 0 0 55px rgba(0,0,0,.7), 0 0 34px rgba(182,239,134,.22);
 }
-.achievement-banner > span { color: var(--green); font-size: 14px; letter-spacing: 3px; }
-.achievement-banner > strong { display: block; color: #edffdf; font: 900 clamp(30px, 4.4vw, 52px) var(--display); letter-spacing: 1.5px; }
-.achievement-banner p { font-size: clamp(13px, 1.65vw, 18px); }
+.achievement-banner > span { color: var(--green); font-size: 24px; letter-spacing: 4px; }
+.achievement-banner > strong { display: block; color: #edffdf; font: 900 clamp(44px, 7.5vw, 78px) var(--display); letter-spacing: 1.5px; }
+.achievement-banner p { font-size: clamp(20px, 3.2vw, 30px); }
 .upgrade-card.risk-card { --card-accent: #ff657d; border-color: rgba(255,101,125,.65); background: linear-gradient(155deg, rgba(62,23,35,.98), rgba(12,13,24,.98)); }
 .typing-console { min-height: 66px; display: flex; align-items: center; justify-content: space-between; gap: 18px; padding: 8px 15px; border: 1px solid rgba(98,238,226,.27); background: linear-gradient(110deg, #0d1b28, #0a1422); box-shadow: inset 3px 0 0 var(--cyan); }
 .console-left { min-width: 0; flex: 1; }
@@ -188,7 +188,10 @@ canvas { display: block; width: auto; height: 100%; max-width: 100%; max-height:
   .hud-card { min-height: 46px; padding: 5px 6px; }
   .hud-label { font-size: 6px; letter-spacing: .6px; }
   .streak-hint { font-size: 5px; letter-spacing: 0; }
-  .achievement-banner { min-height: 150px; padding: 24px 18px; }
+  .achievement-banner { min-height: 210px; padding: 34px 22px; }
+  .achievement-banner > span { font-size: 16px; }
+  .achievement-banner > strong { font-size: clamp(34px, 6vw, 58px); }
+  .achievement-banner p { font-size: clamp(16px, 2.6vw, 22px); }
   .hud-value { font-size: 14px; }
   .health-line strong { font-size: 15px; }
   .health-line > span { font-size: 7px; margin-right: 1px; }
@@ -2469,7 +2472,7 @@ let achievementToastVisible = false;
 
 function showNextAchievementToast() {
   if (achievementToastVisible || !achievementToastQueue.length || arena.mode !== 'playing') return;
-  if (elements.dayEventBanner.classList.contains('show')) return;
+  if (elements.dayEventBanner.classList.contains('show') || elements.waveBanner.classList.contains('show')) return;
   const achievement = achievementToastQueue.shift();
   const locale = currentLocale === 'en' ? 'en' : 'ru';
   elements.achievementKicker.textContent = locale === 'en' ? 'ACHIEVEMENT UNLOCKED' : 'ДОСТИЖЕНИЕ ПОЛУЧЕНО';
@@ -2574,7 +2577,10 @@ function onEngineEvent(event) {
     elements.waveBanner.innerHTML = `${currentLocale === 'en' ? 'DAY' : 'ДЕНЬ'} <strong>${String(e.wave).padStart(2, '0')}</strong>`;
     elements.waveBanner.classList.add('show');
     sound(700, .12, 'triangle', .04);
-    setTimeout(() => elements.waveBanner.classList.remove('show'), 1550);
+    setTimeout(() => {
+      elements.waveBanner.classList.remove('show');
+      showNextAchievementToast();
+    }, 1550);
     elements.feedback.textContent = `${currentLocale === 'en' ? 'DAY' : 'ДЕНЬ'} ${e.wave}: ${currentLocale === 'en' ? 'ENEMIES ARE MORE DANGEROUS' : 'ПРОТИВНИКИ СТАЛИ ОПАСНЕЕ'}`;
   } else if (e.type === 'story-found') {
     renderFoundStory(e.story, e.wave);
