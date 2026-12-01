@@ -999,6 +999,11 @@ class TypingArena {
       case 'risk-auto-mark':
         this.riskEffects.autoMarkDays = 2;
         this.riskEffects.fastEnemiesDays = 2;
+        for (const enemy of [...this.enemies]) {
+          if (this.getEnemy(enemy.id) && enemy.hp > 1 && enemy.bonusDamageTaken < enemy.maxHp - 1) {
+            this.damageEnemy(enemy, 1, 'risk-auto-mark');
+          }
+        }
         break;
       case 'risk-repair': {
         const before = this.health;
