@@ -392,7 +392,7 @@ body.gp-sticky-visible .page-shell { height: calc(100dvh - var(--last-stand-stic
     
     <span class="sr-only" id="typeFeedback" aria-live="polite"></span>
   </div>
-  <audio id="backgroundMusic" loop preload="metadata"><source src="inner-stillness.mp3" type="audio/mpeg"></audio>
+  <audio id="backgroundMusic" preload="metadata" src="music1.mp3"></audio>
   <script>
 const WORDS = [
   'дом','кот','лес','мир','час','снег','свет','мост','вода','поле','сила','путь','река','шум','дым','щит','сон','бой','знак','шаг',
@@ -2142,6 +2142,8 @@ for (const [name, path] of Object.entries(spritePaths)) {
 }
 let lastFrame = 0;
 let rafId = 0;
+const BACKGROUND_MUSIC_TRACKS = ['music1.mp3', 'music2.mp3'];
+let currentMusicTrackIndex = 0;
 let soundEnabled = false;
 let musicEnabled = true;
 let audioContext = null;
@@ -3276,6 +3278,12 @@ elements.resume.addEventListener('click', resumeGame);
 elements.restart.addEventListener('click', startGame);
 elements.pause.addEventListener('click', () => arena.mode === 'paused' ? resumeGame() : pauseGame());
 elements.reset.addEventListener('click', resetToTitle);
+elements.backgroundMusic.addEventListener('ended', () => {
+  if (!musicEnabled) return;
+  currentMusicTrackIndex = (currentMusicTrackIndex + 1) % BACKGROUND_MUSIC_TRACKS.length;
+  elements.backgroundMusic.src = BACKGROUND_MUSIC_TRACKS[currentMusicTrackIndex];
+  startBackgroundMusic();
+});
 elements.musicButton.addEventListener('click', () => {
   musicEnabled = !musicEnabled;
   updateMusicButton();
